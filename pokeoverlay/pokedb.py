@@ -229,22 +229,25 @@ class PokeDB:
         self.locations = json.loads((SEED / "locations.json").read_text("utf8"))
         self.by_id = {p["id"]: p for p in self.index}
         self.by_slug = {p["slug"]: p for p in self.index}
-        self._lock, self._last = threading.Lock(), 0.0
+        # O site pede 2 s entre páginas; os desenhos ficam em outro servidor, de arquivos estáticos.
+        self._filas = {"site": (threading.Lock(), CRAWL_DELAY), "img": (threading.Lock(), .25)}
+        self._ultimo = {}
         self._mem = {}
         (CACHE / "pokemon").mkdir(parents=True, exist_ok=True)
         (CACHE / "sprites").mkdir(parents=True, exist_ok=True)
 
-    def _get(self, url):
-        with self._lock:
-            wait = self._last + CRAWL_DELAY - time.monotonic()
-            if wait > 0:
-                time.sleep(wait)
+    def _get(self, url, fila="site"):
+        lock, espera = self._filas[fila]
+        with lock:
+            falta = self._ultimo.get(fila, 0) + espera - time.monotonic()
+            if falta > 0:
+                time.sleep(falta)
             try:
                 req = urllib.request.Request(url, headers={"User-Agent": UA})
                 with urllib.request.urlopen(req, timeout=20) as r:
                     return r.read()
             finally:
-                self._last = time.monotonic()
+                self._ultimo[fila] = time.monotonic()
 
     @staticmethod
     def _write(path, data):
@@ -265,14 +268,23 @@ class PokeDB:
             pass
         return None
 
-    def fetch(self, pid):
-        """Baixa (ou lê do cache) tudo do Pokémon. Bloqueante: chamar fora da thread da interface."""
-        if d := self.cached(pid):
+    def fetch(self, pid, partial=None):
+        """Baixa (ou lê do cache) tudo do Pokémon. Bloqueante: chamar fora da thread da interface.
+
+        `partial()` é chamada quando a ficha já dá para mostrar e só faltam os golpes ("moves" ainda None).
+        """
+        d = self.cached(pid)
+        if d and d["moves"] is not None:
             return d
         e = self.by_id[pid]
-        d = parse_main(self._get(f"{BASE}/pokedex/{e['slug']}").decode("utf8"), e)
-        d["moves"] = parse_moves(self._get(f"{BASE}/pokedex/{e['slug']}/moves/5").decode("utf8"))
-        d["v"] = CACHE_VERSION
+        if not d:
+            d = parse_main(self._get(f"{BASE}/pokedex/{e['slug']}").decode("utf8"), e)
+            d["moves"] = None
+            self._mem[pid] = d
+            if partial:
+                partial()
+        moves = parse_moves(self._get(f"{BASE}/pokedex/{e['slug']}/moves/5").decode("utf8"))
+        d = {**d, "moves": moves, "v": CACHE_VERSION}
         self._write(CACHE / "pokemon" / f"{pid}.json", json.dumps(d, ensure_ascii=False).encode("utf8"))
         self._mem[pid] = d
         return d
@@ -283,7 +295,7 @@ class PokeDB:
     def fetch_sprite(self, pid):
         f = self.sprite_path(pid)
         if not f.exists():
-            self._write(f, self._get(SPRITE % self.by_id[pid]["slug"]))
+            self._write(f, self._get(SPRITE % self.by_id[pid]["slug"], "img"))
         return f
 
 
