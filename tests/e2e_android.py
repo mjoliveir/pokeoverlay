@@ -194,14 +194,14 @@ def main(apk):
         confere(f"{nome}: recolhe", bool(espera(icone, 8)) and not painel())
     # 3. desligar soltando o ícone no X
     i = icone()
-    W, H = map(int, re.search(r"cur=(\d+)x(\d+)", sh("dumpsys", "window", "displays")).groups())
+    W, H = map(int, re.search(r"(\d+)x(\d+)\s*$", sh("wm", "size").strip()).groups())
     sh("input", "swipe", *map(str, map(int, ((i[0] + i[2]) / 2, (i[1] + i[3]) / 2, W / 2, H - dens * 66, 900))))
     sumiu = espera(lambda: not icone(), 10)
     if not sumiu:
         foto("8_x")
     confere("desliga no X", bool(sumiu), f"{i} -> {icone()}")
     log = adb("logcat", "-d")
-    ruins = [ln for ln in log.splitlines() if re.search(r"FATAL EXCEPTION| E PokeOverlay|ANR in " + re.escape(PAC), ln)]
+    ruins = [ln for ln in log.splitlines() if re.search(r"FATAL EXCEPTION| E PokeOverlay|CONSOLE.*Uncaught|ANR in " + re.escape(PAC), ln)]
     confere("sem erros no registro", not ruins, "\n".join(ruins[:10]))
     if falhas:
         i = log.find("FATAL EXCEPTION")

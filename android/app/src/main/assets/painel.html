@@ -62,7 +62,7 @@ p.fraco { color:var(--fraco); } p.nota { color:var(--fraco); font-size:13px; } p
 .barra { display:grid; grid-template-columns:82px 34px 1fr; gap:8px; align-items:center; line-height:1.5; }
 .barra span { color:var(--fraco); } .barra b { text-align:right; }
 .trilho { position:relative; height:9px; border-radius:5px; background:var(--realce); }
-.trilho i { position:absolute; inset:0 auto 0 0; border-radius:5px; } .trilho u { position:absolute; top:-3px; width:2.5px; height:15px; background:var(--ouro); }
+.trilho i { position:absolute; top:0; bottom:0; left:0; border-radius:5px; } .trilho u { position:absolute; top:-3px; width:2.5px; height:15px; background:var(--ouro); }
 table { width:100%; border-collapse:collapse; font-size:14px; table-layout:fixed; }
 th { font-weight:500; font-size:12px; color:var(--fraco); text-align:right; padding:0 2px 2px; }
 td { padding:5px 2px; text-align:right; } tr:nth-child(odd) td { background:var(--faixa); } tr:active td { background:var(--realce); }
@@ -75,6 +75,9 @@ td .tipo i { display:block; padding:0 2px; overflow:hidden; text-overflow:ellips
 /* Buscando, o campo toma o lugar dos Pokémon; com pouca altura, os filtros saem assim que se digita. */
 .buscando #lut { display:none; } .buscando #campo { display:block; } .buscando #corpo { padding-top:2px; }
 @media (max-height:290px) { .buscando.digitou .filtro { display:none; } .buscando #corpo { padding-bottom:6px; } }
+.semgap #topo > *, .semgap #lut > *, .semgap .tipos > *, .semgap .opcoes > *, .semgap .item > *, .semgap .linha > * { margin-right:6px; }
+.semgap #topo > :last-child, .semgap #lut > :last-child { margin-right:0; } .semgap .opcoes > *, .semgap .item .tipo, .semgap .tipos > * { margin-bottom:5px; }
+.semgap .fim { margin-left:auto; }
 @media (max-width:365px) { .tit { display:none; } .linha > span { width:86px; } #abas button { font-size:13px; } }
 </style>
 </head>
@@ -104,6 +107,15 @@ function el(tag, cls, txt, ...filhos) {
   e.append(...filhos);
   return e;
 }
+// replaceChildren e o "gap" do flex só existem em navegadores internos de 2020 em diante; há Android 8 a 11 com um mais velho.
+function troca(no, ...filhos) { while (no.firstChild) no.removeChild(no.firstChild); no.append(...filhos); }
+(() => {
+  const d = el("div", "", null, el("div"), el("div"));
+  d.style.cssText = "display:flex;flex-direction:column;row-gap:1px;position:absolute";
+  document.body.append(d);
+  if (d.scrollHeight !== 1) document.documentElement.className = "semgap";
+  d.remove();
+})();
 function botao(cls, txt, a, v, ...filhos) {
   const b = el("button", cls, txt, ...filhos);
   b.onclick = () => { if (a === "abrir") app.teclado(false); app.acao(a, String(v)); if (a === "nomear" || a === "busca") app.teclado(true); };
@@ -163,7 +175,7 @@ const BLOCO = {
 window.mostrar = function (e) {
   const lut = $("lut");
   lut.className = e.topo.length > 2 ? "muitos" : "";
-  lut.replaceChildren(...(e.topo.length ? e.topo.map(x => botao("lut " + x.lado + (x.img || x.lado !== "busca" ? "" : " texto") + (x.on ? " on" : ""), null, "lutador", x.acao,
+  troca(lut, ...(e.topo.length ? e.topo.map(x => botao("lut " + x.lado + (x.img || x.lado !== "busca" ? "" : " texto") + (x.on ? " on" : ""), null, "lutador", x.acao,
     ...(x.img || x.lado !== "busca" ? [img(x.img)] : []), el("div", "", null, el("small", "", null, el("em", "tit", x.titulo + "  "), x.det), el("span", "", x.nome))))
     : [el("b", "marca", "PokeOverlay")]));
   lut.querySelectorAll("em").forEach(x => x.style.fontStyle = "normal");
@@ -175,12 +187,12 @@ window.mostrar = function (e) {
     campo.value = "";
     if (buscando) campo.focus(); else campo.blur();
   }
-  $("abas").replaceChildren(...e.abas.map(a => botao(a === e.aba ? "on" : "", a, "aba", a)));
+  troca($("abas"), ...e.abas.map(a => botao(a === e.aba ? "on" : "", a, "aba", a)));
   const corpo = $("corpo"), k = JSON.stringify(e.chave);
   rolagens[chave] = corpo.scrollTop;
   const y = k === chave || e.volta ? rolagens[k] || 0 : 0;
   chave = k;
-  corpo.replaceChildren(...e.corpo.map(b => BLOCO[b.t](b)));
+  troca(corpo, ...e.corpo.map(b => BLOCO[b.t](b)));
   corpo.scrollTop = y;
   const f = corpo.querySelector(".filtro"), on = f && f.querySelector(".on");
   if (on) f.scrollLeft = on.offsetLeft - f.offsetLeft - 60;
