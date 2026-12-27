@@ -53,6 +53,7 @@ Se o seu Pokémon tem apelido, o painel pergunta uma vez qual é a espécie e gu
 ## Limites
 
 - As placas da batalha somem durante as animações de golpe. O painel mantém a última leitura nesse tempo.
+- No celular, um nome que esteja embaixo do painel aberto não pode ser lido. Com o painel recolhido ele lê a tela toda, então vale arrastá-lo para um canto livre.
 - Kanto e Unova têm rotas com o mesmo número. Nesses casos ele continua na região em que você já estava.
 - Os golpes são os de Black 2 e White 2, e os locais são os dos jogos originais. O PokeMMO muda alguns.
 - Temas que mudam muito as barras de vida podem impedir a leitura.
