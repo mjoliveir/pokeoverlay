@@ -68,7 +68,7 @@ class Painel(QWidget):
         self.consulta = None            # Pokémon aberto pela busca ou por uma evolução
         self.aba, self.grupo = "Resumo", None
         self.buscando, self.nomear = False, None
-        self.erros = {}
+        self.erros, self._inimigos = {}, set()
         self._assinatura = None
         self._arraste = None
 
@@ -195,6 +195,10 @@ class Painel(QWidget):
             self.escolha = ("adv", 0)
             if self.buscando and not self.campo.text():
                 self.abrir_busca(False)
+        inimigos = {g["id"] for g in self._grupos("adv")}
+        if inimigos - self._inimigos and self.escolha[0] == "meu":
+            self.escolha = ("adv", 0)       # entrou um inimigo diferente: é ele que interessa agora
+        self._inimigos = inimigos
         for g in self._grupos("adv") + self._grupos("meu"):
             if g["id"]:
                 self.pedir.emit(g["id"])

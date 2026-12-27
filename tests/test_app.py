@@ -119,7 +119,7 @@ def test_batalha_abas_e_troca_de_pokemon(jogo):
     assert jogo.painel.escolha == ("meu", 0)
     jogo.tela["img"] = imagem("double_battle_red_health_burn")
     assert espera(lambda: nomes() == ["Raichu", "Gyarados", "Infernape", "Staraptor"])
-    assert jogo.painel.escolha == ("adv", 0)        # batalha nova volta para o inimigo
+    assert jogo.painel.escolha == ("adv", 0)        # inimigo novo puxa a seleção de volta
 
 
 def test_busca_pega_o_teclado_e_devolve_ao_jogo(jogo):
@@ -129,7 +129,7 @@ def test_busca_pega_o_teclado_e_devolve_ao_jogo(jogo):
     assert jogo.tela["foco"] == [True] and jogo.painel.campo.isVisible()
     QTest.keyClicks(jogo.painel.campo, "gar")
     QTest.qWait(50)
-    assert [i.nome for i in jogo.painel.rolagem.widget().findChildren(Item)][:2] == ["Gardevoir", "Garchomp"]
+    assert [i.e for i in jogo.painel.rolagem.widget().findChildren(Item)][:2] == ["Gardevoir", "Garchomp"]
     QTest.keyClick(jogo.painel.campo, Qt.Key_Return)
     assert jogo.painel.consulta == 282 and not jogo.painel.campo.isVisible()
     assert False in jogo.tela["foco"]

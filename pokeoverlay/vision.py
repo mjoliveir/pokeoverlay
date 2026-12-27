@@ -24,8 +24,11 @@ def _run(col, y, step):
 
 def find_plates(a):
     """Acha as barras de vida: faixa branca hachurada logo acima de uma faixa cinza-escura lisa."""
-    mn, mx = a.min(2).astype(np.int16), a.max(2).astype(np.int16)
-    dark = (mx <= 66) & (mn >= 28) & (mx - mn <= 8)
+    # Canal por canal em bytes: umas dez vezes mais rápido que a.min(2), e isto roda o tempo todo durante o jogo.
+    r, g, b = (np.ascontiguousarray(a[:, :, i]) for i in range(3))
+    mn, mx = np.minimum(np.minimum(r, g), b), np.maximum(np.maximum(r, g), b)
+    dark = (mx <= 66) & (mn >= 28)
+    dark &= mx - mn <= 8
     light = mn >= 185
     near = light[:-5] | light[1:-4] | light[2:-3] | light[3:-2]
     m = np.zeros_like(dark)
