@@ -1,0 +1,152 @@
+"""O overlay inteiro com um jogo simulado: capturas reais, cliques e arrastos. As janelas ficam fora da área visível."""
+import json
+
+import numpy as np
+import pytest
+from PySide6.QtCore import QPoint, Qt
+from PySide6.QtTest import QTest
+from PySide6.QtWidgets import QApplication
+
+import pokeoverlay.app as A
+from pokeoverlay.pokedb import PokeDB
+from pokeoverlay.ui.pecas import Item, Lutador, Opcao
+from test_visao import imagem
+
+X0, Y0 = -6000, 100
+FICHA = dict(abilities=[{"name": "Teste", "hidden": False, "desc": "Texto."}], evolution=[], locations=[], dex=[],
+             moves={}, species="Teste", gender="50% male, 50% female", ev="1 HP", catch="45", exp="60",
+             growth="Fast", friendship="70", eggs="Field", cycles="20", height="1.0 m", weight="5.0 kg")
+
+
+@pytest.fixture
+def jogo(monkeypatch, tmp_path):
+    app = QApplication.instance() or QApplication([])
+    app.setWindowIcon(A.tema.icone_app())
+    tela = {"img": np.zeros((705, 1366, 3), np.uint8), "rect": (X0, Y0, 1366, 705), "frente": 1, "foco": [], "pedidos": []}
+    s = A.system
+    monkeypatch.setattr(s, "find_game", lambda: (1, ""))
+    monkeypatch.setattr(s, "client_rect", lambda h: tela["rect"])
+    monkeypatch.setattr(s, "capture", lambda h: tela["img"])
+    monkeypatch.setattr(s, "foreground", lambda: tela["frente"])
+    monkeypatch.setattr(s, "keep_on_top", lambda w: None)
+    monkeypatch.setattr(s, "accept_focus", lambda w, on: tela["foco"].append(on))
+    monkeypatch.setattr(s, "give_focus", lambda h: tela["foco"].append("jogo"))
+    monkeypatch.setattr(PokeDB, "cached", lambda self, pid: {**self.by_id[pid], **FICHA})
+    monkeypatch.setattr(PokeDB, "fetch_sprite", lambda self, pid: None)
+    monkeypatch.setattr(A.Preferencias.__init__, "__defaults__", (tmp_path / "config.json",))
+    o = A.Overlay(app)
+    o.tela, o.cfg = tela, tmp_path / "config.json"
+    QTest.qWait(300)
+    yield o
+    o.vigia.parar()
+    o.vigia.wait(8000)
+    o.relogio.stop()
+    o.tray.hide()
+    for w in (o.painel, o.icone):
+        w.close()
+
+
+def espera(cond, ms=15000):
+    for _ in range(ms // 50):
+        if cond():
+            return True
+        QTest.qWait(50)
+    return False
+
+
+def arrasta(w, de, d):
+    # Eventos com a posição global certa, como os do mouse de verdade, mesmo com a janela andando junto.
+    from PySide6.QtCore import QEvent, QPointF
+    from PySide6.QtGui import QMouseEvent
+    g = w.mapToGlobal(de)
+    for tipo, p, b in ((QEvent.MouseButtonPress, g, Qt.LeftButton), (QEvent.MouseMove, g + d / 2, Qt.LeftButton),
+                       (QEvent.MouseMove, g + d, Qt.LeftButton), (QEvent.MouseButtonRelease, g + d, Qt.NoButton)):
+        botao = Qt.NoButton if tipo == QEvent.MouseMove else Qt.LeftButton
+        QApplication.sendEvent(w, QMouseEvent(tipo, QPointF(w.mapFromGlobal(p)), QPointF(p), botao, b, Qt.NoModifier))
+
+
+def test_comeca_escondido_e_abre_no_icone(jogo):
+    assert jogo.icone.isVisible() and not jogo.painel.isVisible()
+    QTest.mouseClick(jogo.icone, Qt.LeftButton)
+    assert jogo.painel.isVisible() and not jogo.icone.isVisible()
+    QTest.mouseClick(jogo.painel.b_fechar, Qt.LeftButton)
+    assert jogo.icone.isVisible() and not jogo.painel.isVisible()
+
+
+def test_some_quando_outra_janela_esta_na_frente(jogo):
+    jogo.tela["frente"] = 999
+    assert espera(lambda: not jogo.icone.isVisible(), 1000)
+    jogo.tela["frente"] = 1
+    assert espera(lambda: jogo.icone.isVisible(), 1000)
+    jogo.tela["rect"] = None        # minimizado
+    assert espera(lambda: not jogo.icone.isVisible(), 1000)
+
+
+def test_segue_a_janela_e_lembra_o_lugar(jogo):
+    jogo.abrir(True)
+    antes = jogo.painel.pos()
+    jogo.tela["rect"] = (X0 + 50, Y0 + 30, 1366, 705)
+    assert espera(lambda: jogo.painel.pos() == antes + QPoint(50, 30), 1000)
+    tam = jogo.painel.size()
+    arrasta(jogo.painel.topo, QPoint(jogo.painel.topo.width() // 2, 4), QPoint(-300, -120))
+    assert jogo.painel.pos() == antes + QPoint(-250, -90) and jogo.painel.size() == tam
+    arrasta(jogo.painel.canto, QPoint(8, 8), QPoint(40, 60))
+    assert (jogo.painel.width(), jogo.painel.height()) == (tam.width() + 40, tam.height() + 60)
+    assert jogo.painel.pos() == antes + QPoint(-250, -90)
+    assert json.loads(jogo.cfg.read_text("utf8"))["tamanho"] == [tam.width() + 40, tam.height() + 60]
+    jogo.posicao_original()
+    assert jogo.painel.pos() == antes + QPoint(50, 30) and jogo.painel.size() == tam
+
+
+def test_arrastar_o_icone_nao_abre_o_painel(jogo):
+    p = jogo.icone.pos()
+    arrasta(jogo.icone, QPoint(20, 20), QPoint(-400, 100))
+    assert jogo.icone.pos() == p + QPoint(-400, 100) and not jogo.painel.isVisible()
+
+
+def test_batalha_abas_e_troca_de_pokemon(jogo):
+    jogo.abrir(True)
+    jogo.tela["img"] = imagem("full_health_nidoran_female")
+    assert espera(lambda: jogo.painel.batalha.adversarios and jogo.painel.batalha.meus)
+    nomes = lambda: [w.nome for w in jogo.painel.area_lut.findChildren(Lutador) if w.isVisible()]
+    assert espera(lambda: nomes() == ["Nidoran♀", "Staryu"], 1000)
+    for n, b in jogo.painel.abas.items():
+        QTest.mouseClick(b, Qt.LeftButton)
+        assert jogo.painel.aba == n
+    assert espera(lambda: nomes() == ["Nidoran♀", "Staryu"], 1000)
+    b = [w for w in jogo.painel.area_lut.findChildren(Lutador) if w.isVisible() and w.nome == "Staryu"][0]
+    QTest.mouseClick(b, Qt.LeftButton)
+    assert jogo.painel.escolha == ("meu", 0)
+    jogo.tela["img"] = imagem("double_battle_red_health_burn")
+    assert espera(lambda: nomes() == ["Raichu", "Gyarados", "Infernape", "Staraptor"])
+    assert jogo.painel.escolha == ("adv", 0)        # inimigo novo puxa a seleção de volta
+
+
+def test_busca_pega_o_teclado_e_devolve_ao_jogo(jogo):
+    jogo.abrir(True)
+    jogo.tela["foco"].clear()
+    QTest.mouseClick(jogo.painel.b_busca, Qt.LeftButton)
+    assert jogo.tela["foco"] == [True] and jogo.painel.campo.isVisible()
+    QTest.keyClicks(jogo.painel.campo, "gar")
+    QTest.qWait(50)
+    assert [i.e for i in jogo.painel.rolagem.widget().findChildren(Item)][:2] == ["Gardevoir", "Garchomp"]
+    QTest.keyClick(jogo.painel.campo, Qt.Key_Return)
+    assert jogo.painel.consulta == 282 and not jogo.painel.campo.isVisible()
+    assert False in jogo.tela["foco"]
+    QTest.mouseClick(jogo.painel.b_busca, Qt.LeftButton)
+    QTest.keyClick(jogo.painel.campo, Qt.Key_Escape)
+    assert not jogo.painel.buscando
+
+
+def test_apelido_e_lembrado(jogo):
+    jogo.vigia.parar()
+    jogo.vigia.wait(8000)
+    jogo.abrir(True)
+    r = {"raw": "Fofão", "id": None, "level": 44, "gender": "", "mine": True, "x": 900, "y": 280, "scale": 1}
+    jogo._leitura([], [r])
+    b = [w for w in jogo.painel.rolagem.widget().findChildren(Opcao) if w.forte][0]
+    QTest.mouseClick(b, Qt.LeftButton)
+    QTest.keyClicks(jogo.painel.campo, "snorlax")
+    QTest.keyClick(jogo.painel.campo, Qt.Key_Return)
+    assert jogo.painel.batalha.meus[0]["id"] == 143
+    assert json.loads(jogo.cfg.read_text("utf8"))["apelidos"] == {"fofão": 143}

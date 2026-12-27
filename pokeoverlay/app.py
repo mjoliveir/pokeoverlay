@@ -8,9 +8,9 @@ import traceback
 from concurrent.futures import ThreadPoolExecutor
 from logging.handlers import RotatingFileHandler
 
-from PySide6.QtCore import QLockFile, QObject, QPoint, QRect, QRectF, Qt, QThread, QTimer, Signal
+from PySide6.QtCore import QLockFile, QObject, QRect, QRectF, Qt, QThread, QTimer, Signal
 from PySide6.QtGui import QGuiApplication, QPainter
-from PySide6.QtWidgets import QApplication, QMenu, QSystemTrayIcon, QWidget
+from PySide6.QtWidgets import QApplication, QMenu, QMessageBox, QSystemTrayIcon, QWidget
 
 from . import system, texto
 from .batalha import Batalha, Regiao, chave_apelido
@@ -274,21 +274,12 @@ class Overlay(QObject):
         if not self.rect:
             return
         r, g = self.rect, janela.geometry()
-        if janela is self.painel and (abs(g.width() - self._tamanho(g.y() - r.y())[0]) > 1 or self.prefs["tamanho"]
-                                      or g.topLeft() == self._antes()):
-            self.prefs["tamanho"] = [g.width(), g.height()]
+        if janela is self.painel:       # guarda também ao arrastar, para o painel não mudar de tamanho ao ser solto
+            self.prefs.d["tamanho"] = [g.width(), g.height()]
         lado = "e" if g.center().x() <= r.center().x() else "d"
         dx = g.x() - r.x() if lado == "e" else r.right() + 1 - g.right() - 1
         self.prefs["ancora"] = {"lado": lado, "x": max(0, dx) / r.width(), "y": max(0, g.y() - r.y()) / r.height()}
         self._posicionar()
-
-    def _antes(self):
-        """Canto em que o painel estaria sem arrastar: se não saiu dele, a mudança foi de tamanho."""
-        r = self.rect
-        lado, dx, y = self._ancora()
-        w, _ = self._tamanho(y)
-        x = dx if lado == "e" else r.width() - dx - w
-        return QPoint(r.x() + max(2, x), r.y() + max(2, y))
 
     def posicao_original(self):
         self.prefs.d.update(ancora=None, tamanho=None)
@@ -394,7 +385,9 @@ def main():
     trava = QLockFile(str(CACHE / "app.lock"))
     trava.setStaleLockTime(0)
     if not trava.tryLock(100):
-        return 0        # já está aberto
+        QMessageBox.information(None, "PokeOverlay", "O PokeOverlay já está aberto.\n"
+                                "O ícone dele aparece dentro da janela do PokeMMO.")
+        return 0
     sys.excepthook = lambda *a: log.error("erro não tratado\n%s", "".join(traceback.format_exception(*a)))
     overlay = Overlay(app)
     app.aboutToQuit.connect(trava.unlock)

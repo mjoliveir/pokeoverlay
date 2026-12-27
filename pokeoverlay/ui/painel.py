@@ -1,7 +1,7 @@
 """Painel do overlay: topo com os Pokémon da batalha, abas e o conteúdo de cada uma."""
-from PySide6.QtCore import QEvent, QPoint, QRectF, Qt, QTimer, Signal
+from PySide6.QtCore import QEvent, QRectF, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QPainter, QPen
-from PySide6.QtWidgets import QApplication, QHBoxLayout, QLineEdit, QScrollArea, QSizeGrip, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QHBoxLayout, QLineEdit, QScrollArea, QVBoxLayout, QWidget
 
 from .. import texto
 from ..batalha import Batalha
@@ -20,6 +20,31 @@ def limpar(layout):
         if w := i.widget():
             w.hide()
             w.deleteLater()
+
+
+class Canto(QWidget):
+    """Alça de redimensionar. Própria porque a do sistema nem sempre avisa quando o mouse é solto."""
+
+    def __init__(self, painel):
+        super().__init__(painel)
+        self.painel, self.ini = painel, None
+        self.setFixedSize(20, 20)
+        self.setCursor(Qt.SizeFDiagCursor)
+        self.setToolTip("Arraste para mudar o tamanho")
+
+    def mousePressEvent(self, e):
+        if e.button() == Qt.LeftButton:
+            self.ini = (e.globalPosition().toPoint(), self.painel.size())
+
+    def mouseMoveEvent(self, e):
+        if self.ini:
+            d = e.globalPosition().toPoint() - self.ini[0]
+            self.painel.resize(max(MIN_W, self.ini[1].width() + d.x()), max(MIN_H, self.ini[1].height() + d.y()))
+
+    def mouseReleaseEvent(self, e):
+        if e.button() == Qt.LeftButton and self.ini:
+            self.ini = None
+            self.painel.movido.emit()
 
 
 class Painel(QWidget):
@@ -43,13 +68,11 @@ class Painel(QWidget):
         self.consulta = None            # Pokémon aberto pela busca ou por uma evolução
         self.aba, self.grupo = "Resumo", None
         self.buscando, self.nomear = False, None
-        self.erros = {}
+        self.erros, self._inimigos = {}, set()
         self._assinatura = None
         self._arraste = None
 
-        self.canto = QSizeGrip(self)
-        self.canto.setFixedSize(16, 16)
-        self.canto.setToolTip("Arraste para mudar o tamanho")
+        self.canto = Canto(self)
         self.raiz = QVBoxLayout(self)
         self.raiz.setContentsMargins(9, 8, 9, 6)
         self.raiz.setSpacing(4)
@@ -97,7 +120,7 @@ class Painel(QWidget):
         self.rolagem.setFocusPolicy(Qt.NoFocus)
         self.rolagem.viewport().setAutoFillBackground(False)
         self.raiz.addWidget(self.rolagem, 1)
-        for w in (self.topo, self.area_lut, self.canto):
+        for w in (self.topo, self.area_lut):
             w.installEventFilter(self)
         self.setFont(tema.fonte())
         self.setStyleSheet(tema.css())
@@ -116,17 +139,11 @@ class Painel(QWidget):
             p.drawLine(w - 4 - d, h - 5, w - 5, h - 4 - d)
 
     def resizeEvent(self, _):
-        self.canto.move(self.width() - 17, self.height() - 17)
+        self.canto.move(self.width() - 20, self.height() - 20)
         self.canto.raise_()
 
     def eventFilter(self, o, e):
         t = e.type()
-        if o is self.canto:
-            if t == QEvent.MouseButtonRelease:
-                QTimer.singleShot(0, self.movido.emit)
-            elif t == QEvent.Paint:
-                return True
-            return False
         if o is self.campo:
             if t == QEvent.MouseButtonPress:
                 self._foco(True)
@@ -156,8 +173,7 @@ class Painel(QWidget):
 
     @property
     def arrastando(self):
-        return bool(self._arraste and self._arraste[2]) or bool(QApplication.mouseButtons() & Qt.LeftButton and
-                                                              self.canto.underMouse())
+        return bool(self._arraste and self._arraste[2]) or bool(self.canto.ini)
 
     def _foco(self, ligar):
         """O painel nunca tira o teclado do jogo, a não ser enquanto se digita na busca."""
@@ -179,6 +195,10 @@ class Painel(QWidget):
             self.escolha = ("adv", 0)
             if self.buscando and not self.campo.text():
                 self.abrir_busca(False)
+        inimigos = {g["id"] for g in self._grupos("adv")}
+        if inimigos - self._inimigos and self.escolha[0] == "meu":
+            self.escolha = ("adv", 0)       # entrou um inimigo diferente: é ele que interessa agora
+        self._inimigos = inimigos
         for g in self._grupos("adv") + self._grupos("meu"):
             if g["id"]:
                 self.pedir.emit(g["id"])
