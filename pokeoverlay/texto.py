@@ -11,6 +11,9 @@ GRUPO = {"Moves learnt by level up": "Por nível", "Moves learnt by TM": "TM", "
          "Move Tutor moves": "Tutor", "Egg moves": "Ovo", "Pre-evolution moves": "Pré-evolução",
          "Transfer-only moves": "Transferência", "Special moves": "Especiais",
          "Moves learnt on evolution": "Ao evoluir"}
+METODO = {"Walking": "Andando", "Surfing": "Surfando", "Old Rod": "Old Rod", "Gift": "Presente",
+          "Interact": "Falando ou tocando", "Trade": "Troca", "Rock Smash": "Rock Smash", "Event": "Evento"}
+CHANCE = {"Common": "comum", "Uncommon": "incomum", "Rare": "raro", "Very Rare": "muito raro", "Limited": "limitado"}
 REGIOES = {"kanto": ("Kanto", ["FireRed", "LeafGreen"]),
            "johto": ("Johto", ["HeartGold", "SoulSilver"]),
            "hoenn": ("Hoenn", ["Emerald"]),

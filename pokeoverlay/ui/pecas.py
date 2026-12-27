@@ -1,5 +1,5 @@
 """Peças reutilizáveis do painel."""
-from PySide6.QtCore import QPoint, QRect, QRectF, QSize, Qt
+from PySide6.QtCore import QPoint, QRect, QRectF, QSize, Qt, Signal
 from PySide6.QtGui import QColor, QFontMetrics, QPainter, QPainterPath, QPen, QPixmap, QTextLayout, QTextOption
 from PySide6.QtWidgets import QAbstractButton, QHBoxLayout, QLayout, QSizePolicy, QVBoxLayout, QWidget
 
@@ -87,6 +87,27 @@ class Rotulo(QWidget):
 
 
 rotulo = Rotulo
+
+
+class Elo(Rotulo):
+    """Texto que abre outra página."""
+    clicado = Signal()
+
+    def __init__(self, t, px=12):
+        super().__init__(f"{t}  ›", px, None, True)
+        self.setCursor(Qt.PointingHandCursor)
+
+    def mouseReleaseEvent(self, e):
+        if e.button() == Qt.LeftButton and self.rect().contains(e.position().toPoint()):
+            self.clicado.emit()
+
+    def enterEvent(self, _):
+        self.cor = QColor(tema.OURO)
+        self.update()
+
+    def leaveEvent(self, _):
+        self.cor = QColor(tema.TEXTO)
+        self.update()
 
 
 class Etiqueta(QWidget):
@@ -184,9 +205,13 @@ class Barras(QWidget):
 class Golpes(QWidget):
     """Tabela de golpes pintada direto, para listas longas rolarem leves."""
     ALT = 22
+    clicado = Signal(str)       # nome do golpe
 
     def __init__(self, linhas, contra=None, proprios=()):
         super().__init__()
+        self.sobre = -1
+        self.setMouseTracking(True)
+        self.setCursor(Qt.PointingHandCursor)
         from ..pokedb import CHART, effectiveness
         self.l, self.proprios = [], proprios
         for r in linhas:
@@ -194,6 +219,24 @@ class Golpes(QWidget):
             self.l.append((r, m))
         self.contra = bool(contra)
         self.setFixedHeight(self.ALT * (len(linhas) + 1))
+
+    def _linha(self, e):
+        i = int(e.position().y()) // self.ALT - 1
+        return i if 0 <= i < len(self.l) else -1
+
+    def mouseMoveEvent(self, e):
+        if self._linha(e) != self.sobre:
+            self.sobre = self._linha(e)
+            self.update()
+
+    def leaveEvent(self, _):
+        self.sobre = -1
+        self.update()
+
+    def mouseReleaseEvent(self, e):
+        i = self._linha(e)
+        if e.button() == Qt.LeftButton and i >= 0:
+            self.clicado.emit(self.l[i][0][1])
 
     def paintEvent(self, ev):
         p = QPainter(self)
@@ -218,9 +261,9 @@ class Golpes(QWidget):
         ini = max(0, ev.rect().top() // A - 1)
         for i, (r, m) in list(enumerate(self.l))[ini:ev.rect().bottom() // A + 1]:
             y = (i + 1) * A
-            if i % 2 == 0:
+            if i % 2 == 0 or i == self.sobre:
                 p.setPen(Qt.NoPen)
-                p.setBrush(tema.FAIXA)
+                p.setBrush(tema.REALCE if i == self.sobre else tema.FAIXA)
                 p.drawRoundedRect(QRectF(0, y, W + 6, A), 4, 4)
             p.setFont(tema.fonte(11))
             p.setPen(tema.FRACO)
@@ -326,6 +369,7 @@ class Lutador(QAbstractButton):
         super().__init__()
         self.titulo, self.nome, self.detalhe, self.cor = titulo, nome, detalhe, cor
         self.px = QPixmap(str(sprite)) if sprite and sprite.exists() else QPixmap()
+        self.com_desenho = bool(sprite)
         self.setCheckable(True)
         self.setCursor(Qt.PointingHandCursor)
         self.setFocusPolicy(Qt.NoFocus)
@@ -350,12 +394,19 @@ class Lutador(QAbstractButton):
             p.setRenderHint(QPainter.SmoothPixmapTransform)
             p.drawPixmap(QRectF(area.x() + (lado - w) / 2, area.y() + (lado - h) / 2, w, h), self.px,
                          QRectF(self.px.rect()))
+        if estreito and not self.com_desenho:       # página de golpe, item...: o nome no lugar do desenho
+            for t, y, px, cor in ((self.titulo, 8, 10, self.cor), (self.nome, 23, 11, tema.TEXTO)):
+                f = tema.fonte(px, px == 11)
+                p.setFont(f)
+                p.setPen(cor)
+                p.drawText(QRect(4, y, W - 8, 16), Qt.AlignCenter, QFontMetrics(f).elidedText(t, Qt.ElideRight, W - 8))
+            return
         if estreito:
             p.setFont(tema.fonte(10, True))
             p.setPen(self.cor)
             p.drawText(QRect(0, 34, W, 13), Qt.AlignCenter, self.detalhe or self.nome)
             return
-        x = 44
+        x = 10 if self.px.isNull() and not self.com_desenho else 44
         p.setFont(tema.fonte(10))
         p.setPen(self.cor)
         fm = QFontMetrics(tema.fonte(10))
@@ -384,7 +435,7 @@ class Item(QAbstractButton):
         self.e, self.d = esquerda, detalhe
         self.px = QPixmap(str(sprite)) if sprite and sprite.exists() else None
         self.com_sprite = sprite is not None
-        self.setFixedHeight(42 if self.com_sprite else 32)
+        self.setFixedHeight(42 if self.com_sprite or detalhe else 32)
         self.setCursor(Qt.PointingHandCursor)
         self.setFocusPolicy(Qt.NoFocus)
         h = QHBoxLayout(self)

@@ -222,6 +222,33 @@ def parse_moves(html):
     return out
 
 
+JOGOS_LOCAL = {"kanto": ("FR", "LG"), "johto": ("HG", "SS"), "hoenn": ("E",), "sinnoh": ("Pt",),
+               "unova": ("B", "W", "B2", "W2")}
+
+
+def parse_encontros(html, regiao, por_slug):
+    """[[área, método, número, níveis, frequência]] do local, só nos jogos que o PokeMMO usa para a região."""
+    from .texto import CHANCE
+    out = {}
+    for t in BeautifulSoup(html, "lxml").select("table.data-table"):
+        h2, h3 = t.find_previous("h2"), t.find_previous("h3")
+        area = _txt(h2).partition(" - ")[2].replace("Main", "")
+        for tr in t.select("tbody tr"):
+            a = tr.select_one("a.ent-name")
+            jogos = [td.get_text(strip=True) for td in tr.select("td.cell-loc-game")
+                     if "cell-loc-game-blank" not in td["class"]]
+            p = a and por_slug.get(a["href"].rsplit("/", 1)[1])
+            if not p or not set(jogos) & set(JOGOS_LOCAL[regiao]):
+                continue
+            nivel = [int(n) for n in re.findall(r"\d+", _txt(tr.select_one("td.cell-num")))]
+            vezes = [CHANCE[i["title"]] for i in tr.select("img[title]") if i["title"] in CHANCE]
+            r = out.setdefault((area, _txt(h3), p["id"]), [[], ""])     # o site repete por nível e por hora do dia
+            r[0] += nivel
+            r[1] = r[1] or (vezes[0] if vezes else "")
+    faixa = lambda n: "?" if not n else str(n[0]) if min(n) == max(n) else f"{min(n)} a {max(n)}"
+    return [[*k, faixa(n), f] for k, (n, f) in out.items()]
+
+
 # ---------------------------------------------------------------- acesso
 class PokeDB:
     def __init__(self):
@@ -234,6 +261,7 @@ class PokeDB:
         self._ultimo = {}
         self._mem = {}
         (CACHE / "pokemon").mkdir(parents=True, exist_ok=True)
+        (CACHE / "locais").mkdir(parents=True, exist_ok=True)
         (CACHE / "sprites").mkdir(parents=True, exist_ok=True)
 
     def _get(self, url, fila="site"):
@@ -258,7 +286,7 @@ class PokeDB:
     def cached(self, pid):
         if pid in self._mem:
             return self._mem[pid]
-        f = CACHE / "pokemon" / f"{pid}.json"
+        f = self._arquivo(pid)
         try:
             d = json.loads(f.read_text("utf8"))
             if d.get("v") == CACHE_VERSION:
@@ -268,13 +296,30 @@ class PokeDB:
             pass
         return None
 
+    @staticmethod
+    def _arquivo(pid):
+        if isinstance(pid, str):        # "local:hoenn-route-110"
+            return CACHE / "locais" / f"{pid.partition(':')[2]}.json"
+        return CACHE / "pokemon" / f"{pid}.json"
+
+    def completo(self, pid):
+        d = self.cached(pid)
+        return bool(d) and d.get("moves", True) is not None
+
     def fetch(self, pid, partial=None):
         """Baixa (ou lê do cache) tudo do Pokémon. Bloqueante: chamar fora da thread da interface.
 
         `partial()` é chamada quando a ficha já dá para mostrar e só faltam os golpes ("moves" ainda None).
         """
         d = self.cached(pid)
-        if d and d["moves"] is not None:
+        if self.completo(pid):
+            return d
+        if isinstance(pid, str):
+            slug = pid.partition(":")[2]
+            html = self._get(f"{BASE}/location/{slug}").decode("utf8")
+            d = {"v": CACHE_VERSION, "encontros": parse_encontros(html, slug.split("-")[0], self.by_slug)}
+            self._write(self._arquivo(pid), json.dumps(d, ensure_ascii=False).encode("utf8"))
+            self._mem[pid] = d
             return d
         e = self.by_id[pid]
         if not d:
@@ -285,7 +330,7 @@ class PokeDB:
                 partial()
         moves = parse_moves(self._get(f"{BASE}/pokedex/{e['slug']}/moves/5").decode("utf8"))
         d = {**d, "moves": moves, "v": CACHE_VERSION}
-        self._write(CACHE / "pokemon" / f"{pid}.json", json.dumps(d, ensure_ascii=False).encode("utf8"))
+        self._write(self._arquivo(pid), json.dumps(d, ensure_ascii=False).encode("utf8"))
         self._mem[pid] = d
         return d
 

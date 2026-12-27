@@ -82,8 +82,9 @@ def main(binario):
 
         def fichas():
             "as fichas do Pokémon DB não chegaram"
-            nomes = {json.loads(p.read_text("utf8")).get("name") for p in (dados / "PokeOverlay/pokemon").glob("*.json")}
-            return {"Nidoran♀", "Staryu"} <= nomes and nomes
+            prontas = {int(p.stem) for p in (dados / "PokeOverlay/pokemon").glob("*.json")
+                       if json.loads(p.read_text("utf8"))["moves"]}
+            return prontas == {29, 120} and prontas         # Nidoran♀ e Staryu, e mais nenhum
         print("leu e baixou:", espera(fichas, 45))
         time.sleep(3)
         subprocess.run(["import", "-window", "root", "e2e.png"], check=False)
@@ -92,6 +93,12 @@ def main(binario):
         erros = [ln for ln in registro.read_text("utf8").splitlines() if " ERROR " in ln]
         assert not erros, erros
         print("TUDO CERTO")
+    except BaseException:
+        for f in sorted((dados / "PokeOverlay").rglob("*")):
+            print(f.relative_to(dados), f.stat().st_size)
+        print((dados / "PokeOverlay/log.txt").read_text("utf8")[-4000:])
+        subprocess.run(["import", "-window", "root", "e2e.png"], check=False)
+        raise
     finally:
         app.terminate()
         jogo.terminate()

@@ -5,9 +5,10 @@ from PySide6.QtWidgets import QHBoxLayout, QLineEdit, QScrollArea, QVBoxLayout, 
 
 from .. import texto
 from ..batalha import Batalha
+from ..guia import FILTROS, Guia
 from ..pokedb import TYPES, effectiveness
 from . import tema
-from .pecas import (Barras, BotaoIcone, Fluxo, Golpes, Item, Lutador, Opcao, coluna, etiquetas, linha, rotulo)
+from .pecas import (Barras, BotaoIcone, Elo, Fluxo, Golpes, Item, Lutador, Opcao, coluna, etiquetas, linha, rotulo)
 
 ABAS = ["Resumo", "Golpes", "Evolução", "Locais", "Dados"]
 JANELA = Qt.Tool | Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.WindowDoesNotAcceptFocus | Qt.NoDropShadowWindowHint
@@ -49,7 +50,7 @@ class Canto(QWidget):
 
 class Painel(QWidget):
     fechar = Signal()
-    pedir = Signal(int)                 # precisa dos dados completos deste Pokémon
+    pedir = Signal(object)              # precisa dos dados completos deste Pokémon (ou "local:...")
     pedir_sprite = Signal(int)
     apelido = Signal(str, int)          # apelido lido na tela -> espécie escolhida
     movido = Signal()
@@ -57,15 +58,17 @@ class Painel(QWidget):
 
     def __init__(self, db, prefs):
         super().__init__(None, JANELA)
-        self.db, self.prefs = db, prefs
+        self.db, self.prefs, self.guia = db, prefs, Guia(db)
         self.setAttribute(Qt.WA_TranslucentBackground)
         self.setAttribute(Qt.WA_ShowWithoutActivating)
         self.setWindowTitle("PokeOverlay")
         self.setMinimumSize(MIN_W, MIN_H)
         self.batalha = Batalha()
         self.regiao, self.local_atual, self.regiao_vista = "hoenn", "", None
-        self.escolha = ("adv", 0)       # ("adv"|"meu", posição) ou ("busca", id)
-        self.consulta = None            # Pokémon aberto pela busca ou por uma evolução
+        self.escolha = ("adv", 0)       # ("adv"|"meu", posição) ou ("busca", 0)
+        self.consulta = None            # página aberta pela busca: número do Pokémon ou "golpe:flamethrower"
+        self.pilha, self._volta = [], None      # páginas anteriores, para o "Voltar"
+        self.filtro, self.tudo = "tudo", False
         self.aba, self.grupo = "Resumo", None
         self.buscando, self.nomear = False, None
         self.erros, self._inimigos = {}, set()
@@ -85,7 +88,7 @@ class Painel(QWidget):
         self.lut.setContentsMargins(0, 0, 0, 0)
         self.lut.setSpacing(5)
         h.addWidget(self.area_lut, 1)
-        self.b_busca = BotaoIcone("lupa", "Buscar um Pokémon")
+        self.b_busca = BotaoIcone("lupa", "Buscar Pokémon, golpes, itens e mais")
         self.b_busca.setCheckable(True)
         self.b_busca.clicked.connect(lambda: self.abrir_busca(not self.buscando))
         self.b_fechar = BotaoIcone("fechar", "Recolher")
@@ -95,7 +98,7 @@ class Painel(QWidget):
         self.raiz.addWidget(self.topo)
 
         self.campo = QLineEdit()
-        self.campo.setPlaceholderText("Nome ou número do Pokémon")
+        self.campo.setPlaceholderText("Pokémon, golpe, habilidade, item, local…")
         self.campo.setFont(tema.fonte(13))
         self.campo.textChanged.connect(lambda: self.montar_corpo())
         self.campo.returnPressed.connect(self._primeiro)
@@ -191,7 +194,7 @@ class Painel(QWidget):
     # ------------------------------------------------------------ estado
     def receber(self, nova):
         if nova:
-            self.consulta = None
+            self.consulta, self.pilha = None, []
             self.escolha = ("adv", 0)
             if self.buscando and not self.campo.text():
                 self.abrir_busca(False)
@@ -210,15 +213,18 @@ class Painel(QWidget):
     def _atual(self):
         """(lado, grupo) do Pokémon selecionado, ou (None, None)."""
         lado, i = self.escolha
+        guia = isinstance(self.consulta, str)
+        aberto = {"id": None if guia else self.consulta, "guia": self.consulta if guia else None, "raw": "",
+                  "niveis": [], "sexo": "", "qtd": 1}
         if lado == "busca" and self.consulta:
-            return "busca", {"id": self.consulta, "raw": "", "niveis": [], "sexo": "", "qtd": 1}
+            return "busca", aberto
         ordem = [lado] if lado in ("adv", "meu") else []
         for l in ordem + ["adv", "meu"]:
             gs = self._grupos(l)
             if gs:
                 return l, gs[min(i, len(gs) - 1) if l == lado else 0]
         if self.consulta:
-            return "busca", {"id": self.consulta, "raw": "", "niveis": [], "sexo": "", "qtd": 1}
+            return "busca", aberto
         return None, None
 
     def _outro(self, lado):
@@ -243,16 +249,26 @@ class Painel(QWidget):
         self._assinatura = None
         self.redesenhar()
 
-    def abrir_pokemon(self, pid):
-        self.consulta, self.escolha = pid, ("busca", 0)
-        self.pedir.emit(pid)
+    def abrir_pagina(self, chave):
+        """Abre um Pokémon (número) ou uma página do guia ("golpe:flamethrower")."""
+        chave = int(chave) if str(chave).isdigit() else chave
+        lado, _ = self._atual()
+        if lado and not (lado == "busca" and self.consulta == chave):
+            rolado = 0 if self.buscando else self.rolagem.verticalScrollBar().value()
+            self.pilha = self.pilha[-30:] + [(self.escolha, self.consulta, self.aba, self.grupo, self.tudo, rolado)]
+        self.consulta, self.escolha = chave, ("busca", 0)
+        if isinstance(chave, int) or chave.startswith("local:"):
+            self.pedir.emit(chave)
+        self.grupo, self.tudo = None, False
         self.abrir_busca(False)
-        self.grupo = None
+
+    def voltar(self):
+        self.escolha, self.consulta, self.aba, self.grupo, self.tudo, self._volta = self.pilha.pop()
         self._assinatura = None
         self.redesenhar()
 
     def abrir_busca(self, sim, nomear=None):
-        self.buscando, self.nomear = sim, nomear
+        self.buscando, self.nomear, self.filtro = sim, nomear, "tudo"
         self.b_busca.setChecked(sim)
         self.campo.blockSignals(True)
         self.campo.clear()
@@ -270,27 +286,20 @@ class Painel(QWidget):
     def _primeiro(self):
         r = self._resultados()
         if r and self.campo.text().strip():
-            self._escolheu(r[0]["id"])
+            self._escolheu(next(b["v"] for b in r if b["t"] == "item"))
 
-    def _escolheu(self, pid):
+    def _escolheu(self, chave):
         if self.nomear:
             nome = self.nomear
             self.abrir_busca(False)
-            self.apelido.emit(nome, pid)
+            self.apelido.emit(nome, int(chave))
         else:
-            self.abrir_pokemon(pid)
+            self.abrir_pagina(chave)
 
     def _resultados(self):
-        t = self.campo.text().strip().lower()
-        if not t:
-            return []
-        if t.isdigit():
-            return [p for p in self.db.index if str(p["id"]) == t]
-        limpa = lambda s: s.lower().replace("é", "e").replace("'", "").replace(".", "").replace("-", " ")
-        t = limpa(t)
-        ini = [p for p in self.db.index if limpa(p["name"]).startswith(t)]
-        meio = [p for p in self.db.index if t in limpa(p["name"]) and p not in ini]
-        return (ini + meio)[:30]
+        if self.nomear:
+            return self.guia.buscar(self.campo.text(), "pokemon", limite=30) if self.campo.text().strip() else []
+        return self.guia.buscar_ou_tudo(self.campo.text(), self.filtro, self.regiao)
 
     # ------------------------------------------------------------ montagem
     def redesenhar(self):
@@ -298,7 +307,7 @@ class Painel(QWidget):
         chave = lambda l: [(x["id"], x["raw"], tuple(x["niveis"]), x["sexo"], x["qtd"]) for x in self._grupos(l)]
         outro = self._outro(lado) if g else None
         sinal = (chave("adv"), chave("meu"), self.escolha, self.consulta, self.aba, self.grupo, self.buscando,
-                 self.nomear, self.regiao, self.local_atual, self.regiao_vista, self.batalha.ativa,
+                 self.nomear, self.filtro, self.tudo, len(self.pilha), self.regiao, self.local_atual, self.regiao_vista, self.batalha.ativa,
                  bool(g and g["id"] and self.db.cached(g["id"])), outro and outro["id"])
         if sinal == self._assinatura:
             return
@@ -327,8 +336,9 @@ class Painel(QWidget):
                               (x["id"], x["raw"]) == (g["id"], g["raw"]), (l, i))
                 n += 1
         if self.consulta:
-            self._lutador("Consulta", self.db.by_id[self.consulta]["name"], "", self.consulta, tema.OURO,
-                          lado == "busca", ("busca", 0))
+            self._lutador(self.guia.rotulo(self.consulta), self.guia.nome(self.consulta), "",
+                          self.consulta if isinstance(self.consulta, int) else None, tema.OURO, lado == "busca",
+                          ("busca", 0))
             n += 1
         if not n:
             t = rotulo("PokeOverlay", 14, None, True, False, 4)
@@ -345,6 +355,8 @@ class Painel(QWidget):
         b.installEventFilter(self)
 
         def clicou():
+            if escolha[0] != "busca":
+                self.pilha = []
             self.escolha = escolha
             self._assinatura = None
             if self.buscando:
@@ -356,15 +368,28 @@ class Painel(QWidget):
 
     def montar_corpo(self):
         lado, g = self._atual()
-        marca = (self.buscando, self.aba, self.grupo, g and g["id"], lado)
+        marca = (self.buscando, self.aba, self.grupo, g and (g["id"] or g.get("guia")), lado,
+                 (self.campo.text(), self.filtro) if self.buscando else None)
         manter = self.rolagem.verticalScrollBar().value() if marca == getattr(self, "_marca", None) else 0
+        if self._volta is not None:
+            manter, self._volta = self._volta, None
         self._marca = marca
         w, v = coluna(5)
         v.setContentsMargins(3, 4, 7, 10)
+        if lado == "busca" and self.pilha and not self.buscando:
+            b = Opcao("‹ Voltar", True)
+            b.setCheckable(False)
+            b.clicked.connect(self.voltar)
+            v.addWidget(b, 0, Qt.AlignLeft)
         if self.buscando:
             self._busca(v)
         elif not g:
             self._vazio(v)
+        elif g.get("guia"):
+            alvo = next((x for x in self._grupos("adv") if x["id"]), None)
+            self._blocos(v, self.guia.pagina(
+                g["guia"], alvo and (self.db.by_id[alvo["id"]]["name"], self.tipos(alvo["id"])), self.grupo,
+                self.tudo, self.regiao, g["guia"] in self.erros))
         elif not g["id"]:
             self._desconhecido(v, g)
         else:
@@ -377,6 +402,68 @@ class Painel(QWidget):
 
     def _titulo(self, v, t):
         v.addWidget(rotulo(t, 13, None, True, topo=5 if v.count() else 0))
+
+    def _acao(self, nome, valor):
+        if nome == "abrir":
+            return self._escolheu(valor)
+        if nome == "grupo":
+            self.grupo, self.tudo = valor, False
+        elif nome == "tudo":
+            self.tudo = True
+        elif nome == "filtro":
+            self.filtro = valor
+        self._assinatura = None
+        self.redesenhar()
+
+    def _blocos(self, v, blocos):
+        """Desenha as páginas do guia (ver guia.py)."""
+        for b in blocos:
+            t = b["t"]
+            if t == "h":
+                self._titulo(v, b["x"])
+            elif t == "p":
+                c = b.get("c", "")
+                v.addWidget(rotulo(b["x"], 11 if c == "nota" else 12, {"bom": tema.BOM, "ruim": tema.RUIM,
+                                   "fraco": tema.FRACO, "nota": tema.FRACO}.get(c), c in ("bom", "ruim", "forte")))
+            elif t == "tipos":
+                w = etiquetas(b["v"])
+                if b.get("fim"):
+                    h = QHBoxLayout()
+                    h.addWidget(w, 1)
+                    h.addWidget(rotulo(b["fim"], 12, tema.FRACO, quebra=False))
+                    v.addLayout(h)
+                else:
+                    v.addWidget(w)
+            elif t == "linha":
+                cor = {"bom": tema.BOM, "ruim": tema.RUIM}.get(b.get("c"))
+                v.addWidget(linha(b["n"], etiquetas(b["tipos"]) if "tipos" in b else rotulo(b["x"], 12, cor)))
+            elif t == "botao":
+                w = Opcao(b["x"], True, forte=True)
+                w.clicked.connect(lambda _=0, b=b: self._acao(b["a"], b["v"]))
+                v.addWidget(w, 0, Qt.AlignLeft)
+            elif t == "opcoes":
+                w = QWidget()
+                fl = Fluxo(4)
+                w.setLayout(fl)
+                for k, nome, on, _ in b["v"]:
+                    o = Opcao(nome, True)
+                    o.setChecked(on)
+                    o.clicked.connect(lambda _=0, a=b["a"], k=k: self._acao(a, k))
+                    fl.addWidget(o)
+                v.addWidget(w)
+            elif t == "item":
+                w = Item(b["x"], b.get("tipos", ()), None, b.get("det", ""))
+                w.clicked.connect(lambda _=0, b=b: self._acao(b["a"], b["v"]))
+                v.addWidget(w)
+            elif t == "golpes":
+                v.addWidget(self._tabela(b["v"]))
+            elif t == "espera":
+                self._esperando(v, {"id": b["v"]})
+
+    def _tabela(self, linhas, contra=None, proprios=()):
+        w = Golpes(linhas, contra, proprios)
+        w.clicado.connect(lambda n: (c := self.guia.golpe_por_nome(n)) and self.abrir_pagina(c))
+        return w
 
     def _esperando(self, v, g):
         pid = g["id"]
@@ -402,7 +489,7 @@ class Painel(QWidget):
         v.addWidget(linha("Jogo", f"{nome} ({' e '.join(jogos)})", 50))
         if self.local_atual:
             v.addWidget(linha("Local", self.local_atual, 50))
-        b = Opcao("Buscar um Pokémon", True, forte=True)
+        b = Opcao("Buscar Pokémon, golpes, itens…", True, forte=True)
         b.clicked.connect(lambda: self.abrir_busca(True))
         v.addWidget(b, 0, Qt.AlignLeft)
 
@@ -417,13 +504,14 @@ class Painel(QWidget):
     def _busca(self, v):
         if self.nomear:
             v.addWidget(rotulo(f"Qual é a espécie de “{self.nomear}”?", 12, tema.FRACO))
+        else:
+            self._blocos(v, [{"t": "opcoes", "a": "filtro", "v": [[k, n, k == self.filtro, False] for k, n in FILTROS]}])
         res = self._resultados()
         if self.campo.text().strip() and not res:
-            v.addWidget(rotulo("Nenhum Pokémon com esse nome até a 5ª geração.", 12, tema.FRACO))
-        for p in res:
-            b = Item(p["name"], p["types"])
-            b.clicked.connect(lambda _=0, i=p["id"]: self._escolheu(i))
-            v.addWidget(b)
+            v.addWidget(rotulo("Nada com esse nome até a 5ª geração.", 12, tema.FRACO))
+        if not self.nomear and not self.campo.text().strip() and self.filtro == "tudo":
+            v.addWidget(rotulo("Digite o nome em inglês, como aparece no jogo, ou escolha um filtro para ver a lista.", 12, tema.FRACO))
+        self._blocos(v, res)
 
     def _resumo(self, v, lado, g, d):
         pid, tipos = g["id"], self.tipos(g["id"])
@@ -464,7 +552,11 @@ class Painel(QWidget):
         self._titulo(v, "Habilidades")
         if d:
             for a in d["abilities"]:
-                v.addWidget(rotulo(a["name"] + (" (oculta)" if a["hidden"] else ""), 12, None, True))
+                nome, chave = a["name"] + (" (oculta)" if a["hidden"] else ""), self.guia.habilidade_por_nome(a["name"])
+                w = Elo(nome) if chave else rotulo(nome, 12, None, True)
+                if chave:
+                    w.clicado.connect(lambda c=chave: self.abrir_pagina(c))
+                v.addWidget(w)
                 if a["desc"]:
                     v.addWidget(rotulo(a["desc"], 12, tema.FRACO))
         else:
@@ -507,9 +599,9 @@ class Painel(QWidget):
                     sabe = [x for x in sabe if x[1] != r[1]] + [r]
             if sabe:
                 self._titulo(v, f"Prováveis no nível {nivel}")
-                v.addWidget(Golpes(sabe[-4:][::-1], contra, tipos))
+                v.addWidget(self._tabela(sabe[-4:][::-1], contra, tipos))
                 self._titulo(v, "Todos por nível")
-        v.addWidget(Golpes(linhas, contra, tipos))
+        v.addWidget(self._tabela(linhas, contra, tipos))
         v.addWidget(rotulo("Lista de Black 2 e White 2. Alguns golpes podem ser diferentes no PokeMMO.", 11, tema.FRACO))
 
     def _evolucao(self, v, lado, g, d):
@@ -531,7 +623,7 @@ class Painel(QWidget):
                     self.pedir_sprite.emit(pid)
                 b = Item(nome, (), f, det)
                 b.setToolTip(det)
-                b.clicked.connect(lambda _=0, i=pid: self.abrir_pokemon(i))
+                b.clicked.connect(lambda _=0, i=pid: self.abrir_pagina(i))
                 v.addWidget(b)
 
     def _locais(self, v, lado, g, d):
