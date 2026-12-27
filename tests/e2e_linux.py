@@ -92,6 +92,12 @@ def main(binario):
         erros = [ln for ln in registro.read_text("utf8").splitlines() if " ERROR " in ln]
         assert not erros, erros
         print("TUDO CERTO")
+    except BaseException:
+        for f in sorted((dados / "PokeOverlay").rglob("*")):
+            print(f.relative_to(dados), f.stat().st_size)
+        print((dados / "PokeOverlay/log.txt").read_text("utf8")[-4000:])
+        subprocess.run(["import", "-window", "root", "e2e.png"], check=False)
+        raise
     finally:
         app.terminate()
         jogo.terminate()
