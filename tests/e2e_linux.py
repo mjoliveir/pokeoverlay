@@ -82,8 +82,9 @@ def main(binario):
 
         def fichas():
             "as fichas do Pokémon DB não chegaram"
-            nomes = {json.loads(p.read_text("utf8")).get("name") for p in (dados / "PokeOverlay/pokemon").glob("*.json")}
-            return {"Nidoran♀", "Staryu"} <= nomes and nomes
+            prontas = {int(p.stem) for p in (dados / "PokeOverlay/pokemon").glob("*.json")
+                       if json.loads(p.read_text("utf8"))["moves"]}
+            return prontas == {29, 120} and prontas         # Nidoran♀ e Staryu, e mais nenhum
         print("leu e baixou:", espera(fichas, 45))
         time.sleep(3)
         subprocess.run(["import", "-window", "root", "e2e.png"], check=False)
