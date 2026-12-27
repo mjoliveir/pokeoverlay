@@ -109,9 +109,23 @@ def main(apk):
     sh("am", "start", "-W", "-n", f"{PAC}/com.pokeoverlay.MainActivity")
     time.sleep(3)
 
+    def acha(textos):
+        return re.search(rf'text="(?:{textos})"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', sh("cat", "/sdcard/u.xml", ok=False))
+
+    def fecha_avisos():
+        """O emulador do GitHub é lento e o próprio sistema dele avisa que travou, por cima de tudo."""
+        for _ in range(5):
+            sh("uiautomator", "dump", "/sdcard/u.xml", ok=False)
+            m = acha("Wait|Close app") if "isn't responding" in sh("cat", "/sdcard/u.xml", ok=False).replace("&apos;", "'") else None
+            if not m:
+                return
+            x0, y0, x1, y1 = map(int, m.groups())
+            toca((x0 + x1) / 2, (y0 + y1) / 2)
+            time.sleep(1)
+
     def botao():
-        sh("uiautomator", "dump", "/sdcard/u.xml", ok=False)
-        return re.search(r'text="(?:Ligar o overlay|Jogar com o overlay)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', sh("cat", "/sdcard/u.xml", ok=False))
+        fecha_avisos()
+        return acha("Ligar o overlay|Jogar com o overlay")
     m = espera(botao, 60)
     foto("1_inicio")
     if not m:
@@ -126,7 +140,8 @@ def main(apk):
     for nome, caso in (("deitado", "fhd_deitado_16_simples"), ("em_pe", "em_pe_16_simples")):
         sh("am", "start", "-W", "-n", f"{PAC}/com.pokeoverlay.ProvaActivity", "--activity-clear-task",
            "--es", "mostrar", f"/data/local/tmp/casos/{caso}.png")
-        time.sleep(7)
+        time.sleep(6)
+        fecha_avisos()
         foto(f"2_{nome}_icone")
         i = icone()
         confere(f"{nome}: ícone na tela", bool(i), str(i))
