@@ -141,7 +141,7 @@ class Icone(QWidget):
 
 
 class Pontes(QObject):
-    dados = Signal(int, str)
+    dados = Signal(object, str)
 
 
 class Overlay(QObject):
@@ -316,8 +316,7 @@ class Overlay(QObject):
 
     # ------------------------------------------------------------ dados
     def pedir(self, pid):
-        d = self.db.cached(pid)
-        if (d and d["moves"] is not None) or pid in self.pedidos:
+        if self.db.completo(pid) or pid in self.pedidos:
             return
         if time.monotonic() - self._falhou.get(pid, -99) < 15 and pid in self.painel.erros:
             return
@@ -328,7 +327,7 @@ class Overlay(QObject):
                 self.db.fetch(pid, lambda: self.pontes.dados.emit(pid, ""))
                 erro = ""
             except Exception as e:
-                log.warning("Pokémon %s: %r", pid, e)
+                log.warning("página %s: %r", pid, e)
                 erro = str(e) or "erro"
             self.pedidos.discard(pid)
             if erro:
@@ -351,7 +350,7 @@ class Overlay(QObject):
         self.imgs.submit(tarefa)
 
     def _chegou(self, pid, erro):
-        if pid < 0:
+        if isinstance(pid, int) and pid < 0:
             self.painel._assinatura = None
             self.painel.redesenhar()
         else:

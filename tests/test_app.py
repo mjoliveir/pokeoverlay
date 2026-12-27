@@ -150,3 +150,50 @@ def test_apelido_e_lembrado(jogo):
     QTest.keyClick(jogo.painel.campo, Qt.Key_Return)
     assert jogo.painel.batalha.meus[0]["id"] == 143
     assert json.loads(jogo.cfg.read_text("utf8"))["apelidos"] == {"fofão": 143}
+
+
+def test_busca_de_golpes_abre_a_pagina_e_volta(jogo):
+    from pokeoverlay.ui.pecas import Elo, Golpes
+    painel = jogo.painel
+    corpo = lambda tipo: painel.rolagem.widget().findChildren(tipo)
+    jogo.abrir(True)
+    jogo.tela["img"] = imagem("full_health_nidoran_female")
+    assert espera(lambda: painel.batalha.adversarios and painel.batalha.meus)
+    QTest.mouseClick(painel.b_busca, Qt.LeftButton)
+    QTest.keyClicks(painel.campo, "flamet")
+    QTest.qWait(50)
+    QTest.mouseClick(corpo(Item)[0], Qt.LeftButton)
+    assert painel.consulta == "golpe:flamethrower" and not painel.buscando
+    assert [w.nome for w in painel.area_lut.findChildren(Lutador)][-1] == "Flamethrower"
+    quem = corpo(Item)[0]
+    QTest.mouseClick(quem, Qt.LeftButton)                   # um Pokémon que aprende o golpe
+    assert isinstance(painel.consulta, int)
+    painel.trocar_aba("Resumo")
+    assert not corpo(Elo)                                          # "Teste" não é uma habilidade de verdade
+    tabela = painel._tabela([["1", "ThunderShock", "Electric", "special", "40", "100"]])
+    tabela.clicado.emit("ThunderShock")
+    assert painel.consulta == "golpe:thunder-shock"
+    for esperado in (int, "golpe:flamethrower", "adv"):
+        QTest.mouseClick([b for b in corpo(Opcao) if b.text() == "‹ Voltar"][0], Qt.LeftButton)
+        if esperado is int:
+            assert isinstance(painel.consulta, int)
+        else:
+            assert esperado in (painel.consulta, painel.escolha[0])
+    assert not painel.pilha
+    t = Golpes([["", "Tackle", "Normal", "physical", "50", "100"]])
+    t.resize(320, 60)
+    vistos = []
+    t.clicado.connect(vistos.append)
+    QTest.mouseClick(t, Qt.LeftButton, pos=QPoint(20, 30))
+    QTest.mouseClick(t, Qt.LeftButton, pos=QPoint(20, 5))    # o cabeçalho não abre nada
+    assert vistos == ["Tackle"]
+
+
+def test_filtros_da_busca(jogo):
+    painel = jogo.painel
+    jogo.abrir(True)
+    QTest.mouseClick(painel.b_busca, Qt.LeftButton)
+    for nome in ("Golpes", "Habilidades", "Itens", "Locais", "Tipos", "Naturezas", "Pokémon"):
+        b = [b for b in painel.rolagem.widget().findChildren(Opcao) if b.text() == nome][0]
+        QTest.mouseClick(b, Qt.LeftButton)
+        assert painel.buscando and len(painel.rolagem.widget().findChildren(Item)) > 15, nome
