@@ -9,6 +9,7 @@ Um overlay para o PokeMMO que reconhece os Pokémon da batalha e mostra o que im
 - Reconhece sozinho o adversário e o seu Pokémon, em batalhas simples, duplas e hordas.
 - Mostra em que tipo bater, o que evitar, quem é mais rápido, habilidades e status base.
 - Lista golpes com o efeito contra o seu Pokémon, evoluções, locais, EVs, captura e o resto da ficha.
+- Busca qualquer coisa: Pokémon, golpes, habilidades, itens, tipos, naturezas e locais. A página do golpe mostra poder, efeito, quem aprende e quanto ele causa no adversário que está na tela.
 - Percebe pela tela em que região você está (Kanto, Johto, Hoenn, Sinnoh ou Unova) e usa os dados do jogo certo.
 - Fica escondido em um ícone pequeno dentro da janela do jogo e nunca tira o teclado dele, a não ser enquanto você digita na busca.
 - Usa a tabela de tipos da 5ª geração, a mesma do PokeMMO (sem o tipo Fada).
@@ -42,7 +43,8 @@ O Android pede essa última permissão de novo sempre que a captura para, por ex
 1. Abra o PokeMMO e o PokeOverlay, em qualquer ordem.
 2. Clique na Poké Bola que aparece dentro do jogo. Ela acende quando há uma batalha.
 3. Arraste o ícone ou o topo do painel para mudar de lugar, e o canto de baixo para mudar o tamanho. Ele lembra.
-4. Clique com o botão direito no ícone para voltar à posição original ou sair.
+4. Clique na lupa para buscar. Os nomes são em inglês, como no jogo, mas "fogo", "rota 110" e "tm35" também funcionam. Clicar em um golpe, em uma habilidade ou em um Pokémon abre a página dele, e "Voltar" retorna.
+5. Clique com o botão direito no ícone para voltar à posição original ou sair.
 
 No celular é igual: toque na Poké Bola, arraste o painel pela faixa de cima e mude o tamanho pelo canto de baixo. Ele guarda um lugar para o celular em pé e outro para deitado.
 
@@ -74,6 +76,6 @@ Os testes baixam capturas do projeto [ShakeChecker](https://github.com/ghostpixx
 
 ## Créditos
 
-Dados e desenhos: [Pokémon Database](https://pokemondb.net), consultado aos poucos e guardado no seu aparelho. OCR no Linux: [Tesseract](https://github.com/tesseract-ocr/tesseract) (Apache 2.0). OCR no Android: ML Kit, no próprio aparelho. Pokémon é marca da Nintendo, Creatures e GAME FREAK. Este projeto não tem ligação com elas nem com o PokeMMO.
+Valores da 5ª geração e quem aprende cada golpe: [PokéAPI](https://github.com/PokeAPI/pokeapi) (BSD). Dados e desenhos: [Pokémon Database](https://pokemondb.net), consultado aos poucos e guardado no seu aparelho. OCR no Linux: [Tesseract](https://github.com/tesseract-ocr/tesseract) (Apache 2.0). OCR no Android: ML Kit, no próprio aparelho. Pokémon é marca da Nintendo, Creatures e GAME FREAK. Este projeto não tem ligação com elas nem com o PokeMMO.
 
 Licença [MIT](LICENSE).

@@ -82,11 +82,20 @@ def main(apk):
 
     # 1. leitura com o ML Kit
     sh("am", "start", "-W", "-n", f"{PAC}/com.pokeoverlay.ProvaActivity", "--es", "casos", "/data/local/tmp/casos")
-    r = json.loads(espera(lambda: le("prova.json"), 150) or "{}")
+    r = {}
+
+    def pronto():
+        try:
+            r.update(json.loads(le("prova.json") or "{}"))
+        except ValueError:
+            pass
+        return "erro" in r or len(r) == len(tudo)
+    espera(pronto, 900)         # o emulador do GitHub é bem mais lento que um celular
+    print("lidos", len(r), "de", len(tudo), "ms por tela:", [x.get("ms") for x in r.values() if isinstance(x, dict)])
     if "erro" in r or not r:
         raise SystemExit(f"o núcleo não abriu: {r}\n{adb('logcat', '-d', '-t', '300')[-6000:]}")
     for n, (_, adv, meu) in tudo.items():
-        x = r[n + ".png"]
+        x = r.get(n + ".png", {})
         confere(f"leitura {n}", (x.get("adv"), x.get("meu")) == (adv, meu), json.dumps(x, ensure_ascii=False)[:600])
         confere(f"local {n}", x.get("local") == "Route 110")
 
@@ -138,6 +147,14 @@ def main(apk):
         confere(f"{nome}: busca abre a ficha", bool(espera(lambda: "282.json" in le_pasta(), 40)))
         time.sleep(1)
         foto(f"6_{nome}_consulta")
+        # busca de golpe: a página abre sem internet
+        toca(p[2] - dens * (8 + 44 + 6 + 22), p[1] + dens * 48)
+        time.sleep(3)
+        sh("input", "text", "flamethrower")
+        time.sleep(2)
+        sh("input", "keyevent", "66")
+        time.sleep(2)
+        foto(f"7_{nome}_golpe")
         confere(f"{nome}: painel volta ao lugar", painel() == p, f"{painel()} {p}")
         # arrastar pela faixa de cima e recolher
         sh("input", "swipe", *map(str, map(int, (p[0] + w / 2, p[1] + 12 * dens, p[0] + w / 2 + 60 * dens, p[1] + 52 * dens, 400))))
