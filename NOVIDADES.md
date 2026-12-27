@@ -4,3 +4,4 @@ Primeira versão do PokeOverlay.
 - Fraquezas, golpes, evoluções, locais e ficha completa do Pokémon DB.
 - Percebe a região em que você está jogando.
 - Windows: `PokeOverlay.exe`. Linux: `PokeOverlay-linux-x64.tar.gz`, com instalador.
+- Android 8 ou mais novo: `PokeOverlay.apk`, com o painel ajustado para o celular em pé ou deitado.
