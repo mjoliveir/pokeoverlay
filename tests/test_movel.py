@@ -82,3 +82,27 @@ def test_tela_enorme_e_reduzida(motor):
     im = np.asarray(tela(3200, 1440, 2.6, 16, []).convert("RGBA"))
     motor.quadro(im.tobytes(), 3200, 1440, 3200 * 4)
     assert visto[0].shape == (1080, 2400, 3)
+
+
+def test_busca_de_golpes_e_voltar(motor):
+    batalha(motor, [lido(253, "Grovyle", 22)], [])
+    motor.acao("busca", "1")
+    d = json.loads(motor.acao("termo", "flamethr"))
+    item = next(b for b in d["corpo"] if b["t"] == "item")
+    assert item["x"] == "Flamethrower" and item["tipos"] == [["Fire", "Fogo", ""]]
+    d = json.loads(motor.acao("abrir", item["v"]))
+    assert [x["titulo"] for x in d["topo"]] == ["Inimigo", "Golpe"] and not d["buscando"] and not d["abas"]
+    assert any(b.get("x", "").startswith("2× contra Grovyle") for b in d["corpo"])
+    quem = next(b for b in d["corpo"] if b["t"] == "item")
+    assert json.loads(motor.acao("abrir", quem["v"]))["topo"][1]["nome"] == quem["x"]
+    d = json.loads(motor.acao("voltar", "1"))
+    assert d["topo"][1]["nome"] == "Flamethrower" and d["volta"]
+    d = json.loads(motor.acao("voltar", "1"))
+    assert d["topo"][0]["on"] and d["abas"] and d["corpo"][0]["t"] != "voltar"
+    assert json.loads(motor.acao("golpe", "ThunderPunch"))["topo"][1]["nome"] == "Thunder Punch"
+    for f in ("golpe", "habilidade", "item", "local", "tipo", "natureza", "tudo"):
+        motor.acao("busca", "1")
+        d = json.loads(motor.acao("filtro", f))
+        assert f == "tudo" or sum(b["t"] == "item" for b in d["corpo"]) > 15
+    motor.acao("termo", "²")
+    assert json.loads(motor.acao("abrir", "local:hoenn-route-110"))["corpo"]

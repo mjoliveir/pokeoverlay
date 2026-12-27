@@ -49,7 +49,7 @@ android {
 val nucleo = tasks.register<Sync>("copiarNucleo") {
     from("../../pokeoverlay") {
         into("pokeoverlay")
-        include("__init__.py", "pokedb.py", "vision.py", "batalha.py", "texto.py", "parecido.py", "movel.py",
+        include("__init__.py", "pokedb.py", "vision.py", "batalha.py", "guia.py", "texto.py", "parecido.py", "movel.py",
                 "seed/*.json", "system/__init__.py", "system/android.py")
     }
     into(layout.buildDirectory.dir("nucleo"))

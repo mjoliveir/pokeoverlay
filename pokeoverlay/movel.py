@@ -13,6 +13,7 @@ from PIL import Image
 
 from . import texto
 from .batalha import Batalha, Regiao, chave_apelido
+from .guia import FILTROS, Guia
 from .pokedb import CACHE, CHART, TYPES, PokeDB, effectiveness
 from .system import android
 from .vision import Reader
@@ -26,6 +27,7 @@ class Motor:
         """`ponte` é o app: ler(bytes, largura, altura) -> JSON com as linhas de texto; mudou() avisa que há tela nova."""
         self.ponte = android.leitor = ponte
         self.db = PokeDB()
+        self.guia = Guia(self.db)
         self.arq = CACHE / "config.json"
         self.prefs = {"apelidos": {}, "regiao": "hoenn"}
         try:
@@ -40,6 +42,7 @@ class Motor:
         self.lado, self.pos, self.consulta = "adv", 0, None
         self.aba, self.grupo, self.regiao_vista = "Resumo", None, None
         self.buscando, self.termo, self.nomear = False, "", None
+        self.filtro, self.tudo, self.pilha, self.volta = "tudo", False, [], False
         self._inimigos, self._t_linhas = set(), -99.0
 
     # ------------------------------------------------------------ leitura
@@ -77,7 +80,7 @@ class Motor:
             if nova or (ids - self._inimigos and self.lado == "meu"):
                 self.lado, self.pos = "adv", 0
             if nova:
-                self.consulta = None
+                self.consulta, self.pilha = None, []
             self._inimigos = ids
             for g in self._grupos("adv") + self._grupos("meu"):
                 if g["id"]:
@@ -98,8 +101,7 @@ class Motor:
             log.exception("não deu para salvar as preferências")
 
     def _pedir(self, pid):
-        d = self.db.cached(pid)
-        if (d and d["moves"] is not None) or pid in self.pedidos or time.monotonic() - self.erros.get(pid, -99) < 15:
+        if self.db.completo(pid) or pid in self.pedidos or time.monotonic() - self.erros.get(pid, -99) < 15:
             return
         self.pedidos.add(pid)
 
@@ -108,7 +110,7 @@ class Motor:
                 self.db.fetch(pid, self.ponte.mudou)
                 self.erros.pop(pid, None)
             except Exception as e:
-                log.warning("Pokémon %s: %r", pid, e)
+                log.warning("página %s: %r", pid, e)
                 self.erros[pid] = time.monotonic()
             self.pedidos.discard(pid)
             self.ponte.mudou()
@@ -133,13 +135,23 @@ class Motor:
 
     # ------------------------------------------------------------ toques
     def acao(self, nome, valor=""):
+        chave = int(valor) if valor.isdecimal() else valor
         if nome == "aba":
             self.aba, self.regiao_vista = valor, None
         elif nome == "lutador":
             self.lado, pos = valor.split(":")
             self.pos, self.buscando = int(pos), False
+            if self.lado != "busca":
+                self.pilha = []
         elif nome == "grupo":
-            self.grupo = valor
+            self.grupo, self.tudo = valor, False
+        elif nome == "tudo":
+            self.tudo = True
+        elif nome == "filtro":
+            self.filtro = valor
+        elif nome == "voltar" and self.pilha:
+            self.lado, self.pos, self.consulta, self.aba, self.grupo, self.tudo = self.pilha.pop()
+            self.volta = True
         elif nome == "regiao":
             self.regiao_vista = valor
         elif nome == "busca":
@@ -149,19 +161,27 @@ class Motor:
         elif nome == "termo":
             self.termo = valor
         elif nome == "tentar":
-            self.erros.pop(int(valor), None)
-            self._pedir(int(valor))
+            self.erros.pop(chave, None)
+            self._pedir(chave)
         elif nome == "abrir":
-            pid, self.buscando = int(valor), False
+            lado, _ = self._atual()
+            if not self.nomear and lado and not (lado == "busca" and self.consulta == chave):
+                self.pilha = self.pilha[-30:] + [(self.lado, self.pos, self.consulta, self.aba, self.grupo, self.tudo)]
+            self.buscando = False
             if self.nomear:
-                self.prefs["apelidos"][chave_apelido(self.nomear)] = pid
+                self.prefs["apelidos"][chave_apelido(self.nomear)] = chave
                 self._salvar()
                 b = self.batalha
                 b.adversarios, b.meus = b._resolve(b.adversarios), b._resolve(b.meus)
                 self.nomear = None
             else:
-                self.consulta, self.lado, self.pos, self.grupo = pid, "busca", 0, None
-            self._pedir(pid)
+                self.consulta, self.lado, self.pos, self.grupo, self.tudo = chave, "busca", 0, None, False
+            if isinstance(chave, int) or chave.startswith("local:"):
+                self._pedir(chave)
+        elif nome == "golpe":
+            achou = self.guia.golpe_por_nome(valor)
+            if achou:
+                return self.acao("abrir", achou)
         return self.tela()
 
     # ------------------------------------------------------------ painel
@@ -169,7 +189,9 @@ class Motor:
         return Batalha.grupos(self.batalha.adversarios if lado == "adv" else self.batalha.meus)
 
     def _atual(self):
-        so = lambda: ("busca", {"id": self.consulta, "raw": "", "niveis": [], "sexo": "", "qtd": 1})
+        guia = isinstance(self.consulta, str)
+        so = lambda: ("busca", {"id": None if guia else self.consulta, "guia": self.consulta if guia else None, "raw": "",
+                                "niveis": [], "sexo": "", "qtd": 1})
         if self.lado == "busca" and self.consulta:
             return so()
         for lado in dict.fromkeys([self.lado, "adv", "meu"]):
@@ -198,13 +220,24 @@ class Motor:
                              "img": self._sprite(x["id"]) if x["id"] else "", "acao": f"{l}:{i}",
                              "on": lado == l and (x["id"], x["raw"]) == (g["id"], g["raw"])})
         if self.consulta:
-            topo.append({"titulo": "Consulta", "det": "", "lado": "busca", "nome": self.db.by_id[self.consulta]["name"],
-                         "img": self._sprite(self.consulta), "acao": "busca:0", "on": lado == "busca"})
+            topo.append({"titulo": self.guia.rotulo(self.consulta), "det": "", "lado": "busca",
+                         "nome": self.guia.nome(self.consulta),
+                         "img": self._sprite(self.consulta) if isinstance(self.consulta, int) else "", "acao": "busca:0", "on": lado == "busca"})
         self.v = []
+        if lado == "busca" and self.pilha and not self.buscando:
+            self.v.append({"t": "voltar", "x": "‹ Voltar", "a": "voltar", "v": "1"})
         if self.buscando:
             self._busca()
         elif not g:
             self._vazio()
+        elif g.get("guia"):
+            alvo = next((x for x in self._grupos("adv") if x["id"]), None)
+            for b in self.guia.pagina(g["guia"], alvo and (self.db.by_id[alvo["id"]]["name"], self._ficha(alvo["id"])["types"]),
+                                      self.grupo, self.tudo, self.regiao.atual, g["guia"] in self.erros):
+                if b["t"] == "espera":
+                    self._espera(b["v"])
+                else:
+                    self.v.append(self._pronto(b))
         elif not g["id"]:
             self._h(f"“{g['raw']}” é qual Pokémon?")
             self._p("Parece um apelido. Escolha a espécie uma vez e eu lembro nas próximas batalhas.", "fraco")
@@ -212,9 +245,11 @@ class Motor:
         else:
             [self._resumo, self._golpes, self._evolucao, self._locais, self._dados][ABAS.index(self.aba)](
                 lado, g, self.db.cached(g["id"]))
-        return json.dumps({"topo": topo, "abas": ABAS if g and g["id"] and not self.buscando else [], "aba": self.aba,
+        volta, self.volta = self.volta, False
+        return json.dumps({"topo": topo, "volta": volta, "nomear": bool(self.nomear), "abas": ABAS if g and g["id"] and not self.buscando else [], "aba": self.aba,
                            "buscando": self.buscando, "corpo": self.v,
-                           "chave": [self.buscando, self.aba, self.grupo, g and g["id"], lado]}, ensure_ascii=False)
+                           "chave": [self.buscando, self.aba, self.grupo, g and (g["id"] or g.get("guia") or g["raw"]), lado,
+                                     (self.termo, self.filtro) if self.buscando else None]}, ensure_ascii=False)
 
     def _h(self, x): self.v.append({"t": "h", "x": x})
     def _p(self, x, c=""): self.v.append({"t": "p", "x": x, "c": c})
@@ -222,6 +257,26 @@ class Motor:
     @staticmethod
     def _tipos(l):
         return [[t, texto.TIPO.get(t, t), m] for t, m in l]
+
+    def _pronto(self, b):
+        """Bloco do guia com os tipos traduzidos, como o HTML espera."""
+        if b["t"] == "golpes":
+            return self._tabela(b["v"])
+        b = dict(b)
+        k = "v" if b["t"] == "tipos" else "tipos"
+        if k in b:
+            b[k] = self._tipos(t if isinstance(t, (tuple, list)) else (t, "") for t in b[k])
+        return b
+
+    @staticmethod
+    def _tabela(linhas, contra=None, proprios=()):
+        out = []
+        for r in linhas:
+            m = effectiveness(r[2], contra) if contra and r[3] != "status" and r[2] in CHART else None
+            out.append([r[0], r[1], r[2], texto.TIPO.get(r[2], r[2]), texto.CATEGORIA.get(r[3], ""), r[4], r[5],
+                        "" if m is None else texto.vezes(m), "" if m in (None, 1) else "bom" if m > 1 else "ruim",
+                        r[2] in proprios and r[3] != "status"])
+        return {"t": "golpes", "v": out, "contra": bool(contra)}
 
     def _espera(self, pid):
         if pid in self.erros:
@@ -238,27 +293,20 @@ class Motor:
         self.v.append({"t": "linha", "n": "Jogo", "x": f"{nome} ({' e '.join(jogos)})"})
         if self.regiao.local:
             self.v.append({"t": "linha", "n": "Local", "x": self.regiao.local})
-        self.v.append({"t": "botao", "x": "Buscar um Pokémon", "a": "busca", "v": "1"})
-
-    def resultados(self):
-        limpa = lambda s: s.lower().strip().replace("é", "e").replace("'", "").replace(".", "").replace("-", " ")
-        t = limpa(self.termo)
-        if not t:
-            return []
-        if t.isdigit():
-            return [p for p in self.db.index if str(p["id"]) == t]
-        ini = [p for p in self.db.index if limpa(p["name"]).startswith(t)]
-        return (ini + [p for p in self.db.index if t in limpa(p["name"]) and p not in ini])[:30]
+        self.v.append({"t": "botao", "x": "Buscar Pokémon, golpes, itens…", "a": "busca", "v": "1"})
 
     def _busca(self):
         if self.nomear:
             self._p(f"Qual é a espécie de “{self.nomear}”?", "fraco")
-        res = self.resultados()
+            res = self.guia.buscar(self.termo, "pokemon", limite=30) if self.termo.strip() else []
+        else:
+            self.v.append({"t": "opcoes", "a": "filtro", "v": [[k, n, k == self.filtro, False] for k, n in FILTROS]})
+            res = self.guia.buscar(self.termo, self.filtro, self.regiao.atual)
         if self.termo.strip() and not res:
-            self._p("Nenhum Pokémon com esse nome até a 5ª geração.", "fraco")
-        for p in res:
-            self.v.append({"t": "item", "x": p["name"], "tipos": self._tipos((t, "") for t in p["types"]),
-                           "a": "abrir", "v": str(p["id"])})
+            self._p("Nada com esse nome até a 5ª geração.", "fraco")
+        if not self.nomear and not self.termo.strip() and self.filtro == "tudo":
+            self._p("Digite o nome em inglês, como aparece no jogo, ou escolha um filtro para ver a lista.", "fraco")
+        self.v += [self._pronto(b) for b in res]
 
     def _resumo(self, lado, g, d):
         pid, f = g["id"], self._ficha(g["id"])
@@ -293,7 +341,9 @@ class Motor:
         self._h("Habilidades")
         if d:
             for a in d["abilities"]:
-                self._p(a["name"] + (" (oculta)" if a["hidden"] else ""), "forte")
+                chave, nome = self.guia.habilidade_por_nome(a["name"]), a["name"] + (" (oculta)" if a["hidden"] else "")
+                self.v.append({"t": "elo", "x": nome, "a": "abrir", "v": chave} if chave else
+                              {"t": "p", "x": nome, "c": "forte"})
                 if a["desc"]:
                     self._p(a["desc"], "fraco")
         else:
@@ -315,14 +365,7 @@ class Motor:
         atual = self.grupo if self.grupo in grupos else grupos[0]
         self.v.append({"t": "opcoes", "a": "grupo", "v": [[k, texto.GRUPO.get(k, k), k == atual, False] for k in grupos]})
 
-        def tabela(linhas):
-            out = []
-            for r in linhas:
-                m = effectiveness(r[2], contra) if contra and r[3] != "status" and r[2] in CHART else None
-                out.append([r[0], r[1], r[2], texto.TIPO.get(r[2], r[2]), texto.CATEGORIA.get(r[3], ""), r[4], r[5],
-                            "" if m is None else texto.vezes(m), "" if m in (None, 1) else "bom" if m > 1 else "ruim",
-                            r[2] in proprios and r[3] != "status"])
-            self.v.append({"t": "golpes", "v": out, "contra": bool(contra)})
+        tabela = lambda linhas: self.v.append(self._tabela(linhas, contra, proprios))
         linhas = d["moves"][atual]
         if atual == "Moves learnt by level up" and g["niveis"]:
             nivel, sabe = max(g["niveis"]), []

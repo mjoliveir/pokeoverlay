@@ -30,13 +30,17 @@ class ProvaActivity : Activity() {
 
     private fun casos(pasta: File) = thread {
         val out = JSONObject()
+        fun grava() {       // a cada caso, para o teste acompanhar
+            File(filesDir, "prova.tmp").writeText(out.toString())
+            File(filesDir, "prova.tmp").renameTo(File(filesDir, "prova.json"))
+        }
         try {
             val n = Nucleo(this) {}
             pasta.listFiles()!!.filter { it.name.endsWith(".png") }.sorted().forEach {
                 out.put(it.name, try { JSONObject(n.provar(it.path)) } catch (e: Throwable) { JSONObject().put("erro", Log.getStackTraceString(e)) })
+                grava()
             }
         } catch (e: Throwable) { out.put("erro", Log.getStackTraceString(e)) }
-        File(filesDir, "prova.tmp").writeText(out.toString())
-        File(filesDir, "prova.tmp").renameTo(File(filesDir, "prova.json"))
+        grava()
     }
 }
