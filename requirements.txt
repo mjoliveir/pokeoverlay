@@ -1,0 +1,15 @@
+PySide6-Essentials>=6.8
+numpy>=2.0
+pillow>=11
+beautifulsoup4>=4.12
+lxml>=5
+rapidfuzz>=3.9
+winrt-runtime>=3; sys_platform == "win32"
+winrt-Windows.Foundation>=3; sys_platform == "win32"
+winrt-Windows.Foundation.Collections>=3; sys_platform == "win32"
+winrt-Windows.Globalization>=3; sys_platform == "win32"
+winrt-Windows.Graphics.Imaging>=3; sys_platform == "win32"
+winrt-Windows.Media.Ocr>=3; sys_platform == "win32"
+winrt-Windows.Storage.Streams>=3; sys_platform == "win32"
+tesserocr>=2.8; sys_platform == "linux"
+python-xlib>=0.33; sys_platform == "linux"
