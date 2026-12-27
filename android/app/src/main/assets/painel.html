@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<style>
+/* Paleta do HUD do jogo: azul-noite, contorno e destaque dourados. */
+:root { --fundo:#181928; --faixa:#22243a; --realce:#30334d; --ouro:#f2c94c; --texto:#ecedf4; --fraco:#a9adc4;
+        --bom:#6cd07a; --ruim:#ff7a6e; }
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body { margin:0; height:100%; background:var(--fundo); color:var(--texto); overflow:hidden;
+             font:500 15px/1.35 "Noto Sans", Roboto, sans-serif; user-select:none; -webkit-user-select:none; }
+body { display:flex; flex-direction:column; }
+button { font:inherit; color:inherit; background:none; border:0; padding:0; text-align:left; }
+#topo { display:flex; gap:6px; padding:0 8px 6px; align-items:stretch; }
+#lut { flex:1; min-width:0; display:flex; gap:6px; }
+#lut b.marca { align-self:center; font-size:17px; }
+.lut { flex:1 1 0; min-width:0; min-height:48px; display:flex; align-items:center; gap:5px; padding:3px 6px; border-radius:9px;
+       background:var(--faixa); border:1.5px solid transparent; }
+.lut.on { border-color:var(--ouro); background:var(--realce); }
+.lut img { width:38px; height:38px; object-fit:contain; image-rendering:pixelated; flex:none; margin:0 -3px; }
+.lut div { min-width:0; } .lut small { display:block; font-size:12px; line-height:1.25; white-space:nowrap; }
+.lut span { display:block; font-weight:700; font-size:14.5px; line-height:1.25; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.adv small { color:var(--ruim); } .meu small { color:var(--bom); } .busca small { color:var(--ouro); }
+.muitos .lut { flex-direction:column; gap:0; justify-content:center; padding:2px; }
+.muitos .lut img { width:30px; height:30px; } .muitos .lut span, .muitos .lut .tit { display:none; }
+.ic { flex:none; width:44px; min-height:48px; display:grid; place-items:center; border-radius:9px; }
+.ic.on { background:var(--realce); color:var(--ouro); } .ic:active { background:var(--realce); }
+.ic svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
+#campo { display:none; margin:0 8px 6px; padding:10px 12px; font:inherit; font-size:16px; color:var(--texto); background:#11121d;
+         border:1.5px solid #4a4e74; border-radius:9px; outline:0; user-select:text; -webkit-user-select:text; }
+#campo:focus { border-color:var(--ouro); }
+#campo::placeholder { color:var(--fraco); }
+#abas { display:flex; padding:0 4px; flex:none; }
+#abas button { flex:1 1 auto; min-height:40px; text-align:center; color:var(--fraco); font-size:14px; border-bottom:2.5px solid transparent; }
+#abas button.on { color:var(--texto); font-weight:700; border-color:var(--ouro); }
+#corpo { flex:1; overflow-y:auto; padding:8px 10px 26px; overscroll-behavior:contain; }
+#corpo > * { margin:0 0 7px; }
+h2 { font-size:15.5px; line-height:1.3; padding-top:6px; } #corpo > h2:first-child { padding-top:0; }
+p.fraco { color:var(--fraco); } p.nota { color:var(--fraco); font-size:13px; } p.forte { font-weight:700; margin-bottom:1px !important; }
+.bom { color:var(--bom); } .ruim { color:var(--ruim); }
+.tipos { display:flex; flex-wrap:wrap; gap:5px; align-items:center; }
+.tipo { display:inline-flex; border-radius:6px; overflow:hidden; font-weight:700; font-size:13.5px; line-height:26px; background:#0f101a; }
+.tipo i { font-style:normal; padding:0 9px; } .tipo u { text-decoration:none; padding:0 7px; }
+.fim { margin-left:auto; color:var(--fraco); }
+.linha { display:flex; gap:10px; align-items:baseline; } .linha > span { flex:none; width:98px; color:var(--fraco); }
+.linha > div { min-width:0; flex:1; }
+.botao { display:inline-block; background:var(--ouro); color:#181928; font-weight:700; padding:11px 18px; border-radius:9px; }
+.botao:active { filter:brightness(1.15); }
+.opcoes { display:flex; flex-wrap:wrap; gap:6px; }
+.opcoes button { min-height:36px; padding:0 13px; border-radius:9px; background:var(--faixa); color:var(--fraco); }
+.opcoes button.on { background:var(--ouro); color:#181928; font-weight:700; }
+.opcoes button.aqui::before { content:"• "; color:var(--ouro); } .opcoes button.on.aqui::before { color:inherit; }
+.item { display:flex; width:100%; min-height:48px; align-items:center; gap:8px; padding:4px 10px; background:var(--faixa); border-radius:9px; }
+.item:active { background:var(--realce); } .item img { width:42px; height:42px; image-rendering:pixelated; object-fit:contain; }
+.item .n { flex:1; min-width:0; font-weight:700; } .item small { display:block; font-weight:500; color:var(--fraco); font-size:13px; }
+.barra { display:grid; grid-template-columns:82px 34px 1fr; gap:8px; align-items:center; line-height:1.5; }
+.barra span { color:var(--fraco); } .barra b { text-align:right; }
+.trilho { position:relative; height:9px; border-radius:5px; background:var(--realce); }
+.trilho i { position:absolute; inset:0 auto 0 0; border-radius:5px; } .trilho u { position:absolute; top:-3px; width:2.5px; height:15px; background:var(--ouro); }
+table { width:100%; border-collapse:collapse; font-size:14px; table-layout:fixed; }
+th { font-weight:500; font-size:12px; color:var(--fraco); text-align:right; padding:0 2px 2px; }
+td { padding:5px 2px; text-align:right; } tr:nth-child(odd) td { background:var(--faixa); }
+td:first-child { border-radius:6px 0 0 6px; padding-left:6px; color:var(--fraco); text-align:left; font-size:12.5px; }
+td:last-child { border-radius:0 6px 6px 0; padding-right:6px; } th:last-child { padding-right:6px; }
+.gn { text-align:left !important; overflow-wrap:anywhere; line-height:1.2; } td .tipo { font-size:11.5px; line-height:20px; display:block; text-align:center; }
+td .tipo i { display:block; padding:0 2px; overflow:hidden; text-overflow:ellipsis; } td small { display:block; color:var(--fraco); font-size:11.5px; line-height:1.1; text-align:center; margin-top:1px; }
+@media (max-width:365px) { .tit { display:none; } .linha > span { width:86px; } #abas button { font-size:13px; } }
+</style>
+</head>
+<body>
+<div id="topo">
+  <div id="lut"></div>
+  <button class="ic" id="lupa" aria-label="Buscar um Pokémon"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
+  <button class="ic" id="fechar" aria-label="Recolher"><svg viewBox="0 0 24 24"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg></button>
+</div>
+<input id="campo" placeholder="Nome ou número do Pokémon" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+<div id="abas"></div>
+<div id="corpo"></div>
+<script>
+const COR = { Normal:"#A8A79B", Fire:"#F0803C", Water:"#5A92EE", Electric:"#F4CF3E", Grass:"#6DBE58", Ice:"#8AD6DA",
+  Fighting:"#C4453C", Poison:"#A757A8", Ground:"#DDBC62", Flying:"#9DAEF2", Psychic:"#F0628F", Bug:"#A6B530", Rock:"#B8A344",
+  Ghost:"#75609E", Dragon:"#7550EE", Dark:"#75604F", Steel:"#B2B4CB" };
+const $ = id => document.getElementById(id);
+const app = window.App || { acao() {}, fechar() {}, teclado() {} };
+let buscando = false, chave = "";
+
+// Tudo entra como texto, nunca como HTML: nomes lidos da tela podem conter qualquer coisa.
+function el(tag, cls, txt, ...filhos) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (txt != null) e.textContent = txt;
+  e.append(...filhos);
+  return e;
+}
+function botao(cls, txt, a, v, ...filhos) {
+  const b = el("button", cls, txt, ...filhos);
+  b.onclick = () => { if (a === "abrir") app.teclado(false); app.acao(a, String(v)); if (a === "nomear" || a === "busca") app.teclado(true); };
+  return b;
+}
+function img(src) { const i = el("img"); if (src) i.src = src; else i.style.visibility = "hidden"; return i; }
+function tipo([t, nome, m]) {
+  const c = COR[t] || "#888888", n = parseInt(c.slice(1), 16);
+  const claro = .299 * (n >> 16) + .587 * (n >> 8 & 255) + .114 * (n & 255) > 138;
+  const i = el("i", "", nome); i.style.cssText = `background:${c};color:${claro ? "#161724" : "#fff"}`;
+  return el("span", "tipo", null, i, ...(m ? [el("u", "", m)] : []));
+}
+const tipos = l => el("div", "tipos", null, ...l.map(tipo));
+const BLOCO = {
+  h: b => el("h2", "", b.x),
+  p: b => el("p", b.c, b.x),
+  tipos: b => { const d = tipos(b.v); if (b.fim) d.append(el("span", "fim", b.fim)); return d; },
+  linha: b => el("div", "linha", null, el("span", "", b.n), b.tipos ? el("div", "", null, tipos(b.tipos)) : el("div", b.c, b.x)),
+  botao: b => botao("botao", b.x, b.a, b.v),
+  opcoes: b => el("div", "opcoes", null, ...b.v.map(([v, x, on, aqui]) => botao((on ? "on " : "") + (aqui ? "aqui" : ""), x, b.a, v))),
+  item: b => botao("item", null, b.a, b.v, ...("img" in b ? [img(b.img)] : []),
+    el("span", "n", b.x, ...(b.det ? [el("small", "", b.det)] : [])), ...(b.tipos ? [tipos(b.tipos)] : [])),
+  barras: b => {
+    const d = el("div");
+    b.v.forEach((v, i) => {
+      const cheio = el("i"), t = el("div", "trilho", null, cheio);
+      cheio.style.cssText = `width:${Math.max(3, Math.min(v, 200) / 2)}%;background:hsl(${Math.min(v, 150) / 150 * 135},55%,60%)`;
+      if (b.o) { const u = el("u"); u.style.left = `calc(${Math.min(b.o[i], 200) / 2}% - 1px)`; t.append(u); }
+      d.append(el("div", "barra", null, el("span", "", b.n[i]), el("b", "", v), t));
+    });
+    d.append(el("div", "barra", null, el("span", "", "Total"), el("b", "", b.v.reduce((a, x) => a + x, 0))));
+    return d;
+  },
+  golpes: b => {
+    const longo = b.v.some(r => r[0].length > 3), pre = b.v.some(r => r[0]);
+    const larg = [pre ? longo ? 48 : 32 : 6, 0, 68, 36, 40, ...(b.contra ? [48] : [])];
+    const t = el("table"), cg = el("colgroup");
+    larg.forEach(w => { const c = el("col"); if (w) c.style.width = w + "px"; cg.append(c); });
+    t.append(cg, el("thead", "", null, el("tr", "", null, el("th"), el("th", "gn", "Golpe"), el("th"), el("th", "", "Pod."),
+      el("th", "", "Prec."), ...(b.contra ? [el("th", "", "Contra")] : []))));
+    const corpo = el("tbody");
+    for (const [n, nome, ti, tnome, cat, pod, prec, m, cor, forte] of b.v) {
+      const g = el("td", "gn", nome); if (forte) g.style.fontWeight = 700;
+      const c = el("td", cor, m); if (cor) c.style.fontWeight = 700;
+      corpo.append(el("tr", "", null, el("td", "", n), g, el("td", "", null, tipo([ti, tnome, ""]), el("small", "", cat)),
+        el("td", "", pod), el("td", "", prec), ...(b.contra ? [c] : [])));
+    }
+    t.append(corpo);
+    return t;
+  }
+};
+
+window.mostrar = function (e) {
+  const lut = $("lut");
+  lut.className = e.topo.length > 2 ? "muitos" : "";
+  lut.replaceChildren(...(e.topo.length ? e.topo.map(x => botao("lut " + x.lado + (x.on ? " on" : ""), null, "lutador", x.acao,
+    img(x.img), el("div", "", null, el("small", "", null, el("em", "tit", x.titulo + "  "), x.det), el("span", "", x.nome))))
+    : [el("b", "marca", "PokeOverlay")]));
+  lut.querySelectorAll("em").forEach(x => x.style.fontStyle = "normal");
+  $("lupa").classList.toggle("on", e.buscando);
+  const campo = $("campo");
+  if (e.buscando !== buscando) {
+    buscando = e.buscando;
+    campo.style.display = buscando ? "block" : "none";
+    campo.value = "";
+    if (buscando) campo.focus(); else campo.blur();
+  }
+  $("abas").replaceChildren(...e.abas.map(a => botao(a === e.aba ? "on" : "", a, "aba", a)));
+  const corpo = $("corpo"), k = JSON.stringify(e.chave), y = k === chave ? corpo.scrollTop : 0;
+  chave = k;
+  corpo.replaceChildren(...e.corpo.map(b => BLOCO[b.t](b)));
+  corpo.scrollTop = y;
+};
+$("campo").oninput = () => app.acao("termo", $("campo").value);
+$("campo").onkeydown = ev => { if (ev.key === "Enter") { const b = document.querySelector("#corpo .item"); if (b && $("campo").value.trim()) b.click(); } };
+$("campo").onfocus = () => app.teclado(true);
+$("lupa").onclick = () => { const abrir = !buscando; app.acao("busca", abrir ? "1" : "0"); app.teclado(abrir); };
+$("fechar").onclick = () => app.fechar();
+if (window.App) app.acao("", "");
+</script>
+</body>
+</html>

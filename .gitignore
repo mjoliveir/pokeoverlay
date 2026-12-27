@@ -7,3 +7,8 @@ dist/
 *.spec.bak
 .pytest_cache/
 tests/capturas/
+android/.gradle/
+android/local.properties
+android/app/build/
+*.jks
+assinatura.properties
