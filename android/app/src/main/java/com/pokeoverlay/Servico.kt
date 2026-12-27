@@ -107,6 +107,7 @@ class Servico : Service() {
             }
         }
         montar()
+        getSystemService(DisplayManager::class.java).registerDisplayListener(aoMudarTela, ui)
     }
 
     override fun onStartCommand(i: Intent?, f: Int, id: Int): Int {
@@ -160,6 +161,7 @@ class Servico : Service() {
     override fun onDestroy() {
         fim = true
         ligado = false
+        getSystemService(DisplayManager::class.java).unregisterDisplayListener(aoMudarTela)
         soltarCaptura()
         for (v in listOf(icone, painel, lixo)) runCatching { wm.removeViewImmediate(v) }
         painel.web.destroy()
@@ -242,9 +244,22 @@ class Servico : Service() {
 
     override fun onConfigurationChanged(c: Configuration) {
         super.onConfigurationChanged(c)
-        val antes = tela.widthPixels to tela.heightPixels
+        conferirTela()
+    }
+
+    /** No Android 11 o aviso de configuração chega antes de a medida nova da tela valer; o da tela chega depois. */
+    private val aoMudarTela = object : DisplayManager.DisplayListener {
+        override fun onDisplayAdded(id: Int) {}
+        override fun onDisplayRemoved(id: Int) {}
+        override fun onDisplayChanged(id: Int) { if (id == Display.DEFAULT_DISPLAY) conferirTela() }
+    }
+
+    private fun conferirTela() {
+        if (fim) return
+        val antes = tela
         medir()
-        if (antes != tela.widthPixels to tela.heightPixels) girou = true
+        if (antes == tela) return
+        girou = true
         posicionar()
     }
 
@@ -371,10 +386,15 @@ class Servico : Service() {
                     a = if (tamanho) p.width else p.x
                     b = if (tamanho) p.height else p.y
                 }
-                MotionEvent.ACTION_MOVE -> {
+                // Ao soltar, vale o lugar em que o dedo saiu, que num gesto rápido fica longe do último movimento.
+                MotionEvent.ACTION_MOVE, MotionEvent.ACTION_UP -> {
+                    val solta = e.actionMasked == MotionEvent.ACTION_UP
                     val dx = (e.rawX - ix).toInt()
                     val dy = (e.rawY - iy).toInt()
-                    if (!moveu && hypot(dx.toFloat(), dy.toFloat()) < folga) return true
+                    if (!moveu && hypot(dx.toFloat(), dy.toFloat()) < folga) {
+                        if (solta) aoSoltar(false)
+                        return true
+                    }
                     moveu = true
                     if (tamanho) {
                         p.width = (a + dx).coerceIn(min(dp(290), tela.widthPixels), tela.widthPixels - p.x)
@@ -384,9 +404,9 @@ class Servico : Service() {
                         p.y = (b + dy).coerceIn(0, max(0, tela.heightPixels - p.height))
                     }
                     wm.updateViewLayout(vista(), p)
-                    aoMover?.invoke()
+                    if (solta) aoSoltar(true) else aoMover?.invoke()
                 }
-                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> aoSoltar(moveu)
+                MotionEvent.ACTION_CANCEL -> aoSoltar(moveu)
             }
             return true
         }

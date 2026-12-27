@@ -55,9 +55,9 @@ def le(caminho):
 def janela(largura_min, largura_max):
     """Retângulo da janela visível do overlay com essa largura."""
     for bloco in re.split(r"\n\s*Window #\d+ ", sh("dumpsys", "window", "windows")):
-        if "PokeOverlay" not in bloco.split("\n")[0] or "isVisible=true" not in bloco:
+        if "PokeOverlay" not in bloco.split("\n")[0] or not re.search(r"isVisible=true|isReadyForDisplay\(\)=true", bloco):
             continue
-        m = re.search(r"\bframe=\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]", bloco)
+        m = re.search(r"\b(?:frame|mFrame)=\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]", bloco)
         if m:
             x0, y0, x1, y1 = map(int, m.groups())
             if largura_min <= x1 - x0 <= largura_max:
@@ -135,7 +135,8 @@ def main(apk):
     dens = int(re.search(r"(\d+)\s*$", sh("wm", "density").strip())[1]) / 160
     icone = lambda: janela(48 * dens, 56 * dens)
     painel = lambda: janela(240 * dens, 2000)
-    confere("o ícone aparece", bool(espera(icone, 40)))
+    achou = espera(icone, 40)
+    confere("o ícone aparece", bool(achou), "" if achou else sh("dumpsys", "window", "windows")[:6000])
 
     for nome, caso in (("deitado", "fhd_deitado_16_simples"), ("em_pe", "em_pe_16_simples")):
         sh("am", "start", "-W", "-n", f"{PAC}/com.pokeoverlay.ProvaActivity", "--activity-clear-task",
@@ -195,7 +196,10 @@ def main(apk):
     i = icone()
     W, H = map(int, re.search(r"cur=(\d+)x(\d+)", sh("dumpsys", "window", "displays")).groups())
     sh("input", "swipe", *map(str, map(int, ((i[0] + i[2]) / 2, (i[1] + i[3]) / 2, W / 2, H - dens * 66, 900))))
-    confere("desliga no X", bool(espera(lambda: not icone(), 10)))
+    sumiu = espera(lambda: not icone(), 10)
+    if not sumiu:
+        foto("8_x")
+    confere("desliga no X", bool(sumiu), f"{i} -> {icone()}")
     log = adb("logcat", "-d")
     ruins = [ln for ln in log.splitlines() if re.search(r"FATAL EXCEPTION| E PokeOverlay|ANR in " + re.escape(PAC), ln)]
     confere("sem erros no registro", not ruins, "\n".join(ruins[:10]))
