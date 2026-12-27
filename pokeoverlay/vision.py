@@ -133,6 +133,7 @@ DIGITS = str.maketrans("OoIlSB", "001158")
 class Reader:
     def __init__(self, db):
         self.db = db
+        self._vistas = []
         self.names = {self._norm(p["name"]): p["id"] for p in db.index if not p["name"].startswith("Nidoran")}
         self.places = [(r, self._norm(n), n) for r, ns in db.locations.items() for n in ns]
 
@@ -201,9 +202,43 @@ class Reader:
         return {"raw": raw, "level": level, "gender": gender, "mine": p["mine"], "id": pid,
                 "x": p["x0"], "y": p["top"], "scale": p["scale"]}
 
-    def battle(self, a):
-        found = [r for p in find_plates(a) if (r := self.read_plate(a, p))]
+    def battle(self, a, linhas=None):
+        """(adversários, meus). `linhas()`, se dada, devolve o texto da tela toda [(texto, x0, y0, x1, y1)] de uma vez só:
+        no celular uma leitura grande custa o mesmo que uma pequena, e placas que não mudaram nem são relidas."""
+        found, vistas = [], []
+        for p in find_plates(a):
+            if not linhas:
+                r = self.read_plate(a, p)
+            else:
+                s = p["scale"]
+                area = a[max(0, int(p["top"] - 40 * s)):p["top"], max(0, p["x0"]):int(p["x1"] + 20 * s)]
+                igual = lambda b: b.shape == area.shape and (np.abs(b.astype(np.int16) - area) > 40).any(2).sum() < 4
+                r = next((r for q, b, r in self._vistas if q == (p["x0"], p["top"], p["mine"]) and igual(b)), None)
+                r = r or self._da_tela(a, p, linhas()) or self.read_plate(a, p)
+                if r and r["raw"] and r["level"]:
+                    vistas.append(((p["x0"], p["top"], p["mine"]), area.copy(), r))
+            if r:
+                found.append(r)
+        self._vistas = vistas
         return ([r for r in found if not r["mine"]], [r for r in found if r["mine"]])
+
+    def _da_tela(self, a, p, linhas):
+        """Lê a placa pela linha de texto que está logo acima dela, se for um nome conhecido com nível."""
+        s = p["scale"]
+        perto = [ln for ln in linhas if p["top"] - 45 * s < (ln[2] + ln[4]) / 2 < p["top"] + 2 * s
+                 and p["x0"] < (ln[1] + ln[3]) / 2 < p["x1"] + 20 * s and LEVEL.search(ln[0])]
+        if not perto:
+            return None
+        texto, x0, y0, x1, y1 = max(perto, key=lambda ln: ln[4])
+        m, h = LEVEL.search(texto), y1 - y0
+        nivel = int(m[2].translate(DIGITS))
+        gender = _gender(a[max(0, y0 - h // 3):y1 + h // 3, max(0, x0):x1 + 2 * h])
+        nome = m[1].strip(" .,-_'\"*•[]|")
+        pid = self.match(nome, gender)
+        if not pid or not 1 <= nivel <= 100:
+            return None
+        return {"raw": nome, "level": nivel, "gender": gender, "mine": p["mine"], "id": pid, "x": p["x0"], "y": p["top"],
+                "scale": s}
 
     def region(self, a):
         """(regiões possíveis, nome do local) lidos do canto superior esquerdo do HUD."""

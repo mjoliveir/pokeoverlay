@@ -64,10 +64,16 @@ class Motor:
     def imagem(self, a, agora=None):
         agora = time.monotonic() if agora is None else agora
         antes = self._resumo_do_estado()
-        adv, meus = self.reader.battle(a)
-        if agora - self._t_linhas > 4:
+        lidas = []
+
+        def tela_toda():
+            if not lidas:
+                lidas.append(android.linhas(a))
+            return lidas[0]
+        adv, meus = self.reader.battle(a, tela_toda)
+        if lidas or agora - self._t_linhas > 4:
             self._t_linhas = agora
-            linhas = android.linhas(a)
+            linhas = tela_toda()
             regs, nome = self.reader.region_lines(linhas, a.shape[0])
             if self.regiao.atualizar(regs, nome) and self.prefs["regiao"] != self.regiao.atual:
                 self.prefs["regiao"] = self.regiao.atual
@@ -430,9 +436,9 @@ def provar(motor, arquivo):
     """Para os testes no aparelho: o que se lê de uma imagem, com o leitor de texto de verdade."""
     a = np.asarray(Image.open(arquivo).convert("RGB"))
     t = time.monotonic()
-    adv, meus = motor.reader.battle(a)
-    ms = round((time.monotonic() - t) * 1000)
     linhas = android.linhas(a)
+    adv, meus = motor.reader.battle(a, lambda: linhas)
+    ms = round((time.monotonic() - t) * 1000)
     nome = lambda r: f"{motor.db.by_id[r['id']]['name'] if r['id'] else '?' + r['raw']} {r['level']}{r['gender']}"
     por_texto = motor.reader.battle_lines(a, linhas)
     regs, local = motor.reader.region_lines(linhas, a.shape[0])

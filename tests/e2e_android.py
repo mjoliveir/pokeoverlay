@@ -80,6 +80,7 @@ def main(apk):
         adb("push", str(pasta), "/data/local/tmp/casos")
     sh("chmod", "-R", "a+rX", "/data/local/tmp/casos")
 
+    sh("settings", "put", "global", "hide_error_dialogs", "1")      # travadas do próprio emulador cobrem a tela
     # 1. leitura com o ML Kit
     sh("am", "start", "-W", "-n", f"{PAC}/com.pokeoverlay.ProvaActivity", "--es", "casos", "/data/local/tmp/casos")
     r = {}
@@ -105,9 +106,14 @@ def main(apk):
     sh("appops", "set", PAC, "PROJECT_MEDIA", "allow")
     sh("am", "start", "-W", "-n", f"{PAC}/com.pokeoverlay.MainActivity")
     time.sleep(3)
+
+    def botao():
+        sh("uiautomator", "dump", "/sdcard/u.xml", ok=False)
+        return re.search(r'text="(?:Ligar o overlay|Jogar com o overlay)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', sh("cat", "/sdcard/u.xml", ok=False))
+    m = espera(botao, 60)
     foto("1_inicio")
-    sh("uiautomator", "dump", "/sdcard/u.xml")
-    m = re.search(r'text="(?:Ligar o overlay|Jogar com o overlay)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', sh("cat", "/sdcard/u.xml"))
+    if not m:
+        raise SystemExit("o botão inicial não apareceu")
     x0, y0, x1, y1 = map(int, m.groups())
     toca((x0 + x1) / 2, (y0 + y1) / 2)
     dens = int(re.search(r"(\d+)\s*$", sh("wm", "density").strip())[1]) / 160
