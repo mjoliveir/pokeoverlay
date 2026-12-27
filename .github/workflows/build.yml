@@ -1,0 +1,65 @@
+name: Testes e pacotes
+
+on:
+  push:
+    branches: [main, develop, "release/**"]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt pytest pyinstaller
+      - run: python -m pytest -q
+        env: {PYTHONUTF8: "1"}
+      - run: pyinstaller --noconfirm empacotar/PokeOverlay.spec
+      - uses: actions/upload-artifact@v4
+        with: {name: windows, path: dist/PokeOverlay.exe}
+
+  linux:
+    runs-on: ubuntu-22.04      # glibc antiga, para o pacote abrir em mais distribuições
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb openbox imagemagick fonts-noto-core libegl1 libgl1 libxkbcommon-x11-0 libdbus-1-3 \
+            libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 \
+            libxcb-shape0 libxcb-xinerama0 libxcb-xkb1
+      - run: pip install -r requirements.txt pytest pyinstaller
+      - run: xvfb-run -a -s "-screen 0 1920x1080x24" python -m pytest -q
+        env: {QT_QPA_PLATFORM: xcb}
+      - run: pyinstaller --noconfirm empacotar/PokeOverlay.spec
+      - name: Ponta a ponta com o programa empacotado
+        run: xvfb-run -a -s "-screen 0 1920x1080x24" sh -c 'openbox & sleep 2; python tests/e2e_linux.py dist/PokeOverlay'
+      - run: |
+          mkdir -p pacote/PokeOverlay
+          cp dist/PokeOverlay LICENSE README.md empacotar/instalar.sh pacote/PokeOverlay/
+          cp empacotar/icone.png pacote/PokeOverlay/pokeoverlay.png
+          chmod +x pacote/PokeOverlay/PokeOverlay pacote/PokeOverlay/instalar.sh
+          tar -C pacote -czf PokeOverlay-linux-x64.tar.gz PokeOverlay
+      - uses: actions/upload-artifact@v4
+        with: {name: linux, path: PokeOverlay-linux-x64.tar.gz}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: tela-linux, path: e2e.png, if-no-files-found: ignore}
+
+  publicar:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [windows, linux]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: pacotes}
+      - run: gh release create "$GITHUB_REF_NAME" pacotes/windows/PokeOverlay.exe pacotes/linux/PokeOverlay-linux-x64.tar.gz
+             --title "PokeOverlay $GITHUB_REF_NAME" --notes-file NOVIDADES.md
+        env: {GH_TOKEN: "${{ github.token }}"}

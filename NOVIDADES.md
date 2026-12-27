@@ -1,0 +1,6 @@
+Primeira versão do PokeOverlay.
+
+- Reconhece o adversário e o seu Pokémon em batalhas simples, duplas e hordas.
+- Fraquezas, golpes, evoluções, locais e ficha completa do Pokémon DB.
+- Percebe a região em que você está jogando.
+- Windows: `PokeOverlay.exe`. Linux: `PokeOverlay-linux-x64.tar.gz`, com instalador.
