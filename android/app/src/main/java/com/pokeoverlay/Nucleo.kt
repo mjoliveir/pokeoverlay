@@ -52,8 +52,8 @@ class Nucleo(ctx: Context, private val aoMudar: () -> Unit) {
     @Suppress("unused")
     fun mudou() = aoMudar()
 
-    fun quadro(dados: ByteArray, largura: Int, altura: Int, passo: Int, painel: Rect): Boolean =
-        motor.callAttr("quadro", dados, largura, altura, passo, painel.left, painel.top, painel.right, painel.bottom).toBoolean()
+    fun quadro(dados: ByteArray, passo: Int, largura: Int, altura: Int, painel: Rect): Boolean =
+        motor.callAttr("quadro", dados, passo, largura, altura, painel.left, painel.top, painel.right, painel.bottom).toBoolean()
 
     fun acao(nome: String, valor: String): String = motor.callAttr("acao", nome, valor).toString()
     fun provar(arquivo: String): String =

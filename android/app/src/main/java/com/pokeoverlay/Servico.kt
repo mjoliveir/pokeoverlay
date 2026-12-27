@@ -70,7 +70,7 @@ class Servico : Service() {
     private var projecao: MediaProjection? = null
     private var virtual: VirtualDisplay? = null
     @Volatile private var imagens: ImageReader? = null
-    private var tela = DisplayMetrics()
+    @Volatile private var tela = DisplayMetrics()
 
     private lateinit var icone: Icone
     private lateinit var painel: Painel
@@ -171,15 +171,22 @@ class Servico : Service() {
     // ---------------------------------------------------------------- captura
     @Suppress("DEPRECATION")
     private fun medir() {
-        getSystemService(DisplayManager::class.java).getDisplay(Display.DEFAULT_DISPLAY).getRealMetrics(tela)
+        val m = DisplayMetrics()
+        getSystemService(DisplayManager::class.java).getDisplay(Display.DEFAULT_DISPLAY).getRealMetrics(m)
+        tela = m        // só troca depois de pronta: a leitura roda ao lado
     }
 
-    private fun novaSaida() = ImageReader.newInstance(tela.widthPixels, tela.heightPixels, PixelFormat.RGBA_8888, 2)
-
+    /**
+     * A captura é sempre um quadrado do tamanho do lado maior da tela, e o Android centraliza a tela nele. Assim nada
+     * precisa mudar quando o celular gira: trocar o tamanho na hora do giro deixava a imagem cortada no Android 14.
+     */
     private fun capturar() {
-        val r = novaSaida()
+        val menor = min(tela.widthPixels, tela.heightPixels)
+        val maior = max(tela.widthPixels, tela.heightPixels)
+        val lado = if (menor > 1260) maior * 1080 / menor else maior    // em telas de altíssima resolução, poupa memória
+        val r = ImageReader.newInstance(lado, lado, PixelFormat.RGBA_8888, 2)
         imagens = r
-        virtual = projecao!!.createVirtualDisplay("PokeOverlay", tela.widthPixels, tela.heightPixels, tela.densityDpi,
+        virtual = projecao!!.createVirtualDisplay("PokeOverlay", lado, lado, tela.densityDpi,
             DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, r.surface, null, null)
         hLeitura.removeCallbacksAndMessages(null)
         hLeitura.post(ciclo)
@@ -200,22 +207,27 @@ class Servico : Service() {
         else Rect(lpPainel.x, lpPainel.y, lpPainel.x + lpPainel.width, lpPainel.y + lpPainel.height)
 
     private var memoria = ByteArray(0)
+    private var passo = 0
+    @Volatile private var girou = false
     private val ciclo = object : Runnable {
         override fun run() {
             val t = System.nanoTime()
             try {
                 val n = nucleo
                 val im = if (n != null) imagens?.acquireLatestImage() else null
-                if (n != null && im != null) {
+                if (im != null) {
                     val p = im.planes[0]
-                    val w = im.width
-                    val h = im.height
-                    val passo = p.rowStride
-                    val tam = passo * h
+                    passo = p.rowStride
+                    val tam = passo * im.height
                     if (memoria.size != tam) memoria = ByteArray(tam)
                     p.buffer.get(memoria, 0, min(tam, p.buffer.remaining()))
                     im.close()
-                    val batalha = n.quadro(memoria, w, h, passo, coberto())
+                }
+                // Com a tela parada não chega imagem nova; se ela girou, relê a última com as medidas certas.
+                if (n != null && passo > 0 && (im != null || girou)) {
+                    girou = false
+                    val d = tela
+                    val batalha = n.quadro(memoria, passo, d.widthPixels, d.heightPixels, coberto())
                     ui.post { icone.batalha = batalha }
                 }
             } catch (e: Throwable) {
@@ -224,25 +236,15 @@ class Servico : Service() {
             if (fim || imagens == null) return
             val gasto = (System.nanoTime() - t) / 1_000_000
             // Descansa pelo menos o dobro do que trabalhou, para não esquentar o celular nem tirar quadros do jogo.
-            hLeitura.postDelayed(this, max(if (aberto) 700L else 1400L, gasto * 2))
+            hLeitura.postDelayed(this, (gasto * 2).coerceIn(if (aberto) 700L else 1400L, 4000L))
         }
     }
 
     override fun onConfigurationChanged(c: Configuration) {
         super.onConfigurationChanged(c)
         val antes = tela.widthPixels to tela.heightPixels
-        tela = DisplayMetrics()
         medir()
-        if (antes != tela.widthPixels to tela.heightPixels) {
-            virtual?.let { v ->
-                val velho = imagens
-                val novo = novaSaida()
-                v.resize(tela.widthPixels, tela.heightPixels, tela.densityDpi)
-                v.surface = novo.surface
-                imagens = novo
-                hLeitura.post { velho?.close() }
-            }
-        }
+        if (antes != tela.widthPixels to tela.heightPixels) girou = true
         posicionar()
     }
 

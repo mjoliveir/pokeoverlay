@@ -46,14 +46,20 @@ class Motor:
         self._inimigos, self._t_linhas = set(), -99.0
 
     # ------------------------------------------------------------ leitura
-    def quadro(self, dados, largura, altura, passo, x0=0, y0=0, x1=0, y1=0):
-        """Lê um quadro RGBA. Devolve se há batalha; se algo mudou, avisa o app.
+    def quadro(self, dados, passo, largura, altura, x0=0, y0=0, x1=0, y1=0):
+        """Lê uma captura RGBA. Devolve se há batalha; se algo mudou, avisa o app.
 
-        (x0, y0, x1, y1) é onde está o nosso painel: ele sai na captura e o texto dele não pode ser lido como do jogo.
+        A captura é um quadrado com a tela, de (largura, altura), centralizada nele. (x0, y0, x1, y1) é onde está o nosso
+        painel na tela: ele sai na captura e o texto dele não pode ser lido como do jogo.
         """
-        a = np.frombuffer(bytes(dados), np.uint8)
-        a = np.lib.stride_tricks.as_strided(a, (altura, largura, 4), (passo, 4, 1))[:, :, :3].copy()
-        a[max(0, y0):max(0, y1), max(0, x0):max(0, x1)] = 96
+        a = np.frombuffer(bytes(dados), np.uint8).reshape(-1, passo)
+        lado = len(a)
+        k = lado / max(largura, altura)
+        largura, altura = round(largura * k), round(altura * k)
+        x, y = (lado - largura) // 2, (lado - altura) // 2
+        a = a[y:y + altura, x * 4:(x + largura) * 4].reshape(altura, largura, 4)[:, :, :3].copy()
+        x0, y0, x1, y1 = (max(0, round(v * k)) for v in (x0, y0, x1, y1))
+        a[y0:y1, x0:x1] = 96
         menor = min(largura, altura)
         if menor > 1260:        # telas de altíssima resolução: reduzir não perde nitidez e poupa bateria
             k = 1080 / menor
