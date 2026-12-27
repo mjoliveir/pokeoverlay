@@ -16,7 +16,7 @@ from .batalha import Batalha, Regiao, chave_apelido
 from .guia import FILTROS, Guia
 from .pokedb import CACHE, CHART, TYPES, PokeDB, effectiveness
 from .system import android
-from .vision import Reader
+from .vision import Reader, find_plates
 
 log = logging.getLogger("pokeoverlay")
 ABAS = ["Resumo", "Golpes", "Evolução", "Locais", "Dados"]
@@ -75,6 +75,10 @@ class Motor:
                 self._salvar()
             if not adv and not meus:
                 adv, meus = self.reader.battle_lines(a, linhas)
+        if (CACHE / "depurar").exists():        # só o teste cria: guarda o que o app viu e o que entendeu
+            Image.fromarray(a).save(CACHE / "quadro.png")
+            with (CACHE / "leituras.txt").open("a", encoding="utf8") as f:
+                f.write(f"{agora:.1f} {a.shape} {find_plates(a)} {adv} {meus}\n")
         nova = self.batalha.atualizar(adv, meus, agora)
         if adv or meus:
             ids = {g["id"] for g in self._grupos("adv")}

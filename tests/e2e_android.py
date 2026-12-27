@@ -102,6 +102,7 @@ def main(apk):
         confere(f"local {n}", x.get("local") == "Route 110")
 
     # 2. o app ligado de verdade
+    sh(f"run-as {PAC} touch files/PokeOverlay/depurar")
     sh("am", "force-stop", PAC)
     sh("appops", "set", PAC, "SYSTEM_ALERT_WINDOW", "allow")
     sh("appops", "set", PAC, "PROJECT_MEDIA", "allow")
@@ -136,6 +137,8 @@ def main(apk):
         confere(f"{nome}: leu a tela e baixou as fichas", bool(espera(fichas, 60)), le_pasta())
         time.sleep(3)
         foto(f"3_{nome}_resumo")
+        (SAIDA / f"quadro_{nome}.png").write_bytes(adb("exec-out", "run-as", PAC, "cat", "files/PokeOverlay/quadro.png", bruto=True))
+        (SAIDA / f"leituras_{nome}.txt").write_text(le("PokeOverlay/leituras.txt"), "utf8")
         # aba Golpes: segunda de cinco
         w = p[2] - p[0]
         toca(p[0] + w * .30, p[1] + dens * (24 + 48 + 6 + 20))
