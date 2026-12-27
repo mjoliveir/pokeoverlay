@@ -33,6 +33,12 @@ def test_filtros(guia):
     assert guia.buscar("", "local", "hoenn")[0]["v"].startswith("local:hoenn-")
 
 
+def test_filtro_errado_nao_esconde_o_resultado(guia):
+    res = guia.buscar_ou_tudo("flamethrower", "habilidade")
+    assert res[0]["x"].startswith("Nada em Habilidades") and res[1]["v"] == "golpe:flamethrower"
+    assert guia.buscar_ou_tudo("zzzz", "habilidade") == []
+
+
 def test_todas_as_paginas(guia):
     conhecidos = {"h", "p", "tipos", "linha", "botao", "opcoes", "item", "golpes", "espera"}
     for tipo, chave, *_ in guia.indice:

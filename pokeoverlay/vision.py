@@ -202,25 +202,45 @@ class Reader:
         return {"raw": raw, "level": level, "gender": gender, "mine": p["mine"], "id": pid,
                 "x": p["x0"], "y": p["top"], "scale": p["scale"]}
 
-    def battle(self, a, linhas=None):
-        """(adversários, meus). `linhas()`, se dada, devolve o texto da tela toda [(texto, x0, y0, x1, y1)] de uma vez só:
-        no celular uma leitura grande custa o mesmo que uma pequena, e placas que não mudaram nem são relidas."""
-        found, vistas = [], []
-        for p in find_plates(a):
-            if not linhas:
-                r = self.read_plate(a, p)
-            else:
-                s = p["scale"]
-                area = a[max(0, int(p["top"] - 40 * s)):p["top"], max(0, p["x0"]):int(p["x1"] + 20 * s)]
-                igual = lambda b: b.shape == area.shape and (np.abs(b.astype(np.int16) - area) > 40).any(2).sum() < 4
-                r = next((r for q, b, r in self._vistas if q == (p["x0"], p["top"], p["mine"]) and igual(b)), None)
-                r = r or self._da_tela(a, p, linhas()) or self.read_plate(a, p)
-                if r and r["raw"] and r["level"]:
-                    vistas.append(((p["x0"], p["top"], p["mine"]), area.copy(), r))
-            if r:
-                found.append(r)
-        self._vistas = vistas
+    def battle(self, a, ler=None):
+        """(adversários, meus). Com `ler(img)` -> [(texto, x0, y0, x1, y1)], os nomes de todas as placas são lidos juntos em
+        uma imagem só, e as placas que não mudaram nem são relidas: é o que deixa a leitura leve no celular."""
+        placas = find_plates(a)
+        if not ler:
+            found = [r for p in placas if (r := self.read_plate(a, p))]
+        else:
+            found = self._juntas(a, placas, ler)
         return ([r for r in found if not r["mine"]], [r for r in found if r["mine"]])
+
+    def _juntas(self, a, placas, ler):
+        areas, lidas = [], []
+        for p in placas:
+            s = p["scale"]
+            y0, x0 = max(0, int(p["top"] - 42 * s)), max(0, int(p["x0"]))
+            area = a[y0:p["top"], x0:int(p["x1"] + 20 * s)]
+            igual = lambda b: b.shape == area.shape and (np.abs(b.astype(np.int16) - area) > 40).any(2).sum() < 4
+            areas.append((area, x0, y0))
+            lidas.append(next((r for q, b, r in self._vistas if q == (p["x0"], p["top"], p["mine"]) and igual(b)), None))
+        falta = [i for i, r in enumerate(lidas) if r is None and areas[i][0].size]
+        if falta:
+            folga = 12
+            junta = np.full((sum(areas[i][0].shape[0] + folga for i in falta), max(areas[i][0].shape[1] for i in falta), 3),
+                            96, np.uint8)
+            tops, y = {}, 0
+            for i in falta:
+                area = areas[i][0]
+                junta[y:y + area.shape[0], :area.shape[1]] = area
+                tops[i] = y
+                y += area.shape[0] + folga
+            linhas = ler(junta)
+            for i in falta:
+                area, x0, y0 = areas[i]
+                suas = [(t, lx0 + x0, ly0 - tops[i] + y0, lx1 + x0, ly1 - tops[i] + y0) for t, lx0, ly0, lx1, ly1 in linhas
+                        if tops[i] <= (ly0 + ly1) / 2 < tops[i] + area.shape[0]]
+                lidas[i] = self._da_tela(a, placas[i], suas) or self.read_plate(a, placas[i])
+        self._vistas = [((p["x0"], p["top"], p["mine"]), area.copy(), r) for p, (area, _, _), r in zip(placas, areas, lidas)
+                        if r and r["raw"] and r["level"]]
+        return [r for r in lidas if r]
 
     def _da_tela(self, a, p, linhas):
         """Lê a placa pela linha de texto que está logo acima dela, se for um nome conhecido com nível."""

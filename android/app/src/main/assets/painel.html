@@ -28,7 +28,7 @@ button { font:inherit; color:inherit; background:none; border:0; padding:0; text
 .ic { flex:none; width:44px; min-height:48px; display:grid; place-items:center; border-radius:9px; }
 .ic.on { background:var(--realce); color:var(--ouro); } .ic:active { background:var(--realce); }
 .ic svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
-#campo { display:none; margin:0 8px 6px; padding:10px 12px; font:inherit; font-size:16px; color:var(--texto); background:#11121d;
+#campo { display:none; flex:1; min-width:0; padding:10px 12px; font:inherit; font-size:16px; color:var(--texto); background:#11121d;
          border:1.5px solid #4a4e74; border-radius:9px; outline:0; user-select:text; -webkit-user-select:text; }
 #campo:focus { border-color:var(--ouro); }
 #campo::placeholder { color:var(--fraco); }
@@ -72,16 +72,19 @@ td:last-child { border-radius:0 6px 6px 0; padding-right:6px; } th:last-child { 
 td .tipo i { display:block; padding:0 2px; overflow:hidden; text-overflow:ellipsis; } td small { display:block; color:var(--fraco); font-size:11.5px; line-height:1.1; text-align:center; margin-top:1px; }
 .muitos .lut.texto small { overflow:hidden; text-overflow:ellipsis; }
 @media (max-width:325px) { #lut:not(.muitos) .lut img { display:none; } }
+/* Buscando, o campo toma o lugar dos Pokémon; com pouca altura, os filtros saem assim que se digita. */
+.buscando #lut { display:none; } .buscando #campo { display:block; } .buscando #corpo { padding-top:2px; }
+@media (max-height:290px) { .buscando.digitou .filtro { display:none; } .buscando #corpo { padding-bottom:6px; } }
 @media (max-width:365px) { .tit { display:none; } .linha > span { width:86px; } #abas button { font-size:13px; } }
 </style>
 </head>
 <body>
 <div id="topo">
   <div id="lut"></div>
+  <input id="campo" placeholder="Pokémon, golpe, item, local…" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
   <button class="ic" id="lupa" aria-label="Buscar Pokémon, golpes, itens e mais"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
   <button class="ic" id="fechar" aria-label="Recolher"><svg viewBox="0 0 24 24"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg></button>
 </div>
-<input id="campo" placeholder="Pokémon, golpe, item, local…" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
 <div id="abas"></div>
 <div id="corpo"></div>
 <script>
@@ -166,9 +169,9 @@ window.mostrar = function (e) {
   lut.querySelectorAll("em").forEach(x => x.style.fontStyle = "normal");
   $("lupa").classList.toggle("on", e.buscando);
   const campo = $("campo");
+  document.body.className = (e.buscando ? "buscando " : "") + (e.digitou ? "digitou" : "");
   if (e.buscando !== buscando) {
     buscando = e.buscando;
-    campo.style.display = buscando ? "block" : "none";
     campo.value = "";
     if (buscando) campo.focus(); else campo.blur();
   }

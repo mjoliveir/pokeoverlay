@@ -293,7 +293,7 @@ class Servico : Service() {
         lpPainel.y = (guardado("py", if (deitado) .31f else .27f) * H).toInt()
         if (digitando) {        // o teclado cobre a parte de baixo: o painel sobe e encolhe enquanto se digita
             lpPainel.y = if (deitado) 0 else dp(30)
-            lpPainel.height = min(lpPainel.height, (H * if (deitado) .46f else .48f).toInt())
+            lpPainel.height = min(lpPainel.height, (H * if (deitado) .5f else .5f).toInt())
         }
         lpPainel.x = lpPainel.x.coerceIn(0, W - lpPainel.width)
         lpPainel.y = lpPainel.y.coerceIn(0, H - lpPainel.height)
@@ -311,7 +311,7 @@ class Servico : Service() {
             startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             return
         }
-        if (!sim) teclado(false)
+        if (!sim) { teclado(false); Ponte().acao("busca", "0") }
         aberto = sim
         painel.visibility = if (sim) View.VISIBLE else View.GONE
         icone.visibility = if (sim) View.GONE else View.VISIBLE

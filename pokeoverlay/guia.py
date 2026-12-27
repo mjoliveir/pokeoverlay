@@ -107,6 +107,13 @@ class Guia:
         return [{"t": "item", "x": nome, "det": det, "tipos": tipos, "a": "abrir", "v": chave}
                 for _, chave, nome, _, det, tipos in achou[:limite]]
 
+    def buscar_ou_tudo(self, termo, filtro, regiao=None):
+        """Se o filtro escolhido não tem nada com esse nome, mostra o que existe nos outros."""
+        res = self.buscar(termo, filtro, regiao)
+        if not res and filtro != "tudo" and (res := self.buscar(termo, "tudo", regiao)):
+            res.insert(0, {"t": "p", "x": f"Nada em {dict(FILTROS)[filtro]}. Achei nos outros:", "c": "fraco"})
+        return res
+
     # ------------------------------------------------------------ páginas
     def pagina(self, chave, contra=None, grupo=None, tudo=False, regiao="hoenn", erro=False):
         """Blocos da página. `contra` é (nome, tipos) do adversário na tela, se houver."""

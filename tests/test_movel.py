@@ -37,7 +37,7 @@ def lido(pid, nome, nivel, meu=False, x=0):
 
 
 def batalha(m, adv, meus, t=0.0):
-    m.reader.battle = lambda a, linhas=None: (adv, meus)
+    m.reader.battle = lambda a, ler=None: (adv, meus)
     m.reader.battle_lines = lambda a, linhas: ([], [])
     m.imagem(np.zeros((720, 1600, 3), np.uint8), t)
 
@@ -76,24 +76,23 @@ def test_painel_nao_e_lido_como_jogo(motor):
     assert (a[:200] == 200).all() and (a[:, 600:] == 200).all()
 
 
-def test_placa_igual_nao_e_relida(motor):
+def test_placas_lidas_juntas_e_so_quando_mudam(motor):
     from celular import casos
     im, adv, meu = casos()["fhd_deitado_16_simples"]
     a = np.asarray(im)
     vezes = []
 
-    def linhas():
-        vezes.append(1)
-        return [("Minun Lv. 14", 88, 200, 300, 226), ("Grovyle Lv. 22 9", 1890, 556, 2110, 584)]
+    def ler(img):       # as duas placas empilhadas, cada uma com 84 px de altura e 12 de folga
+        vezes.append(img.shape)
+        return [("Minun Lv. 14", 88, 45, 300, 71), ("Grovyle Lv. 22 9", 88, 141, 330, 167)][:len(img) // 80]
     nomes = lambda r: [sorted(f"{motor.db.by_id[x['id']]['name']} {x['level']}{x['gender']}" for x in l) for l in r]
     motor.reader.read_plate = lambda *_: pytest.fail("não devia precisar do recorte")
-    assert nomes(motor.reader.battle(a, linhas)) == [adv, meu] and vezes
-    vezes.clear()
-    assert nomes(motor.reader.battle(a, linhas)) == [adv, meu] and not vezes
+    assert nomes(motor.reader.battle(a, ler)) == [adv, meu] and len(vezes) == 1
+    assert nomes(motor.reader.battle(a, ler)) == [adv, meu] and len(vezes) == 1
     b = a.copy()
-    b[205:215, 270:276] = 255                   # mudou um pedaço do nível
-    motor.reader.battle(b, linhas)
-    assert vezes
+    b[205:215, 270:276] = 255                   # mudou um pedaço do nível do adversário: só ele é relido
+    assert nomes(motor.reader.battle(b, ler))[1] == meu
+    assert len(vezes) == 2 and vezes[1][0] < vezes[0][0] * .6
 
 
 def test_tela_enorme_e_reduzida(motor):

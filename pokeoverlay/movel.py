@@ -64,16 +64,11 @@ class Motor:
     def imagem(self, a, agora=None):
         agora = time.monotonic() if agora is None else agora
         antes = self._resumo_do_estado()
-        lidas = []
-
-        def tela_toda():
-            if not lidas:
-                lidas.append(android.linhas(a))
-            return lidas[0]
-        adv, meus = self.reader.battle(a, tela_toda)
-        if lidas or agora - self._t_linhas > 4:
+        adv, meus = self.reader.battle(a, android.linhas)
+        # A tela inteira custa mais: fora da batalha de vez em quando, e nela quase nunca, porque o local não muda.
+        if agora - self._t_linhas > (30 if adv or meus else 4):
             self._t_linhas = agora
-            linhas = tela_toda()
+            linhas = android.linhas(a)
             regs, nome = self.reader.region_lines(linhas, a.shape[0])
             if self.regiao.atualizar(regs, nome) and self.prefs["regiao"] != self.regiao.atual:
                 self.prefs["regiao"] = self.regiao.atual
@@ -161,7 +156,7 @@ class Motor:
         elif nome == "regiao":
             self.regiao_vista = valor
         elif nome == "busca":
-            self.buscando, self.termo, self.nomear = valor != "0", "", None
+            self.buscando, self.termo, self.nomear, self.filtro = valor != "0", "", None, "tudo"
         elif nome == "nomear":
             self.buscando, self.termo, self.nomear = True, "", valor
         elif nome == "termo":
@@ -253,7 +248,7 @@ class Motor:
                 lado, g, self.db.cached(g["id"]))
         volta, self.volta = self.volta, False
         return json.dumps({"topo": topo, "volta": volta, "nomear": bool(self.nomear), "abas": ABAS if g and g["id"] and not self.buscando else [], "aba": self.aba,
-                           "buscando": self.buscando, "corpo": self.v,
+                           "buscando": self.buscando, "digitou": bool(self.termo), "corpo": self.v,
                            "chave": [self.buscando, self.aba, self.grupo, g and (g["id"] or g.get("guia") or g["raw"]), lado,
                                      (self.termo, self.filtro) if self.buscando else None]}, ensure_ascii=False)
 
@@ -307,7 +302,7 @@ class Motor:
             res = self.guia.buscar(self.termo, "pokemon", limite=30) if self.termo.strip() else []
         else:
             self.v.append({"t": "opcoes", "a": "filtro", "v": [[k, n, k == self.filtro, False] for k, n in FILTROS]})
-            res = self.guia.buscar(self.termo, self.filtro, self.regiao.atual)
+            res = self.guia.buscar_ou_tudo(self.termo, self.filtro, self.regiao.atual)
         if self.termo.strip() and not res:
             self._p("Nada com esse nome até a 5ª geração.", "fraco")
         if not self.nomear and not self.termo.strip() and self.filtro == "tudo":
@@ -436,9 +431,9 @@ def provar(motor, arquivo):
     """Para os testes no aparelho: o que se lê de uma imagem, com o leitor de texto de verdade."""
     a = np.asarray(Image.open(arquivo).convert("RGB"))
     t = time.monotonic()
-    linhas = android.linhas(a)
-    adv, meus = motor.reader.battle(a, lambda: linhas)
+    adv, meus = motor.reader.battle(a, android.linhas)
     ms = round((time.monotonic() - t) * 1000)
+    linhas = android.linhas(a)
     nome = lambda r: f"{motor.db.by_id[r['id']]['name'] if r['id'] else '?' + r['raw']} {r['level']}{r['gender']}"
     por_texto = motor.reader.battle_lines(a, linhas)
     regs, local = motor.reader.region_lines(linhas, a.shape[0])

@@ -268,7 +268,7 @@ class Painel(QWidget):
         self.redesenhar()
 
     def abrir_busca(self, sim, nomear=None):
-        self.buscando, self.nomear = sim, nomear
+        self.buscando, self.nomear, self.filtro = sim, nomear, "tudo"
         self.b_busca.setChecked(sim)
         self.campo.blockSignals(True)
         self.campo.clear()
@@ -286,7 +286,7 @@ class Painel(QWidget):
     def _primeiro(self):
         r = self._resultados()
         if r and self.campo.text().strip():
-            self._escolheu(r[0]["v"])
+            self._escolheu(next(b["v"] for b in r if b["t"] == "item"))
 
     def _escolheu(self, chave):
         if self.nomear:
@@ -299,7 +299,7 @@ class Painel(QWidget):
     def _resultados(self):
         if self.nomear:
             return self.guia.buscar(self.campo.text(), "pokemon", limite=30) if self.campo.text().strip() else []
-        return self.guia.buscar(self.campo.text(), self.filtro, self.regiao)
+        return self.guia.buscar_ou_tudo(self.campo.text(), self.filtro, self.regiao)
 
     # ------------------------------------------------------------ montagem
     def redesenhar(self):

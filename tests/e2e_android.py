@@ -81,6 +81,7 @@ def main(apk):
     sh("chmod", "-R", "a+rX", "/data/local/tmp/casos")
 
     sh("settings", "put", "global", "hide_error_dialogs", "1")      # travadas do próprio emulador cobrem a tela
+    sh("settings", "put", "secure", "immersive_mode_confirmations", "confirmed")
     # 1. leitura com o ML Kit
     sh("am", "start", "-W", "-n", f"{PAC}/com.pokeoverlay.ProvaActivity", "--es", "casos", "/data/local/tmp/casos")
     r = {}

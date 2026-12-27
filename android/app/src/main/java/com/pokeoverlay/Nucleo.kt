@@ -40,7 +40,7 @@ class Nucleo(ctx: Context, private val aoMudar: () -> Unit) {
         origem.copyPixelsFromBuffer(ByteBuffer.wrap(rgba))
         android.graphics.Canvas(b).drawBitmap(origem, 0f, 0f, null)
         origem.recycle()
-        val achado = Tasks.await(leitor.process(InputImage.fromBitmap(b, 0)), 8, TimeUnit.SECONDS)
+        val achado = Tasks.await(leitor.process(InputImage.fromBitmap(b, 0)), 20, TimeUnit.SECONDS)
         b.recycle()
         val out = JSONArray()
         for (bloco in achado.textBlocks) for (ln in bloco.lines) ln.boundingBox?.let {
