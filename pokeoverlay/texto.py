@@ -43,6 +43,8 @@ def _troca(texto, mapa):
 
 def valor(campo, texto):
     texto = _troca(texto or "", dict(_VALOR).get(campo))
+    if campo in ("height", "weight"):      # tira pés e libras
+        texto = texto.split(" (")[0]
     texto = re.sub(r"(\d),(\d{3})", r"\1.\2", texto)
     return re.sub(r"(\d)\.(\d+)(%| kg| m)", r"\1,\2\3", texto) or "–"
 

@@ -115,3 +115,28 @@ def ocr(img):
     wr.write_bytes(im.tobytes())
     bmp = SoftwareBitmap.create_copy_from_buffer(wr.detach_buffer(), BitmapPixelFormat.BGRA8, im.width, im.height)
     return [ln.text for ln in _engine.recognize_async(bmp).get().lines]
+
+
+u.GetWindowLongPtrW.restype = ctypes.c_ssize_t
+u.GetWindowLongPtrW.argtypes = [w.HWND, ctypes.c_int]
+u.SetWindowLongPtrW.argtypes = [w.HWND, ctypes.c_int, ctypes.c_ssize_t]
+u.SetForegroundWindow.argtypes = [w.HWND]
+u.SetWindowPos.argtypes = [w.HWND, w.HWND, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int, w.UINT]
+
+
+def accept_focus(widget, on):
+    """Liga ou desliga WS_EX_NOACTIVATE, para clicar no painel não tirar o teclado do jogo."""
+    h = int(widget.winId())
+    ex = u.GetWindowLongPtrW(h, -20)
+    u.SetWindowLongPtrW(h, -20, ex & ~0x08000000 if on else ex | 0x08000000)
+    if on:
+        u.SetForegroundWindow(h)
+
+
+def give_focus(hwnd):
+    u.SetForegroundWindow(hwnd)
+
+
+def keep_on_top(widget):
+    """Reafirma a posição acima do jogo sem ativar a janela."""
+    u.SetWindowPos(int(widget.winId()), -1, 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0010)
