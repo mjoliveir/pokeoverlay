@@ -3,6 +3,7 @@
 As capturas são do projeto ShakeChecker (github.com/ghostpixxel/ShakeChecker). Não são redistribuídas aqui:
 o teste baixa cada uma na primeira vez e guarda em tests/capturas, que fica fora do repositório.
 """
+import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -49,8 +50,16 @@ def imagem(nome):
     f = PASTA / f"{nome}.png"
     if not f.exists():
         PASTA.mkdir(exist_ok=True)
-        with urllib.request.urlopen(URL % nome, timeout=60) as r:
-            f.write_bytes(r.read())
+        for vez in range(6):        # o GitHub às vezes recusa por excesso de conexões
+            try:
+                with urllib.request.urlopen(URL % nome, timeout=60) as r:
+                    dados = r.read()
+                break
+            except OSError:
+                if vez == 5:
+                    raise
+                time.sleep(2 ** vez)
+        f.write_bytes(dados)
     return np.asarray(Image.open(f).convert("RGB"))[38:]     # sem a barra de título
 
 
