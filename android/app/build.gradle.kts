@@ -22,7 +22,10 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "1.0.0"
-        ndk { abiFilters += "arm64-v8a" }
+        ndk {
+            // -Pemulador: a mesma montagem, para testar no computador
+            abiFilters += if (project.hasProperty("emulador")) "x86_64" else "arm64-v8a"
+        }
     }
     signingConfigs {
         if (chave.containsKey("arquivo")) create("lancamento") {
@@ -33,7 +36,6 @@ android {
         }
     }
     buildTypes {
-        debug { ndk { abiFilters += "x86_64" } }        // para o emulador
         release {
             isMinifyEnabled = false
             signingConfig = signingConfigs.findByName("lancamento")

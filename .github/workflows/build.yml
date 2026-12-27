@@ -81,7 +81,7 @@ jobs:
           pip install -r requirements.txt
           sudo apt-get update && sudo apt-get install -y fonts-noto-core
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.1.0" > /dev/null
-      - run: cd android && chmod +x gradlew && ./gradlew --no-daemon :app:assembleDebug
+      - run: cd android && chmod +x gradlew && ./gradlew --no-daemon :app:assembleDebug -Pemulador
       - run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
