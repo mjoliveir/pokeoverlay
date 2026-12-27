@@ -22,6 +22,18 @@ jobs:
       - run: python -m pytest -q
         env: {PYTHONUTF8: "1"}
       - run: pyinstaller --noconfirm empacotar/PokeOverlay.spec
+      - name: O programa empacotado abre e continua aberto
+        shell: pwsh
+        run: |
+          $env:LOCALAPPDATA = "$env:RUNNER_TEMP\dados"
+          New-Item -ItemType Directory $env:LOCALAPPDATA | Out-Null
+          $p = Start-Process dist\PokeOverlay.exe -PassThru
+          Start-Sleep 30
+          $log = "$env:LOCALAPPDATA\PokeOverlay\log.txt"
+          if ($p.HasExited) { Get-Content $log -ErrorAction SilentlyContinue; throw "o programa fechou sozinho" }
+          if (-not (Test-Path $log)) { throw "o programa nem chegou a abrir" }
+          if (Select-String " ERROR " $log) { Get-Content $log; throw "erro no registro" }
+          Stop-Process -Id $p.Id
       - uses: actions/upload-artifact@v4
         with: {name: windows, path: dist/PokeOverlay.exe}
 
