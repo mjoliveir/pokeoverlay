@@ -70,3 +70,15 @@ def test_batalha(leitor, nome):
 @pytest.mark.parametrize("nome", LOCAIS)
 def test_regiao(leitor, nome):
     assert noutra_thread(leitor.region, imagem(nome))[0] == LOCAIS[nome]
+
+
+@pytest.mark.parametrize("rota", ["109", "110"])
+def test_rota_no_hud_em_portugues(leitor, rota):
+    faixa = np.asarray(Image.open(Path(__file__).parent / f"hud_rota{rota}.png").convert("RGB"))
+    assert noutra_thread(leitor.region, faixa) == ({"hoenn"}, f"Route {rota}")
+
+
+def test_canal_nao_vira_rota(leitor):
+    assert leitor._place("Route ROTA 1") is None
+    assert leitor._place("Route 10'9 ROT.A") is None
+    assert leitor._place("Route 110 ROTA CH 1") == ({"hoenn"}, "Route 110")

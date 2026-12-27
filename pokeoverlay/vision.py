@@ -86,7 +86,7 @@ class Reader:
     def __init__(self, db):
         self.db = db
         self.names = {self._norm(p["name"]): p["id"] for p in db.index if not p["name"].startswith("Nidoran")}
-        self.places = [(r, self._norm(n)) for r, ns in db.locations.items() for n in ns]
+        self.places = [(r, self._norm(n), n) for r, ns in db.locations.items() for n in ns]
 
     @staticmethod
     def _norm(s):
@@ -136,20 +136,34 @@ class Reader:
     def region(self, a):
         """(regiões possíveis, nome do local) lidos do canto superior esquerdo do HUD."""
         crop = a[:min(80, a.shape[0]), :min(420, a.shape[1])]
-        for lo in (170, 200, 140):
-            for line in ocr(white_text(crop, 2.5, lo))[:3]:
-                head = re.split(r"\s+(?:ch\b|cho\b|cha\b|rota\b|route\b(?=\s*[·.]))", line, flags=re.I)[0]
-                m = re.match(r"\W*(?:route|rota)\s+(\d{1,3})\b", line, re.I)
-                n = f"route{m[1]}" if m else self._norm(head)
-                if len(n) < 5 or (not m and n.startswith("route")):
-                    continue
-                exact = {r for r, p in self.places if p == n}
-                if exact:
-                    return exact, f"Route {m[1]}" if m else head.strip()
-                if not m:
-                    scored = [(max(fuzz.ratio(n, p), fuzz.ratio(n[:len(p)], p) if len(p) > 7 else 0), r)
-                              for r, p in self.places]
-                    top = max(scored)[0]
-                    if top >= 88:
-                        return {r for sc, r in scored if sc == top}, head.strip()
-        return set(), ""
+        linha, sem_icone = crop[:32, 8:260], crop[:32, 22:260]
+        # Um número trocado muda a região, então vale o primeiro local lido igual duas vezes.
+        votos = {}
+        for area, zoom, lo in ((crop, 3, 200), (crop, 4, 200), (linha, 3, 170), (crop, 3, 140), (linha, 4, 170),
+                               (crop, 2.5, 170), (linha, 2.5, 200), (sem_icone, 4, 150), (sem_icone, 3, 190)):
+            for line in ocr(white_text(area, zoom, lo))[:3]:
+                achou = self._place(line)
+                if achou:
+                    votos[achou[1]] = votos.get(achou[1], 0) + 1
+                    if votos[achou[1]] == 2:
+                        return achou
+                    unico = achou
+                    break
+        return unico if len(votos) == 1 else (set(), "")
+
+    def _place(self, line):
+        # "ROTA" é a etiqueta do tipo de local e o número depois dela é o do canal; por isso só vale "Route".
+        rota = re.search(r"\b\w?r?oute\s+(\d{1,3})(?![\d'.,:;]*\d)\b", line, re.I)
+        if rota:
+            n = f"route{rota[1]}"
+        else:
+            head = re.split(r"\s+(?:ch[ao]?\b|rota\b|cidade\b|[·•|])", line, flags=re.I)[0]
+            n = self._norm(re.sub(r"^(?:\W*\b\w{1,2}\b\W+)+", "", head))
+            if len(n) < 5 or n.startswith("route"):
+                return None
+        exato = [(r, nome) for r, p, nome in self.places if p == n]
+        if exato or rota:
+            return ({r for r, _ in exato}, exato[0][1]) if exato else None
+        notas = [(fuzz.ratio(n, p), r, nome) for r, p, nome in self.places if len(p) > 6]
+        top = max(notas)[0]
+        return ({r for s, r, _ in notas if s == top}, max(notas)[2]) if top >= 86 else None
