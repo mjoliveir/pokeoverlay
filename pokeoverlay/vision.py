@@ -3,12 +3,16 @@
 Trabalha só com pixels. Não lê a memória do jogo nem envia comandos para ele.
 """
 import re
+import sys
 
 import numpy as np
 from PIL import Image
-from rapidfuzz import fuzz, process
 
+from .parecido import melhor, ratio
 from .system import ocr
+
+LE_COLORIDO = hasattr(sys, "getandroidapilevel")
+
 
 # ---------------------------------------------------------------- placas de batalha
 def _run(col, y, step):
@@ -20,6 +24,14 @@ def _run(col, y, step):
     while 0 <= y < len(col) and col[y]:
         y, n = y + step, n + 1
     return n
+
+
+def _pontas(light, y, x0, x1, h):
+    """Primeiro e último ponto claro de uma linha da faixa, procurando um pouco além das bordas."""
+    m = int(3 * h)
+    ini = max(0, x0 - m)
+    xs = np.nonzero(light[max(0, y), ini:x1 + m])[0]
+    return (ini + int(xs[0]), ini + int(xs[-1])) if len(xs) else None
 
 
 def find_plates(a):
@@ -51,15 +63,22 @@ def find_plates(a):
     for x0, x1, y in out:
         width = x1 - x0
         # Faixa branca: 10 px em 100% de escala. Medida na ponta esquerda, antes da barra de vida.
-        strip = [n for x in range(x0 + width // 100 + 1, x0 + width // 18) if (n := _run(light[:, x], y - 1, -1)) >= 5]
+        # Na placa flutuante a ponta é um triângulo e só mais adiante a faixa tem a altura inteira.
+        medir = lambda a, b: [n for x in range(x0 + a, x0 + b) if (n := _run(light[:, x], y - 1, -1)) >= 5]
+        strip = medir(width // 100 + 1, width // 18) or medir(width // 18, width // 6)
         bar = [_run(dark[:, x], y + 1, 1) for x in range(x0 + width // 12, x0 + width // 5, 3)]
         if not strip:
             continue
         height = float(np.median(strip))
         s = min(3.0, max(.6, height / 10))
-        # Só a placa do jogador tem a faixa escura alta, onde fica o HP em números.
-        res.append({"x0": x0, "x1": x1, "top": max(0, y - 1 - round(11 * s)), "scale": s,
-                    "mine": bool(np.median(bar) > 1.4 * height)})
+        # A placa do jogador tem a faixa escura alta, com o HP em números. Em duplas ela pode vir fina: aí o que a
+        # distingue é a ponta inclinada na esquerda e o lado reto na direita, ao contrário da do adversário.
+        mine = bool(np.median(bar) > 1.4 * height)
+        if not mine:
+            alto, baixo = (_pontas(light, y - round(k * height), x0, x1, height) for k in (.95, .35))
+            if alto and baixo:
+                mine = alto[0] - baixo[0] > .3 * height and baixo[1] - alto[1] < .3 * height
+        res.append({"x0": x0, "x1": x1, "top": max(0, y - 1 - round(11 * s)), "scale": s, "mine": mine})
     return res
 
 
@@ -71,6 +90,32 @@ def white_text(a, zoom, lo=165):
     return Image.fromarray(np.pad(v, 24, constant_values=255))
 
 
+def _linha_de_texto(crop, s):
+    """(topo, base) da linha de letras brancas com contorno escuro mais próxima da barra, ou None."""
+    mn = crop.min(2)
+    branco, escuro = mn >= 225, mn <= 95
+    r = max(2, round(1.6 * s))
+    perto = np.zeros_like(escuro)
+    for d in range(1, r + 1):
+        perto[:, d:] |= escuro[:, :-d]
+        perto[:, :-d] |= escuro[:, d:]
+    n = (branco & perto).sum(1)
+    n = np.convolve(n, np.ones(3) / 3, "same")
+    if n.max(initial=0) < 8:
+        return None
+    # O contorno da própria barra também conta como "branco perto de escuro", mas é uma linha baixa e isolada.
+    fortes = n >= max(6, .3 * np.percentile(n, 92))
+    faixas, ini = [], None
+    for y in range(len(fortes) + 1):
+        if y < len(fortes) and fortes[y]:
+            ini = y if ini is None else ini
+        elif ini is not None:
+            faixas.append((ini, y))
+            ini = None
+    faixas = [f for f in faixas if 7 * s <= f[1] - f[0] <= 40 * s]
+    return faixas[-1] if faixas else None
+
+
 def _gender(crop):
     """Ícone de sexo ao lado do nível: rosa (248,104,224) ou azul (88,184,248)."""
     c = crop.astype(np.int16)
@@ -78,7 +123,7 @@ def _gender(crop):
     female, male = near((248, 104, 224), 40), near((88, 184, 248), 26)
     if female >= 6:
         return "f"
-    return "m" if 6 <= male <= 200 else ""
+    return "m" if 6 <= male <= max(200, c.shape[0] ** 2 // 3) else ""
 
 
 LEVEL = re.compile(r"^(.*?)[\s.]*[LNI1l|]\s?[vuy][.,:\s]*([\dOoIlSB]{1,3})\b")
@@ -99,24 +144,48 @@ class Reader:
         n = self._norm(re.sub(r"^\W*(?:\w\s+)?(?:(?:shiny|alpha|brilhante)\s+)*", "", raw, flags=re.I))
         if not n:
             return None
-        if fuzz.ratio(n[:7], "nidoran") >= 85 and len(n) <= 9:
+        if ratio(n[:7], "nidoran") >= 85 and len(n) <= 9:
             return 29 if gender == "f" else 32
-        hit = process.extractOne(n, self.names.keys(), scorer=fuzz.ratio, score_cutoff=80 if len(n) > 5 else 85)
-        return self.names[hit[0]] if hit else None
+        return self.names.get(n) or self.names.get(melhor(n, self.names, 80 if len(n) > 5 else 85))
 
     def read_plate(self, a, p):
         s = p["scale"]
         y1 = max(1, int(p["top"] - 1 * s))
         y0 = max(0, int(y1 - 25 * s))
-        crop = a[y0:y1, max(0, int(p["x0"] - 4 * s)):p["x1"]]
+        x0 = max(0, int(p["x0"] - 4 * s))
+        x1 = p["x1"] if p["mine"] else p["x1"] + int(20 * s)      # nome comprido passa do fim da placa
+        r1 = self._read(a[y0:y1, x0:x1], p, 1 / s)
+        bom = lambda r: bool(r and r["id"] and r["level"])
+        # O texto pode ser maior ou ficar mais alto que o normal (celular, zoom da interface, placas flutuantes).
+        # Se ele encosta na borda de cima, está cortado: procura onde a linha começa e termina de verdade.
+        borda = a[y0:y0 + max(2, int(1.5 * s)), x0:p["x1"]].min(2) >= 225
+        if bom(r1) and not 0 < borda.any(0).mean() < .6:
+            return r1
+        alto = max(0, int(y1 - 62 * s))
+        faixa = _linha_de_texto(a[alto:y1 + int(3 * s), x0:x1], s)
+        if faixa:
+            h = faixa[1] - faixa[0]
+            folga = max(2, round(h * .35))
+            r2 = self._read(a[max(0, alto + faixa[0] - folga):alto + faixa[1] + folga, x0:x1], p, 15 / h)
+            if bom(r2) or not r1:
+                return r2
+        return r1
+
+    def _read(self, crop, p, ampliar):
         if crop.shape[0] < 8:
             return None
         # O ícone de status à esquerda e o de sexo à direita são coloridos; o texto é branco puro.
         gender = _gender(crop)
         pid = level = None
         raw = ""
-        for zoom, lo in ((2.5, 130), (3, 165), (4, 190), (3, 205), (2, 165)):
-            m = LEVEL.search(" ".join(ocr(white_text(crop, zoom / s, lo))))
+        tentativas = [(2.5, 130), (3, 165), (4, 190), (3, 205), (2, 165)]
+        # O leitor do Android foi treinado em fotos e prefere a imagem colorida; os outros, preto no branco.
+        tentativas.insert(0 if LE_COLORIDO else 5, (2, None))
+        for zoom, lo in tentativas:
+            z = zoom * ampliar
+            img = white_text(crop, z, lo) if lo else Image.fromarray(crop).resize(
+                (max(1, int(crop.shape[1] * z)), max(1, int(crop.shape[0] * z))), Image.BICUBIC)
+            m = LEVEL.search(" ".join(ocr(img)))
             if not m:
                 continue
             n = int(m[2].translate(DIGITS))
@@ -130,7 +199,7 @@ class Reader:
         if not raw:
             return None
         return {"raw": raw, "level": level, "gender": gender, "mine": p["mine"], "id": pid,
-                "x": p["x0"], "y": p["top"], "scale": s}
+                "x": p["x0"], "y": p["top"], "scale": p["scale"]}
 
     def battle(self, a):
         found = [r for p in find_plates(a) if (r := self.read_plate(a, p))]
@@ -167,6 +236,39 @@ class Reader:
         exato = [(r, nome) for r, p, nome in self.places if p == n]
         if exato or rota:
             return ({r for r, _ in exato}, exato[0][1]) if exato else None
-        notas = [(fuzz.ratio(n, p), r, nome) for r, p, nome in self.places if len(p) > 6]
+        notas = [(ratio(n, p), r, nome) for r, p, nome in self.places if len(p) > 6]
         top = max(notas)[0]
         return ({r for s, r, _ in notas if s == top}, max(notas)[2]) if top >= 86 else None
+
+    # ------------------------------------------------------------ celular
+    # O tamanho e a posição dos textos mudam de aparelho para aparelho, então aqui a leitura parte do texto da tela
+    # inteira, com a posição de cada linha: [(texto, x0, y0, x1, y1)].
+    def region_lines(self, linhas, altura):
+        """Como region(): o local é a linha mais alta, no terço de cima, que é um nome de local conhecido."""
+        for texto, _, y0, _, _ in sorted((ln for ln in linhas if ln[2] < altura * .34), key=lambda ln: ln[2]):
+            achou = self._place(texto)
+            if achou:
+                return achou
+        return set(), ""
+
+    def battle_lines(self, a, linhas):
+        """Como battle(), para quando as barras não são achadas pelo desenho: parte de "Nome Lv. N" com faixa clara embaixo."""
+        out = []
+        for texto, x0, y0, x1, y1 in linhas:
+            m = LEVEL.search(texto)
+            h = y1 - y0
+            if not m or h < 8:
+                continue
+            nivel = int(m[2].translate(DIGITS))
+            gender = _gender(a[max(0, y0 - h // 3):y1 + h // 3, max(0, x0):x1 + 2 * h])
+            pid = self.match(m[1].strip(" .,-_'\"*•[]|"), gender)
+            abaixo = a[y1:y1 + 2 * h, max(0, x0):x1]
+            if not pid or not 1 <= nivel <= 100 or not abaixo.size:
+                continue
+            claras = (abaixo.min(2) >= 170).mean(1) > .5
+            if claras.sum() < max(3, h // 8):
+                continue
+            meio = a.shape[1] / 2
+            out.append({"raw": m[1].strip(), "level": nivel, "gender": gender, "id": pid, "x": x0, "y": y0,
+                        "scale": h / 20, "mine": (x0 + x1) / 2 > meio and y0 > a.shape[0] * .3})
+        return [r for r in out if not r["mine"]], [r for r in out if r["mine"]]

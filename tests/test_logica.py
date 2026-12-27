@@ -74,3 +74,21 @@ def test_textos():
     assert texto.valor("gender", "87.5% male, 12.5% female") == "87,5% macho, 12,5% fêmea"
     assert texto.valor("ev", "2 Sp. Atk, 1 Speed") == "2 Atq. Esp., 1 Velocidade"
     assert texto.vezes(.25) == "¼×"
+
+
+def test_semelhanca_sem_rapidfuzz(monkeypatch):
+    import importlib
+    import random
+    import sys
+    from rapidfuzz.fuzz import ratio as certo
+    from pokeoverlay import parecido
+    monkeypatch.setitem(sys.modules, "rapidfuzz.fuzz", None)
+    puro = importlib.reload(parecido)
+    assert puro.ratio is not certo
+    nomes = [p["name"] for p in PokeDB().index]
+    r = random.Random(1)
+    for _ in range(3000):
+        a, b = r.choice(nomes), r.choice(nomes)[r.randint(0, 3):]
+        assert abs(puro.ratio(a, b) - certo(a, b)) < 1e-6
+    monkeypatch.undo()
+    importlib.reload(parecido)
