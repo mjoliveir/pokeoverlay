@@ -13,7 +13,7 @@ SPRITE = "https://img.pokemondb.net/sprites/black-white/normal/%s.png"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) PokeOverlay/1.0"
 CRAWL_DELAY = 2.0          # pedido pelo robots.txt do site
 CACHE_VERSION = 2
-CACHE = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "PokeOverlay"
+CACHE = Path(os.environ.get("LOCALAPPDATA") or os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share") / "PokeOverlay"
 SEED = Path(__file__).parent / "seed"
 
 TYPES = ["Normal", "Fire", "Water", "Electric", "Grass", "Ice", "Fighting", "Poison", "Ground",
