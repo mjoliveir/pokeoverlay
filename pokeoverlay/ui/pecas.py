@@ -406,7 +406,7 @@ class Foto(QWidget):
 
 
 class Selo(QWidget):
-    """Tier em destaque, com o veredito ao lado: [Alto] Compensa."""
+    """Tier em destaque, com o veredito ao lado: [UU] Compensa."""
 
     def __init__(self, tier, veredito, cor):
         super().__init__()
@@ -428,6 +428,8 @@ class Selo(QWidget):
             p.setPen(tema.contraste(self.cor))
             p.drawText(QRect(0, 0, self.lt, 28), Qt.AlignCenter, self.t)
         x = self.lt + 8 if self.t else 0
+        self.fv = next((f for f in (tema.fonte(n, True) for n in (13, 12, 11, 10))
+                        if QFontMetrics(f).horizontalAdvance(self.v) <= self.width() - x), tema.fonte(10, True))
         p.setFont(self.fv)
         p.setPen(self.cor)
         p.drawText(QRect(x, 0, self.width() - x, 28), Qt.AlignVCenter,

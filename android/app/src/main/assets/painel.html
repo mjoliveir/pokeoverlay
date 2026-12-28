@@ -44,10 +44,10 @@ p.fraco { color:var(--fraco); } p.nota { color:var(--fraco); font-size:13px; } p
 .tipo { display:inline-flex; border-radius:6px; overflow:hidden; font-weight:700; font-size:13.5px; line-height:26px; background:#0f101a; }
 .tipo i { font-style:normal; padding:0 9px; } .tipo u { text-decoration:none; padding:0 7px; }
 .fim { margin-left:auto; color:var(--fraco); }
-/* Alto da ficha: o Pokémon grande e o tier dele na região. */
+/* Alto da ficha: o Pokémon grande e o tier dele no PvP. */
 .cabeca { display:flex; gap:12px; } .cabeca > img { width:136px; height:136px; flex:none; padding:8px; border-radius:11px; background:var(--faixa);
           object-fit:contain; image-rendering:pixelated; }
-.cabeca > div { flex:1; min-width:0; } .cabeca .tipos { margin:3px 0 7px; } .cabeca small, .fora { color:var(--fraco); font-size:13.5px; }
+.cabeca > div { flex:1; min-width:0; } .cabeca .tipos { margin:3px 0 7px; } .cabeca small { color:var(--fraco); font-size:13.5px; }
 .selo { display:flex; align-items:center; gap:8px; font-weight:700; line-height:1.2; margin:3px 0; }
 .selo span { min-width:0; } .cabeca ~ div { margin-top:5px; }
 .selo b { flex:none; min-width:32px; padding:4px 9px; border-radius:7px; text-align:center; font-size:17px; color:#161724; }
@@ -149,8 +149,8 @@ const BLOCO = {
     const r = b.tier, s = el("div", "selo " + r.cor, null, ...(r.tier ? [el("b", "", r.tier)] : []), el("span", "", r.veredito));
     return el("div", "", null,
       el("div", "cabeca", null, img(b.img), el("div", "", null, el("small", "", b.num), tipos(b.tipos),
-        ...(r.tier ? [el("small", "", "Tier em " + r.regiao)] : []), s, el("small", "", r.det))),
-      ...r.mais.map(x => el("div", "", x)), ...(r.fora ? [el("div", "fora", r.fora)] : []));
+        el("small", "", "Tier no PvP"), s, el("small", "", r.det))),
+      ...r.mais.map(x => el("div", "", x)));
   },
   linha: b => el("div", "linha", null, el("span", "", b.n), b.tipos ? el("div", "", null, tipos(b.tipos)) : el("div", b.c, b.x)),
   botao: b => botao("botao", b.x, b.a, b.v),

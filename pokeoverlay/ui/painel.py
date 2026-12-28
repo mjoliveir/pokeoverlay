@@ -524,9 +524,9 @@ class Painel(QWidget):
         sexo = {"f": "♀ ", "m": "♂ "}.get(g["sexo"], "") if not (d and d["gender"] == "Genderless") else ""
         c.addWidget(rotulo(f"{sexo}Nº {pid}", 12, tema.FRACO, quebra=False))
         c.addWidget(etiquetas([(t, "") for t in tipos]))
-        tier = self.guia.tiers.de(pid, self.regiao)
+        tier = self.guia.tiers.de(pid)
         cor = {"bom": tema.BOM, "medio": tema.MEDIO, "ruim": tema.RUIM}.get(tier["cor"], tema.FRACO)
-        c.addWidget(rotulo(f"Tier em {tier['regiao']}", 12, tema.FRACO) if tier["tier"] else rotulo("", 4))
+        c.addWidget(rotulo("Tier no PvP", 12, tema.FRACO))
         c.addWidget(Selo(tier["tier"], tier["veredito"], cor))
         c.addWidget(rotulo(tier["det"], 12, tema.FRACO))
         c.addStretch(1)
@@ -534,8 +534,6 @@ class Painel(QWidget):
         v.addWidget(topo)
         for t in tier["mais"]:
             v.addWidget(rotulo(t))
-        if tier["fora"]:
-            v.addWidget(rotulo(tier["fora"], 12, tema.FRACO))
 
         for titulo, lista in confrontos(tipos):
             self._titulo(v, titulo)
