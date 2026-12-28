@@ -3,6 +3,7 @@
 As regras e os dados são os mesmos do computador; só a aparência, em HTML, é outra.
 """
 import base64
+import io
 import json
 import logging
 import time
@@ -14,7 +15,7 @@ from PIL import Image
 from . import texto
 from .batalha import Batalha, Regiao, chave_apelido
 from .guia import FILTROS, Guia
-from .pokedb import CACHE, CHART, TYPES, PokeDB, effectiveness
+from .pokedb import CACHE, CHART, PokeDB, confrontos, effectiveness
 from .system import android
 from .vision import Reader, find_plates
 
@@ -127,11 +128,20 @@ class Motor:
             self.ponte.mudou()
         self.site.submit(tarefa)
 
+    @staticmethod
+    def _aparar(arq):
+        """O desenho do site tem uma borda vazia larga: sem ela, o Pokémon ocupa o espaço todo."""
+        with Image.open(arq) as im:
+            im = im.convert("RGBA")
+        out = io.BytesIO()
+        im.crop(im.getchannel("A").getbbox()).save(out, "PNG")
+        return out.getvalue()
+
     def _sprite(self, pid):
         if pid not in self.sprites:
             f = self.db.sprite_path(pid)
             if f.exists():
-                self.sprites[pid] = "data:image/png;base64," + base64.b64encode(f.read_bytes()).decode()
+                self.sprites[pid] = "data:image/png;base64," + base64.b64encode(self._aparar(f)).decode()
             elif ("img", pid) not in self.pedidos:
                 self.pedidos.add(("img", pid))
 
@@ -323,20 +333,14 @@ class Motor:
         pid, f = g["id"], self._ficha(g["id"])
         tipos = f["types"]
         sexo = {"f": "♀ ", "m": "♂ "}.get(g["sexo"], "") if not (d and d["gender"] == "Genderless") else ""
-        self.v.append({"t": "tipos", "v": self._tipos((t, "") for t in tipos), "fim": f"{sexo}Nº {pid}"})
-        por = {}
-        for t in TYPES:
-            por.setdefault(effectiveness(t, tipos), []).append((t, texto.vezes(effectiveness(t, tipos))))
-        self._h("Cuidado com" if lado == "meu" else "Bata com")
-        fortes = por.get(4, []) + por.get(2, [])
-        if fortes:
-            self.v.append({"t": "tipos", "v": self._tipos(fortes)})
-        else:
-            self._p("Nenhum tipo causa dano dobrado.", "fraco")
-        fracos = por.get(0, []) + por.get(.25, []) + por.get(.5, [])
-        if fracos:
-            self._h("Aguenta bem" if lado == "meu" else "Evite")
-            self.v.append({"t": "tipos", "v": self._tipos(fracos)})
+        self.v.append({"t": "cabeca", "img": self._sprite(pid), "num": f"{sexo}Nº {pid}",
+                       "tipos": self._tipos((t, "") for t in tipos), "tier": self.guia.tiers.de(pid, self.regiao.atual)})
+        for titulo, lista in confrontos(tipos):
+            self._h(titulo)
+            if lista:
+                self.v.append({"t": "tipos", "v": self._tipos((t, texto.vezes(m)) for t, m in lista)})
+            else:
+                self._p("Nenhum tipo", "fraco")
         outro = self._outro(lado)
         o = self._ficha(outro["id"]) if outro else None
         if outro:
@@ -363,6 +367,7 @@ class Motor:
         if outro:
             self._p(f"Traço dourado: {self.db.by_id[outro['id']]['name']}", "nota")
         self.v.append({"t": "barras", "n": texto.STATUS, "v": f["stats"], "o": o["stats"] if o else None})
+        self._p(self.guia.tiers.de(pid, self.regiao.atual)["fonte"], "nota")
 
     def _golpes(self, lado, g, d):
         if not d or d["moves"] is None:
