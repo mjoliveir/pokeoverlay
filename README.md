@@ -7,7 +7,7 @@ Um overlay para o PokeMMO que reconhece os Pokémon da batalha e mostra o que im
 ## O que ele faz
 
 - Reconhece sozinho o adversário e o seu Pokémon, em batalhas simples, duplas e hordas.
-- Diz se compensa treinar cada Pokémon: mostra o tier dele na campanha da região em que você está e, quando muda, o tier com troca ou em cada evolução.
+- Diz se compensa investir em cada Pokémon: mostra o tier competitivo dele no PvP do PokeMMO (OU, UU ou NU), já contando as evoluções.
 - Mostra contra que tipos ele é efetivo ou inefetivo, por quem é counterado, a que resiste, quem é mais rápido, habilidades e status base.
 - Lista golpes com o efeito contra o seu Pokémon, evoluções, locais, EVs, captura e o resto da ficha.
 - Busca qualquer coisa: Pokémon, golpes, habilidades, itens, tipos, naturezas e locais. A página do golpe mostra poder, efeito, quem aprende e quanto ele causa no adversário que está na tela.
@@ -57,7 +57,7 @@ Se o seu Pokémon tem apelido, o painel pergunta uma vez qual é a espécie e gu
 - No celular, um nome que esteja embaixo do painel aberto não pode ser lido. Com o painel recolhido ele lê a tela toda, então vale arrastá-lo para um canto livre.
 - Kanto e Unova têm rotas com o mesmo número. Nesses casos ele continua na região em que você já estava.
 - Os golpes são os de Black 2 e White 2, e os locais são os dos jogos originais. O PokeMMO muda alguns.
-- O tier vem dos guias do Smogon para os jogos originais. Os de Hoenn e Sinnoh usam quatro níveis (Alto, Médio, Baixo e Mínimo); os outros vão de S a E. O PokeMMO muda ginásios e locais, então use como referência.
+- O tier é o de dezembro de 2026, montado a partir das mudanças publicadas no fórum oficial. Ele muda todo mês; o do jogo é sempre o que vale.
 - Temas que mudam muito as barras de vida podem impedir a leitura.
 
 ## Sobre as regras do PokeMMO
@@ -79,6 +79,6 @@ Os testes baixam capturas do projeto [ShakeChecker](https://github.com/ghostpixx
 
 ## Créditos
 
-Valores da 5ª geração e quem aprende cada golpe: [PokéAPI](https://github.com/PokeAPI/pokeapi) (BSD). Tiers de campanha: guias "In-Game Tier List" do [Smogon](https://www.smogon.com/ingame/guides/). Dados e desenhos: [Pokémon Database](https://pokemondb.net), consultado aos poucos e guardado no seu aparelho. OCR no Linux: [Tesseract](https://github.com/tesseract-ocr/tesseract) (Apache 2.0). OCR no Android: ML Kit, no próprio aparelho. Pokémon é marca da Nintendo, Creatures e GAME FREAK. Este projeto não tem ligação com elas nem com o PokeMMO.
+Valores da 5ª geração e quem aprende cada golpe: [PokéAPI](https://github.com/PokeAPI/pokeapi) (BSD). Tiers de PvP: [fórum do PokeMMO](https://forums.pokemmo.com/index.php?/forum/23-competition-alley/). Dados e desenhos: [Pokémon Database](https://pokemondb.net), consultado aos poucos e guardado no seu aparelho. OCR no Linux: [Tesseract](https://github.com/tesseract-ocr/tesseract) (Apache 2.0). OCR no Android: ML Kit, no próprio aparelho. Pokémon é marca da Nintendo, Creatures e GAME FREAK. Este projeto não tem ligação com elas nem com o PokeMMO.
 
 Licença [MIT](LICENSE).
