@@ -51,6 +51,19 @@ def effectiveness(attack, defenders):
     return m
 
 
+def confrontos(tipos):
+    """[(título, [(tipo, multiplicador), ...])] de um Pokémon: o que ele bate bem ou mal e o que bate bem ou mal nele.
+
+    No ataque vale o melhor dos tipos dele contra cada tipo sozinho, como nos golpes que ganham bônus por serem do tipo dele.
+    """
+    ataque = {t: max(effectiveness(meu, [t]) for meu in tipos) for t in TYPES}
+    defesa = {t: effectiveness(t, tipos) for t in TYPES}
+    forte = lambda d: sorted(((t, m) for t, m in d.items() if m > 1), key=lambda x: -x[1])
+    fraco = lambda d: sorted(((t, m) for t, m in d.items() if m < 1), key=lambda x: x[1])
+    return [("Efetivo contra", forte(ataque)), ("Inefetivo contra", fraco(ataque)),
+            ("Counterado por", forte(defesa)), ("Resiste a", fraco(defesa))]
+
+
 def gen5_types(types):
     """Fada não existe na Gen 5: era Normal quando vem primeiro e inexistente quando vem depois."""
     out = ["Normal" if t == "Fairy" and i == 0 else t for i, t in enumerate(types)]

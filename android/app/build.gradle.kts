@@ -20,8 +20,8 @@ android {
         applicationId = "io.github.mjoliveir.pokeoverlay"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
         ndk {
             // -Pemulador: a mesma montagem, para testar no computador
             abiFilters += if (project.hasProperty("emulador")) "x86_64" else "arm64-v8a"
@@ -51,7 +51,7 @@ android {
 val nucleo = tasks.register<Sync>("copiarNucleo") {
     from("../../pokeoverlay") {
         into("pokeoverlay")
-        include("__init__.py", "pokedb.py", "vision.py", "batalha.py", "guia.py", "texto.py", "parecido.py", "movel.py",
+        include("__init__.py", "pokedb.py", "vision.py", "batalha.py", "guia.py", "tier.py", "texto.py", "parecido.py", "movel.py",
                 "seed/*.json", "system/__init__.py", "system/android.py")
     }
     into(layout.buildDirectory.dir("nucleo"))

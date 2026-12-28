@@ -6,9 +6,9 @@ from PySide6.QtWidgets import QHBoxLayout, QLineEdit, QScrollArea, QVBoxLayout, 
 from .. import texto
 from ..batalha import Batalha
 from ..guia import FILTROS, Guia
-from ..pokedb import TYPES, effectiveness
+from ..pokedb import confrontos, effectiveness
 from . import tema
-from .pecas import (Barras, BotaoIcone, Elo, Fluxo, Golpes, Item, Lutador, Opcao, coluna, etiquetas, linha, rotulo)
+from .pecas import (Barras, BotaoIcone, Elo, Fluxo, Foto, Golpes, Item, Lutador, Opcao, Selo, coluna, etiquetas, linha, rotulo)
 
 ABAS = ["Resumo", "Golpes", "Evolução", "Locais", "Dados"]
 JANELA = Qt.Tool | Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.WindowDoesNotAcceptFocus | Qt.NoDropShadowWindowHint
@@ -518,21 +518,29 @@ class Painel(QWidget):
         topo = QWidget()
         h = QHBoxLayout(topo)
         h.setContentsMargins(0, 0, 0, 0)
-        h.addWidget(etiquetas([(t, "") for t in tipos]), 1)
+        h.setSpacing(10)
+        h.addWidget(Foto(self.db.sprite_path(pid)), 0, Qt.AlignTop)
+        lado_foto, c = coluna(5)
         sexo = {"f": "♀ ", "m": "♂ "}.get(g["sexo"], "") if not (d and d["gender"] == "Genderless") else ""
-        h.addWidget(rotulo(f"{sexo}Nº {pid}", 12, tema.FRACO, quebra=False))
+        c.addWidget(rotulo(f"{sexo}Nº {pid}", 12, tema.FRACO, quebra=False))
+        c.addWidget(etiquetas([(t, "") for t in tipos]))
+        tier = self.guia.tiers.de(pid, self.regiao)
+        cor = {"bom": tema.BOM, "medio": tema.MEDIO, "ruim": tema.RUIM}.get(tier["cor"], tema.FRACO)
+        c.addWidget(rotulo(f"Tier em {tier['regiao']}", 12, tema.FRACO) if tier["tier"] else rotulo("", 4))
+        c.addWidget(Selo(tier["tier"], tier["veredito"], cor))
+        c.addWidget(rotulo(tier["det"], 12, tema.FRACO))
+        c.addStretch(1)
+        h.addWidget(lado_foto, 1)
         v.addWidget(topo)
+        for t in tier["mais"]:
+            v.addWidget(rotulo(t))
+        if tier["fora"]:
+            v.addWidget(rotulo(tier["fora"], 12, tema.FRACO))
 
-        por = {}
-        for t in TYPES:
-            por.setdefault(effectiveness(t, tipos), []).append(t)
-        self._titulo(v, "Cuidado com" if lado == "meu" else "Bata com")
-        fortes = [(t, texto.vezes(m)) for m in (4, 2) for t in por.get(m, [])]
-        v.addWidget(etiquetas(fortes) if fortes else rotulo("Nenhum tipo causa dano dobrado.", 12, tema.FRACO))
-        fracos = [(t, texto.vezes(m)) for m in (0, .25, .5) for t in por.get(m, [])]
-        if fracos:
-            self._titulo(v, "Aguenta bem" if lado == "meu" else "Evite")
-            v.addWidget(etiquetas(fracos))
+        for titulo, lista in confrontos(tipos):
+            self._titulo(v, titulo)
+            v.addWidget(etiquetas([(t, texto.vezes(m)) for t, m in lista]) if lista else
+                        rotulo("Nenhum tipo", 12, tema.FRACO))
 
         outro = self._outro(lado)
         if outro and lado != "busca":
@@ -565,6 +573,7 @@ class Painel(QWidget):
         if outro and lado != "busca":
             v.addWidget(rotulo(f"Traço dourado: {self.db.by_id[outro['id']]['name']}", 11, tema.FRACO))
         v.addWidget(Barras(self.stats(pid), self.stats(outro["id"]) if outro and lado != "busca" else None))
+        v.addWidget(rotulo(tier["fonte"], 11, tema.FRACO))
 
     def _golpes(self, v, lado, g, d):
         if not d or d["moves"] is None:
