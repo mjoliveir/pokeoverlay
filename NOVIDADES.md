@@ -1,5 +1,4 @@
-- **Tier por região:** a ficha diz se compensa treinar o Pokémon na campanha em que você está, e mostra o tier dele nas outras regiões.
-- **Efetivo contra, Inefetivo contra, Counterado por e Resiste a:** os confrontos agora têm esses nomes e mostram também o ataque do Pokémon.
-- **Foto maior:** o Pokémon aparece grande no alto da ficha, e os desenhos do topo e das evoluções cresceram.
+- **Tier competitivo:** a ficha e a busca mostram o tier do Pokémon no PvP do PokeMMO (OU, UU ou NU) e dizem se compensa investir nele, já contando as evoluções. Listas de dezembro de 2026, pelo fórum oficial.
+- Saiu o tier da história do jogo, que confundia: ele dizia "Compensa" para Pokémon fracos em batalha.
 - Windows: `PokeOverlay.exe`. Linux: `PokeOverlay-linux-x64.tar.gz`, com instalador.
 - Android 8 ou mais novo: `PokeOverlay.apk`. Instale por cima da versão anterior, sem apagar o app.
