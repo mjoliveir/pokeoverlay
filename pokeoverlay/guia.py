@@ -105,12 +105,12 @@ class Guia:
                 if n < 9:
                     notas.append((n, aqui(x), i, x))
             achou = [x[-1] for x in sorted(notas, key=lambda n: n[:3])]
-        return [{"t": "item", "x": nome, "det": self._tier(chave, regiao) if tipo == "pokemon" else det, "tipos": tipos,
+        return [{"t": "item", "x": nome, "det": self._tier(chave) if tipo == "pokemon" else det, "tipos": tipos,
                  "a": "abrir", "v": chave} for tipo, chave, nome, _, det, tipos in achou[:limite]]
 
-    def _tier(self, pid, regiao):
-        t = regiao and self.tiers.curto(pid, regiao)
-        return f"Tier {t} em {texto.REGIOES[regiao][0]}" if t else ""
+    def _tier(self, pid):
+        t = self.tiers.de(int(pid))
+        return f"{t['tier']} no PvP: {t['veredito'].lower()}" if t["tier"] else f"{t['veredito']} no PvP" if t["cor"] else ""
 
     def buscar_ou_tudo(self, termo, filtro, regiao=None):
         """Se o filtro escolhido não tem nada com esse nome, mostra o que existe nos outros."""

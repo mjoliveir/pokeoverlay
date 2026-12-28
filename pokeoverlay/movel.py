@@ -334,7 +334,7 @@ class Motor:
         tipos = f["types"]
         sexo = {"f": "♀ ", "m": "♂ "}.get(g["sexo"], "") if not (d and d["gender"] == "Genderless") else ""
         self.v.append({"t": "cabeca", "img": self._sprite(pid), "num": f"{sexo}Nº {pid}",
-                       "tipos": self._tipos((t, "") for t in tipos), "tier": self.guia.tiers.de(pid, self.regiao.atual)})
+                       "tipos": self._tipos((t, "") for t in tipos), "tier": self.guia.tiers.de(pid)})
         for titulo, lista in confrontos(tipos):
             self._h(titulo)
             if lista:
@@ -367,7 +367,7 @@ class Motor:
         if outro:
             self._p(f"Traço dourado: {self.db.by_id[outro['id']]['name']}", "nota")
         self.v.append({"t": "barras", "n": texto.STATUS, "v": f["stats"], "o": o["stats"] if o else None})
-        self._p(self.guia.tiers.de(pid, self.regiao.atual)["fonte"], "nota")
+        self._p(self.guia.tiers.de(pid)["fonte"], "nota")
 
     def _golpes(self, lado, g, d):
         if not d or d["moves"] is None:
