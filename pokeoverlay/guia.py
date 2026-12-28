@@ -8,6 +8,7 @@ import re
 
 from . import texto
 from .pokedb import SEED, TYPES, effectiveness
+from .tier import Tiers
 
 FILTROS = [("tudo", "Tudo"), ("pokemon", "Pokémon"), ("golpe", "Golpes"), ("habilidade", "Habilidades"),
            ("item", "Itens"), ("local", "Locais"), ("tipo", "Tipos"), ("natureza", "Naturezas")]
@@ -33,7 +34,7 @@ def norm(s):
 
 class Guia:
     def __init__(self, db):
-        self.db = db
+        self.db, self.tiers = db, Tiers()
         self.dados = json.loads((SEED / "guia.json").read_text("utf8"))
         self.por = {k: {x["slug"]: x for x in v} for k, v in self.dados.items()}
         self._golpe = {norm(x["nome"]): x["slug"] for x in self.dados["golpe"]}
@@ -104,8 +105,12 @@ class Guia:
                 if n < 9:
                     notas.append((n, aqui(x), i, x))
             achou = [x[-1] for x in sorted(notas, key=lambda n: n[:3])]
-        return [{"t": "item", "x": nome, "det": det, "tipos": tipos, "a": "abrir", "v": chave}
-                for _, chave, nome, _, det, tipos in achou[:limite]]
+        return [{"t": "item", "x": nome, "det": self._tier(chave, regiao) if tipo == "pokemon" else det, "tipos": tipos,
+                 "a": "abrir", "v": chave} for tipo, chave, nome, _, det, tipos in achou[:limite]]
+
+    def _tier(self, pid, regiao):
+        t = regiao and self.tiers.curto(pid, regiao)
+        return f"Tier {t} em {texto.REGIOES[regiao][0]}" if t else ""
 
     def buscar_ou_tudo(self, termo, filtro, regiao=None):
         """Se o filtro escolhido não tem nada com esse nome, mostra o que existe nos outros."""
