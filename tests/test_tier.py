@@ -1,10 +1,9 @@
-"""Tier de cada Pokémon na região que está sendo jogada."""
+"""Tier competitivo (PvP do PokeMMO) de cada Pokémon."""
 import pytest
 
 from pokeoverlay.guia import Guia
 from pokeoverlay.pokedb import PokeDB
-from pokeoverlay.texto import REGIOES
-from pokeoverlay.tier import QUANDO, VEREDITO, Tiers
+from pokeoverlay.tier import ORDEM, Tiers
 
 
 @pytest.fixture(scope="module")
@@ -12,49 +11,46 @@ def tiers():
     return Tiers()
 
 
-def test_toda_regiao_tem_lista_valida(tiers):
-    assert set(tiers.dados) == set(REGIOES)
-    for lista in tiers.dados.values():
-        assert len(lista) > 150
-        for pid, linhas in lista.items():
-            assert 1 <= int(pid) <= 649 and linhas
-            for t, _, quando in linhas:
-                assert t in VEREDITO or t == "-"
-                assert quando in QUANDO or not quando
+@pytest.mark.parametrize("pid, tier, veredito", [
+    (248, "OU", "Compensa muito"),      # Tyranitar
+    (445, "OU", "Compensa muito"),      # Garchomp
+    (68, "UU", "Compensa"),             # Machamp
+    (254, "NU", "Compensa pouco"),      # Sceptile
+    (263, "", "Não compensa"),          # Zigzagoon
+    (264, "", "Não compensa"),          # Linoone
+    (100, "NU", "Compensa pouco"),      # Voltorb, pelo Electrode
+    (267, "", "Não compensa"),          # Beautifly
+])
+def test_tier(tiers, pid, tier, veredito):
+    t = tiers.de(pid)
+    assert (t["tier"], t["veredito"]) == (tier, veredito)
 
 
-def test_muda_com_a_regiao(tiers):
-    machamp = {r: tiers.curto(68, r) for r in REGIOES}
-    assert machamp == {"kanto": "C", "johto": "A", "hoenn": "Médio", "sinnoh": "Alto", "unova": ""}
+def test_conta_a_evolucao(tiers):
+    assert tiers.de(129)["tier"] == "OU" and tiers.de(129)["det"] == "Virando Gyarados"
+    assert tiers.de(253)["det"] == "Virando Sceptile"
+    assert tiers.de(233)["det"] == "Virando Porygon-Z" and tiers.de(233)["mais"] == ["UU sem evoluir"]
 
 
-def test_evolucao_herda_o_tier_da_linha(tiers):
-    for pid in (252, 253, 254):
-        t = tiers.de(pid, "hoenn")
-        assert (t["tier"], t["veredito"], t["cor"]) == ("Alto", "Compensa", "bom")
+def test_evolucao_com_varios_caminhos(tiers):
+    e = tiers.de(133)
+    assert e["tier"] == "UU" and e["det"] == "Virando Espeon ou Umbreon" and e["mais"] == ["NU virando Vaporeon ou Jolteon"]
+    r = tiers.de(479)
+    assert r["det"] == "Virando Rotom-Wash" and "NU sem evoluir" in r["mais"]
 
 
-def test_condicoes(tiers):
-    assert tiers.de(133, "johto")["mais"] == ["B virando Vaporeon", "C virando Espeon, Flareon ou Jolteon", "E virando Umbreon"]
-    assert tiers.de(67, "kanto")["mais"] == ["C com troca", "D sem troca"]
-    assert tiers.de(68, "kanto")["mais"] == []          # o Machamp já veio da troca
-    assert any("Lendário" in x for x in tiers.de(382, "hoenn")["mais"])
+def test_lendario_sem_lista_nao_leva_veredito(tiers):
+    assert tiers.de(150)["veredito"] == "Sem tier confirmado" and tiers.de(150)["cor"] == ""
 
 
-def test_sem_tier_diz_por_que(tiers):
-    fora, depois = tiers.de(495, "hoenn"), tiers.de(374, "hoenn")
-    assert fora["tier"] == depois["tier"] == "" and "Unova C" in fora["fora"]
-    assert fora["det"] != depois["det"] and "Sem tier em Hoenn" == fora["veredito"]
-
-
-def test_todo_pokemon_em_toda_regiao(tiers):
+def test_todos(tiers):
     for pid in range(1, 650):
-        for r in REGIOES:
-            t = tiers.de(pid, r)
-            assert t["veredito"] and (t["det"] or t["tier"])
+        t = tiers.de(pid)
+        assert t["tier"] in ORDEM and t["veredito"] and t["det"]
+        assert "Aparece" not in t["det"]
 
 
 def test_busca_mostra_o_tier():
     g = Guia(PokeDB())
-    assert g.buscar("grovyle", regiao="hoenn")[0]["det"] == "Tier Alto em Hoenn"
-    assert g.buscar("snivy", regiao="hoenn")[0]["det"] == ""
+    assert g.buscar("tyranitar", regiao="hoenn")[0]["det"] == "OU no PvP: compensa muito"
+    assert g.buscar("zigzagoon")[0]["det"] == "Não compensa no PvP"

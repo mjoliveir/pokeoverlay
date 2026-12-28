@@ -1,66 +1,43 @@
-"""Quanto compensa treinar cada Pokémon na campanha da região que está sendo jogada (guias "In-Game Tier" do Smogon)."""
+"""Tier competitivo de cada Pokémon no PvP do PokeMMO, para saber se compensa investir nele."""
 import json
 
-from . import texto
 from .pokedb import SEED
 
-# tier: (veredito, cor)
-VEREDITO = {"S": ("Compensa muito", "bom"), "A": ("Compensa", "bom"), "Alto": ("Compensa", "bom"),
-            "B": ("Compensa", "bom"), "Médio": ("Dá para usar", "medio"), "C": ("Dá para usar", "medio"),
-            "Baixo": ("Compensa pouco", "ruim"), "D": ("Compensa pouco", "ruim"),
-            "Mínimo": ("Não compensa", "ruim"), "E": ("Não compensa", "ruim")}
-QUANDO = {"inicio": "Aparece logo no início", "cedo": "Aparece cedo", "meio": "Aparece no meio do jogo",
-          "tarde": "Aparece tarde", "fim": "Só aparece no fim"}
+ORDEM = ["OU", "UU", "NU", ""]          # do mais forte ao mais fraco; "" é sem tier
+VEREDITO = {"OU": ("Compensa muito", "bom", "Entre os mais usados"),
+            "UU": ("Compensa", "bom", "Um degrau abaixo dos melhores"),
+            "NU": ("Compensa pouco", "medio", "Só serve no tier mais fraco"),
+            "": ("Não compensa", "ruim", "Quase ninguém usa")}
 
 
 class Tiers:
     def __init__(self):
-        self.dados = json.loads((SEED / "tier.json").read_text("utf8"))
-        self.lendarios = set(self.dados.pop("lendarios"))
+        d = json.loads((SEED / "tier.json").read_text("utf8"))
+        self.mes, self.tier, self.vira, self.lendarios = d["mes"], d["tier"], d["vira"], set(d["lendarios"])
 
-    def _lista(self, pid, regiao):
-        return self.dados.get(regiao, {}).get(str(pid), [])
+    def curto(self, pid):
+        """O tier que ele alcança, já contando as evoluções; "" se nenhum."""
+        pid = str(pid)
+        return min([self.tier.get(pid, "")] + [t for t, _ in self.vira.get(pid, [])], key=ORDEM.index)
 
-    def curto(self, pid, regiao):
-        """"A", "Alto"... ou "" se não há tier nessa região."""
-        l = self._lista(pid, regiao)
-        return l[0][0] if l and l[0][0] != "-" else ""
+    def de(self, pid):
+        proprio, vira, melhor = self.tier.get(str(pid), ""), self.vira.get(str(pid), []), self.curto(pid)
+        veredito, cor, det = VEREDITO[melhor]
+        mais = []
+        if not melhor and pid in self.lendarios:
+            veredito, cor, det = "Sem tier confirmado", "", "Lendário fora das listas oficiais"
+        elif melhor != proprio:
+            det = "Virando " + self._ou(n for t, n in vira if t == melhor)
+        for t in ORDEM[ORDEM.index(melhor) + (melhor != proprio):-1]:
+            nomes = [n for t2, n in vira if t2 == t]
+            if nomes:
+                mais.append(f"{t} virando {self._ou(nomes)}")
+        if proprio and proprio != melhor:
+            mais.append(f"{proprio} sem evoluir")
+        return {"tier": melhor, "veredito": veredito, "cor": cor, "det": det, "mais": mais,
+                "fonte": f"Tier: PvP do PokeMMO em {self.mes}, pelo fórum oficial. Pode mudar todo mês."}
 
     @staticmethod
-    def _condicoes(lista):
-        """Junta condições do mesmo tier: "C virando Flareon ou Jolteon"."""
-        por = {}
-        for t, cond, _ in lista:
-            por.setdefault(t, []).append(cond)
-        out = []
-        for t, conds in por.items():
-            nomes = [c.removeprefix("virando ") for c in conds if c.startswith("virando ") and "," not in c]
-            soltas = [c for c in conds if not c.startswith("virando ") or "," in c]
-            if nomes:
-                soltas.insert(0, "virando " + (", ".join(nomes[:-1]) + " ou " if nomes[1:] else "") + nomes[-1])
-            out += [(t, c) for c in soltas]
-        return out
-
-    def de(self, pid, regiao):
-        nome, jogos = texto.REGIOES[regiao]
-        lista = self._lista(pid, regiao)
-        fora = [f"{texto.REGIOES[r][0]} {c}" for r in texto.REGIOES if r != regiao and (c := self.curto(pid, r))]
-        r = {"regiao": nome, "tier": "", "veredito": f"Sem tier em {nome}", "cor": "", "det": "", "mais": [],
-             "fora": "Outras regiões: " + ", ".join(fora) if fora else "",
-             "fonte": f"Tier: campanha de {' e '.join(jogos)}, segundo o Smogon. No PokeMMO pode variar."}
-        if not lista:
-            r["det"] = f"Fora da lista da campanha de {jogos[0]}"
-        elif lista[0][0] == "-":
-            r["det"] = "Só depois da liga ou em evento"
-        else:
-            r["tier"] = lista[0][0]
-            r["veredito"], r["cor"] = VEREDITO[r["tier"]]
-            r["det"] = QUANDO.get(lista[0][2], "")
-            conds = self._condicoes(x for x in lista if x[0] != "-")
-            if conds[0][1].startswith("lista"):
-                r["mais"].append(f"Tier da {conds[0][1]}")
-            elif conds[1:]:
-                r["mais"] += [f"{t} {c}".strip() for t, c in conds]
-            if pid in self.lendarios:
-                r["mais"].append("Lendário: no PokeMMO a captura pode ser diferente")
-        return r
+    def _ou(nomes):
+        nomes = list(nomes)
+        return ", ".join(nomes[:-1]) + (" ou " if nomes[1:] else "") + nomes[-1]
