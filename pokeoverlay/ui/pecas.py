@@ -1,6 +1,8 @@
 """Peças reutilizáveis do painel."""
+from functools import lru_cache
+
 from PySide6.QtCore import QPoint, QRect, QRectF, QSize, Qt, Signal
-from PySide6.QtGui import QColor, QFontMetrics, QPainter, QPainterPath, QPen, QPixmap, QTextLayout, QTextOption
+from PySide6.QtGui import QColor, QFontMetrics, QPainter, QPainterPath, QPen, QPixmap, QRegion, QTextLayout, QTextOption
 from PySide6.QtWidgets import QAbstractButton, QHBoxLayout, QLayout, QSizePolicy, QVBoxLayout, QWidget
 
 from .. import texto
@@ -362,18 +364,89 @@ class Opcao(QAbstractButton):
     def leaveEvent(self, _): self.update()
 
 
+@lru_cache(maxsize=128)
+def _foto(arq, _data):
+    """Desenho sem a borda vazia e ampliado em blocos inteiros, para continuar nítido em qualquer tamanho."""
+    px = QPixmap(arq)
+    if px.isNull():
+        return px
+    r = QRegion(px.mask()).boundingRect() if px.hasAlphaChannel() else px.rect()
+    px = px.copy(r) if not r.isEmpty() else px
+    return px.scaled(px.width() * 4, px.height() * 4, Qt.KeepAspectRatio, Qt.FastTransformation)
+
+
+def foto(sprite):
+    return _foto(str(sprite), sprite.stat().st_mtime) if sprite and sprite.exists() else QPixmap()
+
+
+def pintar_foto(p, px, area):
+    if px.isNull():
+        return
+    k = min(area.width() / px.width(), area.height() / px.height(), .8)      # no máximo 3,2x o desenho original
+    w, h = px.width() * k, px.height() * k
+    p.setRenderHint(QPainter.SmoothPixmapTransform)
+    p.drawPixmap(QRectF(area.center().x() - w / 2, area.center().y() - h / 2, w, h), px, QRectF(px.rect()))
+
+
+class Foto(QWidget):
+    """O Pokémon em tamanho grande, no alto da ficha."""
+
+    def __init__(self, sprite, lado=118):
+        super().__init__()
+        self.px = foto(sprite)
+        self.setFixedSize(lado, lado)
+
+    def paintEvent(self, _):
+        p = QPainter(self)
+        p.setRenderHint(QPainter.Antialiasing)
+        p.setPen(Qt.NoPen)
+        p.setBrush(tema.FAIXA)
+        p.drawRoundedRect(QRectF(self.rect()), 9, 9)
+        pintar_foto(p, self.px, QRectF(self.rect()).adjusted(6, 6, -6, -6))
+
+
+class Selo(QWidget):
+    """Tier em destaque, com o veredito ao lado: [Alto] Compensa."""
+
+    def __init__(self, tier, veredito, cor):
+        super().__init__()
+        self.t, self.v, self.cor = tier, veredito, cor
+        self.ft, self.fv = tema.fonte(15, True), tema.fonte(13, True)
+        self.lt = max(30, QFontMetrics(self.ft).horizontalAdvance(tier) + 16) if tier else 0
+        self.setFixedHeight(28)
+        self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
+        self.setAccessibleName(f"Tier {tier}: {veredito}" if tier else veredito)
+
+    def paintEvent(self, _):
+        p = QPainter(self)
+        p.setRenderHint(QPainter.Antialiasing)
+        if self.t:
+            p.setPen(Qt.NoPen)
+            p.setBrush(self.cor)
+            p.drawRoundedRect(QRectF(0, 0, self.lt, 28), 6, 6)
+            p.setFont(self.ft)
+            p.setPen(tema.contraste(self.cor))
+            p.drawText(QRect(0, 0, self.lt, 28), Qt.AlignCenter, self.t)
+        x = self.lt + 8 if self.t else 0
+        p.setFont(self.fv)
+        p.setPen(self.cor)
+        p.drawText(QRect(x, 0, self.width() - x, 28), Qt.AlignVCenter,
+                   QFontMetrics(self.fv).elidedText(self.v, Qt.ElideRight, self.width() - x))
+
+
 class Lutador(QAbstractButton):
     """Botão do topo com um Pokémon da batalha: desenho, nome e nível."""
+    ALT, ESTREITO = 68, 122
 
     def __init__(self, titulo, nome, detalhe, sprite, cor):
         super().__init__()
         self.titulo, self.nome, self.detalhe, self.cor = titulo, nome, detalhe, cor
-        self.px = QPixmap(str(sprite)) if sprite and sprite.exists() else QPixmap()
+        self.px = foto(sprite)
         self.com_desenho = bool(sprite)
         self.setCheckable(True)
         self.setCursor(Qt.PointingHandCursor)
         self.setFocusPolicy(Qt.NoFocus)
-        self.setFixedHeight(48)
+        self.setFixedHeight(self.ALT)
         self.setMinimumWidth(56)
         self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
         self.setToolTip(f"{titulo}: {nome} {detalhe}".strip())
@@ -385,17 +458,10 @@ class Lutador(QAbstractButton):
         p.setPen(QPen(tema.OURO if on else QColor(0, 0, 0, 0), 1.2))
         p.setBrush(tema.REALCE if on or self.underMouse() else tema.FAIXA)
         p.drawRoundedRect(QRectF(self.rect()).adjusted(1, 1, -1, -1), 7, 7)
-        estreito = W < 104
-        lado = 33 if estreito else 40
-        if not self.px.isNull():
-            area = QRectF((W - lado) / 2 if estreito else 3, 4 if not estreito else 2, lado, lado)
-            k = min(lado / self.px.width(), lado / self.px.height(), 1)
-            w, h = self.px.width() * k, self.px.height() * k
-            p.setRenderHint(QPainter.SmoothPixmapTransform)
-            p.drawPixmap(QRectF(area.x() + (lado - w) / 2, area.y() + (lado - h) / 2, w, h), self.px,
-                         QRectF(self.px.rect()))
+        estreito = W < self.ESTREITO
+        pintar_foto(p, self.px, QRectF(4, 4, W - 8, 47) if estreito else QRectF(5, 5, 58, 58))
         if estreito and not self.com_desenho:       # página de golpe, item...: o nome no lugar do desenho
-            for t, y, px, cor in ((self.titulo, 8, 10, self.cor), (self.nome, 23, 11, tema.TEXTO)):
+            for t, y, px, cor in ((self.titulo, 17, 10, self.cor), (self.nome, 33, 11, tema.TEXTO)):
                 f = tema.fonte(px, px == 11)
                 p.setFont(f)
                 p.setPen(cor)
@@ -404,23 +470,23 @@ class Lutador(QAbstractButton):
         if estreito:
             p.setFont(tema.fonte(10, True))
             p.setPen(self.cor)
-            p.drawText(QRect(0, 34, W, 13), Qt.AlignCenter, self.detalhe or self.nome)
+            p.drawText(QRect(0, 52, W, 13), Qt.AlignCenter, self.detalhe or self.nome)
             return
-        x = 10 if self.px.isNull() and not self.com_desenho else 44
+        x = 10 if self.px.isNull() and not self.com_desenho else 68
         p.setFont(tema.fonte(10))
         p.setPen(self.cor)
         fm = QFontMetrics(tema.fonte(10))
         cab = f"{self.titulo}  {self.detalhe}" if self.detalhe else self.titulo
         if fm.horizontalAdvance(cab) > W - x - 4:      # sem espaço, o nível importa mais que o título
             cab = self.detalhe or self.titulo
-        p.drawText(QRect(x, 7, W - x - 4, 14), Qt.AlignVCenter, fm.elidedText(cab, Qt.ElideRight, W - x - 6))
+        p.drawText(QRect(x, 17, W - x - 4, 14), Qt.AlignVCenter, fm.elidedText(cab, Qt.ElideRight, W - x - 6))
         px = 13
         while px > 10 and QFontMetrics(tema.fonte(px, True)).horizontalAdvance(self.nome) > W - x - 6:
             px -= 1
         f = tema.fonte(px, True)
         p.setFont(f)
         p.setPen(tema.TEXTO)
-        p.drawText(QRect(x, 22, W - x - 4, 18), Qt.AlignVCenter,
+        p.drawText(QRect(x, 32, W - x - 4, 18), Qt.AlignVCenter,
                    QFontMetrics(f).elidedText(self.nome, Qt.ElideRight, W - x - 6))
 
     def enterEvent(self, _): self.update()
@@ -433,9 +499,9 @@ class Item(QAbstractButton):
     def __init__(self, esquerda, tipos=(), sprite=None, detalhe=""):
         super().__init__()
         self.e, self.d = esquerda, detalhe
-        self.px = QPixmap(str(sprite)) if sprite and sprite.exists() else None
+        self.px = foto(sprite)
         self.com_sprite = sprite is not None
-        self.setFixedHeight(42 if self.com_sprite or detalhe else 32)
+        self.setFixedHeight(66 if self.com_sprite else 42 if detalhe else 32)
         self.setCursor(Qt.PointingHandCursor)
         self.setFocusPolicy(Qt.NoFocus)
         h = QHBoxLayout(self)
@@ -455,20 +521,16 @@ class Item(QAbstractButton):
         p.drawRoundedRect(QRectF(self.rect()), 6, 6)
         x, A = 10, self.height()
         if self.com_sprite:
-            if self.px and not self.px.isNull():
-                k = min(38 / self.px.width(), 38 / self.px.height(), 1)
-                w, h = self.px.width() * k, self.px.height() * k
-                p.setRenderHint(QPainter.SmoothPixmapTransform)
-                p.drawPixmap(QRectF(6 + (38 - w) / 2, (A - h) / 2, w, h), self.px, QRectF(self.px.rect()))
-            x = 50
+            pintar_foto(p, self.px, QRectF(6, 4, 58, 58))
+            x = 74
         p.setPen(tema.TEXTO)
         p.setFont(tema.fonte(13, True))
         if self.d:
-            p.drawText(QRect(x, 5, self.width() - x, 17), Qt.AlignVCenter, self.e)
+            p.drawText(QRect(x, A // 2 - 16, self.width() - x, 17), Qt.AlignVCenter, self.e)
             p.setFont(tema.fonte(11))
             p.setPen(tema.FRACO)
             fm = QFontMetrics(tema.fonte(11))
-            p.drawText(QRect(x, 21, self.width() - x - 6, 16), Qt.AlignVCenter,
+            p.drawText(QRect(x, A // 2, self.width() - x - 6, 16), Qt.AlignVCenter,
                        fm.elidedText(self.d, Qt.ElideRight, self.width() - x - 8))
         else:
             p.drawText(QRect(x, 0, self.width() - x, A), Qt.AlignVCenter, self.e)

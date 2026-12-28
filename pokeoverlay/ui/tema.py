@@ -7,7 +7,7 @@ from PySide6.QtGui import QColor, QFont, QFontDatabase, QIcon, QPainter, QPainte
 FUNDO, FAIXA, REALCE = QColor(24, 25, 40, 246), QColor(34, 36, 56), QColor(48, 51, 77)
 CONTORNO, OURO = QColor(176, 142, 74), QColor(242, 201, 76)
 TEXTO, FRACO = QColor(236, 237, 244), QColor(160, 164, 188)
-BOM, RUIM = QColor(108, 208, 122), QColor(255, 122, 110)
+BOM, MEDIO, RUIM = QColor(108, 208, 122), QColor(242, 201, 76), QColor(255, 122, 110)
 
 TIPOS = {"Normal": "#A8A79B", "Fire": "#F0803C", "Water": "#5A92EE", "Electric": "#F4CF3E", "Grass": "#6DBE58",
          "Ice": "#8AD6DA", "Fighting": "#C4453C", "Poison": "#A757A8", "Ground": "#DDBC62", "Flying": "#9DAEF2",
