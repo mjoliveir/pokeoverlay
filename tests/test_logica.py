@@ -92,3 +92,15 @@ def test_semelhanca_sem_rapidfuzz(monkeypatch):
         assert abs(puro.ratio(a, b) - certo(a, b)) < 1e-6
     monkeypatch.undo()
     importlib.reload(parecido)
+
+
+def test_confrontos():
+    from pokeoverlay.pokedb import confrontos
+    c = {t: dict(l) for t, l in confrontos(["Grass", "Dark"])}          # Shiftry
+    assert list(c) == ["Efetivo contra", "Inefetivo contra", "Counterado por", "Resiste a"]
+    assert set(c["Efetivo contra"]) == {"Water", "Ground", "Rock", "Psychic", "Ghost"}
+    assert set(c["Inefetivo contra"]) == {"Steel"}
+    assert c["Counterado por"] == {"Bug": 4, "Fire": 2, "Ice": 2, "Fighting": 2, "Poison": 2, "Flying": 2}
+    assert c["Resiste a"]["Psychic"] == 0 and len(c["Resiste a"]) == 7
+    n = {t: dict(l) for t, l in confrontos(["Normal"])}
+    assert n["Efetivo contra"] == {} and n["Inefetivo contra"] == {"Ghost": 0, "Rock": .5, "Steel": .5}
