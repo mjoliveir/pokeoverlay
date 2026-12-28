@@ -1,8 +1,5 @@
-Primeira versão do PokeOverlay.
-
-- Reconhece o adversário e o seu Pokémon em batalhas simples, duplas e hordas.
-- Fraquezas, golpes, evoluções, locais e ficha completa do Pokémon DB.
-- Busca de Pokémon, golpes, habilidades, itens, tipos, naturezas e locais.
-- Percebe a região em que você está jogando.
+- **Tier por região:** a ficha diz se compensa treinar o Pokémon na campanha em que você está, e mostra o tier dele nas outras regiões.
+- **Efetivo contra, Inefetivo contra, Counterado por e Resiste a:** os confrontos agora têm esses nomes e mostram também o ataque do Pokémon.
+- **Foto maior:** o Pokémon aparece grande no alto da ficha, e os desenhos do topo e das evoluções cresceram.
 - Windows: `PokeOverlay.exe`. Linux: `PokeOverlay-linux-x64.tar.gz`, com instalador.
-- Android 8 ou mais novo: `PokeOverlay.apk`, com o painel ajustado para o celular em pé ou deitado.
+- Android 8 ou mais novo: `PokeOverlay.apk`. Instale por cima da versão anterior, sem apagar o app.
