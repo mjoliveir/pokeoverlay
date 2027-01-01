@@ -1,5 +1,5 @@
-- **Por que este time:** cada time recomendado agora explica a estratégia (a ideia, o começo, o meio e o fim da luta), a vantagem sobre o seu time e o que ainda é perigoso.
-- **Por que cada Pokémon:** o que ele faz no time, de quem ele ganha que os seus não seguravam e quem ele protege, com golpes e item.
-- **Trocas com motivo:** cada troca sugerida diz o que você ganha com ela.
+- **Time com o que você pode pegar:** escolha de que regiões completar o time. Começa com a região em que você está, e cada região nova em que você jogar entra sozinha. "Jogo inteiro" libera todas.
+- **Onde pegar:** cada Pokémon sugerido mostra o lugar, o nível e a chance de captura no PokeMMO.
+- **Aba Locais:** mostra também o melhor lugar no PokeMMO em cada região, além dos locais do jogo original.
 - Windows: `PokeMMO-Helper.exe`. Linux: `PokeMMO-Helper-linux-x64.tar.gz`, com instalador.
 - Esta versão é só para computador. No celular, continue com o `.apk` mais recente das versões anteriores.
