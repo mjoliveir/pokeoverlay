@@ -1,0 +1,9841 @@
+{
+"times": [
+{
+"paste": "0441ecb2a86503c1",
+"topico": 191536,
+"time": [
+{
+"nome": "Zapdos",
+"item": "Leftovers",
+"golpes": [
+"Volt Switch",
+"Hurricane",
+"Roost",
+"Defog"
+],
+"evs": "252 HP / 236 Def / 20 Spe",
+"nat": "Timid",
+"hab": "Pressure"
+},
+{
+"nome": "Weavile",
+"item": "Loaded Dice",
+"golpes": [
+"Icicle Spear",
+"Low Kick",
+"Night Slash",
+"Swords Dance"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Pressure"
+},
+{
+"nome": "Gliscor",
+"item": "Toxic Orb",
+"golpes": [
+"Stealth Rock",
+"Earthquake",
+"Protect",
+"U-turn"
+],
+"evs": "252 HP / 180 Def / 76 Spe",
+"nat": "Impish",
+"hab": "Poison Heal"
+},
+{
+"nome": "Rotom-Wash",
+"item": "Leftovers",
+"golpes": [
+"Hydro Pump",
+"Volt Switch",
+"Pain Split",
+"Will-O-Wisp"
+],
+"evs": "252 HP / 252 SpD / 4 Spe",
+"nat": "Calm",
+"hab": "Levitate"
+},
+{
+"nome": "Ferrothorn",
+"item": "Leftovers",
+"golpes": [
+"Spikes",
+"Leech Seed",
+"Knock Off",
+"Bullet Seed"
+],
+"evs": "252 HP / 4 Atk / 252 Def",
+"nat": "Impish",
+"hab": "Iron Barbs"
+},
+{
+"nome": "Mienshao",
+"item": "Choice Scarf",
+"golpes": [
+"Close Combat",
+"U-turn",
+"Rock Slide",
+"Knock Off"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Regenerator"
+}
+]
+},
+{
+"paste": "06102cf578722d61",
+"topico": 152068,
+"time": [
+{
+"nome": "Weezing",
+"item": "Black Sludge",
+"golpes": [
+"Thunderbolt",
+"Flamethrower",
+"Pain Split",
+"Toxic Spikes"
+],
+"evs": "252 HP / 252 Def / 4 Spe",
+"nat": "Bold",
+"hab": "Neutralizing Gas"
+},
+{
+"nome": "Mienshao",
+"item": "Choice Scarf",
+"golpes": [
+"Stone Edge",
+"Hidden Power [Ice]",
+"U-turn",
+"Close Combat"
+],
+"evs": "252 HP / 180 SpD / 76 Spe",
+"nat": "Naive",
+"hab": "Inner Focus"
+},
+{
+"nome": "Hydreigon",
+"item": "Haban Berry",
+"golpes": [
+"Dragon Pulse",
+"Flamethrower",
+"Taunt",
+"Roost"
+],
+"evs": "4 HP / 252 SpA / 252 Spe",
+"nat": "Timid",
+"hab": "Levitate"
+},
+{
+"nome": "Hippowdon",
+"item": "Rocky Helmet",
+"golpes": [
+"Earthquake",
+"Slack Off",
+"Rock Slide",
+"Stealth Rock"
+],
+"evs": "252 HP / 252 SpD / 4 Spe",
+"nat": "Careful",
+"hab": "Sand Stream"
+},
+{
+"nome": "Rotom-Wash",
+"item": "Leftovers",
+"golpes": [
+"Hydro Pump",
+"Volt Switch",
+"Will-O-Wisp",
+"Defog"
+],
+"evs": "252 HP / 164 Def / 92 Spe",
+"nat": "Bold",
+"hab": "Levitate"
+},
+{
+"nome": "Togekiss",
+"item": "Leftovers",
+"golpes": [
+"Air Slash",
+"Heal Bell",
+"Calm Mind",
+"Soft-Boiled"
+],
+"evs": "252 HP / 164 Def / 92 Spe",
+"nat": "Bold",
+"hab": "Serene Grace"
+}
+]
+},
+{
+"paste": "09458ff3b4979411",
+"topico": 191536,
+"time": [
+{
+"nome": "Skarmory",
+"item": "Rocky Helmet",
+"golpes": [
+"Brave Bird",
+"Roost",
+"Whirlwind",
+"Stealth Rock"
+],
+"evs": "252 HP / 232 Def / 24 Spe",
+"nat": "Impish",
+"hab": "Sturdy"
+},
+{
+"nome": "Tyranitar",
+"item": "Choice Band",
+"golpes": [
+"Crunch",
+"Ice Punch",
+"Stone Edge",
+"Pursuit"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Adamant",
+"hab": "Sand Stream"
+},
+{
+"nome": "Infernape",
+"item": "Life Orb",
+"golpes": [
+"Swords Dance",
+"Drain Punch",
+"Mach Punch",
+"Fire Punch"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Iron Fist"
+},
+{
+"nome": "Garchomp",
+"item": "Choice Scarf",
+"golpes": [
+"Dragon Claw",
+"Stone Edge",
+"Earthquake",
+"Stealth Rock"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Rough Skin"
+},
+{
+"nome": "Rotom-Wash",
+"item": "Leftovers",
+"golpes": [
+"Hydro Pump",
+"Volt Switch",
+"Pain Split",
+"Defog"
+],
+"evs": "252 HP / 252 SpD / 4 Spe",
+"nat": "Calm",
+"hab": "Levitate"
+},
+{
+"nome": "Amoonguss",
+"item": "Black Sludge",
+"golpes": [
+"Giga Drain",
+"Spore",
+"Sludge Bomb",
+"Clear Smog"
+],
+"evs": "252 HP / 252 Def / 4 SpD",
+"nat": "Bold",
+"hab": "Regenerator"
+}
+]
+},
+{
+"paste": "0fff3b6bcf184017",
+"topico": 191536,
+"time": [
+{
+"nome": "Gliscor",
+"item": "Toxic Orb",
+"golpes": [
+"Earthquake",
+"U-turn",
+"Defog",
+"Protect"
+],
+"evs": "252 HP / 196 SpD / 60 Spe",
+"nat": "Careful",
+"hab": "Poison Heal"
+},
+{
+"nome": "Skarmory",
+"item": "Leftovers",
+"golpes": [
+"Roost",
+"Brave Bird",
+"Counter",
+"Spikes"
+],
+"evs": "252 HP / 252 Def / 4 SpD",
+"nat": "Impish",
+"hab": "Sturdy"
+},
+{
+"nome": "Chansey",
+"item": "Eviolite",
+"golpes": [
+"Stealth Rock",
+"Seismic Toss",
+"Toxic",
+"Soft-Boiled"
+],
+"evs": "252 HP / 252 Def / 4 SpD",
+"nat": "Bold",
+"hab": "Natural Cure"
+},
+{
+"nome": "Weavile",
+"item": "Choice Band",
+"golpes": [
+"Icicle Spear",
+"Ice Shard",
+"Pursuit",
+"Punishment"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Pressure"
+},
+{
+"nome": "Suicune",
+"item": "Leftovers",
+"golpes": [
+"Roar",
+"Scald",
+"Calm Mind",
+"Rest"
+],
+"evs": "252 HP / 236 Def / 20 Spe",
+"nat": "Bold",
+"hab": "Pressure"
+},
+{
+"nome": "Amoonguss",
+"item": "Rocky Helmet",
+"golpes": [
+"Giga Drain",
+"Hidden Power [Fire]",
+"Spore",
+"Sludge Bomb"
+],
+"evs": "252 HP / 248 Def / 8 Spe",
+"nat": "Bold",
+"hab": "Regenerator"
+}
+]
+},
+{
+"paste": "10d3ee95ecd1ae81",
+"topico": 152068,
+"time": [
+{
+"nome": "Breloom",
+"item": "Fighting Gem",
+"golpes": [
+"Mach Punch",
+"Bullet Seed",
+"Swords Dance",
+"Spore"
+],
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant",
+"hab": "Technician"
+},
+{
+"nome": "Garchomp",
+"item": "Haban Berry",
+"golpes": [
+"Earthquake",
+"Dual Chop",
+"Toxic",
+"Stealth Rock"
+],
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Jolly",
+"hab": "Rough Skin"
+},
+{
+"nome": "Volcarona",
+"item": "Bug Gem",
+"golpes": [
+"Fiery Dance",
+"Bug Buzz",
+"Psychic",
+"Quiver Dance"
+],
+"evs": "6 HP / 36 Def / 212 SpA / 4 SpD / 252 Spe",
+"nat": "Modest",
+"hab": "Flame Body"
+},
+{
+"nome": "Starmie",
+"item": "Leftovers",
+"golpes": [
+"Surf",
+"Psychic",
+"Rapid Spin",
+"Ice Beam"
+],
+"evs": "6 HP / 252 SpA / 252 Spe",
+"nat": "Timid",
+"hab": "Natural Cure"
+},
+{
+"nome": "Dragonite",
+"item": "Dragon Gem",
+"golpes": [
+"Dragon Claw",
+"Fire Punch",
+"Dragon Dance",
+"Extreme Speed"
+],
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant",
+"hab": "Multiscale"
+},
+{
+"nome": "Scizor",
+"item": "Choice Band",
+"golpes": [
+"Bullet Punch",
+"U-turn",
+"Close Combat",
+"Pursuit"
+],
+"evs": "236 HP / 252 Atk / 22 Spe",
+"nat": "Adamant",
+"hab": "Technician"
+}
+]
+},
+{
+"paste": "14b2de644d9e73d4",
+"topico": 191536,
+"time": [
+{
+"nome": "Blissey",
+"item": "Leftovers",
+"golpes": [
+"Wish",
+"Teleport",
+"Toxic",
+"Soft-Boiled"
+],
+"evs": "252 HP / 252 Def / 4 SpD",
+"nat": "Bold",
+"hab": "Natural Cure"
+},
+{
+"nome": "Skarmory",
+"item": "Rocky Helmet",
+"golpes": [
+"Brave Bird",
+"Spikes",
+"Roost",
+"Whirlwind"
+],
+"evs": "252 HP / 232 Def / 24 Spe",
+"nat": "Impish",
+"hab": "Sturdy"
+},
+{
+"nome": "Umbreon",
+"item": "Leftovers",
+"golpes": [
+"Foul Play",
+"Wish",
+"Protect",
+"Heal Bell"
+],
+"evs": "252 HP / 4 Def / 252 SpD",
+"nat": "Calm",
+"hab": "Synchronize"
+},
+{
+"nome": "Weezing",
+"item": "Black Sludge",
+"golpes": [
+"Flamethrower",
+"Toxic",
+"Toxic Spikes",
+"Protect"
+],
+"evs": "252 HP / 252 Def / 4 SpA",
+"nat": "Bold",
+"hab": "Levitate"
+},
+{
+"nome": "Quagsire",
+"item": "Leftovers",
+"golpes": [
+"Scald",
+"Recover",
+"Spikes",
+"Ice Beam"
+],
+"evs": "252 HP / 252 Def / 4 SpA",
+"nat": "Bold",
+"hab": "Unaware"
+},
+{
+"nome": "Rotom-Wash",
+"item": "Choice Scarf",
+"golpes": [
+"Hydro Pump",
+"Volt Switch",
+"Defog",
+"Trick"
+],
+"evs": "252 HP / 36 Def / 220 Spe",
+"nat": "Timid",
+"hab": "Levitate"
+}
+]
+},
+{
+"paste": "1b9fa2b5b8175f27",
+"topico": 191536,
+"time": [
+{
+"nome": "Sableye",
+"item": "Light Clay",
+"golpes": [
+"Reflect",
+"Light Screen",
+"Encore",
+"Taunt"
+],
+"evs": "248 HP / 252 Def / 8 SpD",
+"nat": "Bold",
+"hab": "Prankster"
+},
+{
+"nome": "Jirachi",
+"item": "Leftovers",
+"golpes": [
+"Stored Power",
+"Aura Sphere",
+"Calm Mind",
+"Iron Defense"
+],
+"evs": "252 HP / 4 SpA / 252 Spe",
+"nat": "Timid",
+"hab": "Serene Grace"
+},
+{
+"nome": "Gliscor",
+"item": "Toxic Orb",
+"golpes": [
+"Stealth Rock",
+"Spikes",
+"Taunt",
+"U-turn"
+],
+"evs": "252 HP / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Poison Heal"
+},
+{
+"nome": "Serperior",
+"item": "Leftovers",
+"golpes": [
+"Leaf Storm",
+"Glare",
+"Substitute",
+"Leech Seed"
+],
+"evs": "4 HP / 252 SpA / 252 Spe",
+"nat": "Timid",
+"hab": "Contrary"
+},
+{
+"nome": "Conkeldurr",
+"item": "Leftovers",
+"golpes": [
+"Mach Punch",
+"Drain Punch",
+"Bulk Up",
+"Ice Punch"
+],
+"evs": "252 HP / 252 Atk / 4 SpD",
+"nat": "Adamant",
+"hab": "Guts"
+},
+{
+"nome": "Gyarados",
+"item": "Lum Berry",
+"golpes": [
+"Waterfall",
+"Power Whip",
+"Ice Fang",
+"Dragon Dance"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Adamant",
+"hab": "Intimidate"
+}
+]
+},
+{
+"paste": "1ef74155a5259102",
+"topico": 191536,
+"time": [
+{
+"nome": "Pelipper",
+"item": "Choice Scarf",
+"golpes": [
+"Hurricane",
+"Ice Beam",
+"U-turn",
+"Hydro Pump"
+],
+"evs": "252 SpA / 4 SpD / 252 Spe",
+"nat": "Timid",
+"hab": "Drizzle"
+},
+{
+"nome": "Kingdra",
+"item": "Choice Specs",
+"golpes": [
+"Weather Ball",
+"Draco Meteor",
+"Ice Beam",
+"Hurricane"
+],
+"evs": "252 SpA / 4 SpD / 252 Spe",
+"nat": "Modest",
+"hab": "Swift Swim"
+},
+{
+"nome": "Excadrill",
+"item": "Focus Sash",
+"golpes": [
+"Stealth Rock",
+"Rapid Spin",
+"Rock Tomb",
+"Earthquake"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Mold Breaker"
+},
+{
+"nome": "Zapdos",
+"item": "Life Orb",
+"golpes": [
+"Thunder",
+"Hurricane",
+"Weather Ball",
+"U-turn"
+],
+"evs": "252 SpA / 4 SpD / 252 Spe",
+"nat": "Timid",
+"hab": "Pressure"
+},
+{
+"nome": "Crawdaunt",
+"item": "Life Orb",
+"golpes": [
+"Crabhammer",
+"Crunch",
+"Aqua Jet",
+"Swords Dance"
+],
+"evs": "252 HP / 252 Atk / 4 SpD",
+"nat": "Adamant",
+"hab": "Adaptability"
+},
+{
+"nome": "Kabutops",
+"item": "Life Orb",
+"golpes": [
+"Rapid Spin",
+"Superpower",
+"Waterfall",
+"Stone Edge"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Adamant",
+"hab": "Swift Swim"
+}
+]
+},
+{
+"paste": "25176dcb4f8aef7b",
+"topico": 191536,
+"time": [
+{
+"nome": "Gyarados",
+"item": "Lum Berry",
+"golpes": [
+"Dragon Dance",
+"Power Whip",
+"Ice Fang",
+"Waterfall"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Adamant",
+"hab": "Intimidate"
+},
+{
+"nome": "Metagross",
+"item": "Choice Band",
+"golpes": [
+"Heavy Slam",
+"Psycho Cut",
+"Ice Punch",
+"Trick"
+],
+"evs": "116 HP / 252 Atk / 140 Spe",
+"nat": "Adamant",
+"hab": "Clear Body"
+},
+{
+"nome": "Garchomp",
+"item": "Rocky Helmet",
+"golpes": [
+"Stealth Rock",
+"Toxic",
+"Earthquake",
+"Flamethrower"
+],
+"evs": "252 HP / 236 Def / 20 Spe",
+"nat": "Impish",
+"hab": "Rough Skin"
+},
+{
+"nome": "Rotom-Wash",
+"item": "Leftovers",
+"golpes": [
+"Hydro Pump",
+"Volt Switch",
+"Defog",
+"Will-O-Wisp"
+],
+"evs": "252 HP / 164 Def / 92 Spe",
+"nat": "Bold",
+"hab": "Levitate"
+},
+{
+"nome": "Serperior",
+"item": "Assault Vest",
+"golpes": [
+"Leaf Storm",
+"Giga Drain",
+"Hidden Power [Fire]",
+"Dragon Pulse"
+],
+"evs": "252 SpA / 4 SpD / 252 Spe",
+"nat": "Timid",
+"hab": "Contrary"
+},
+{
+"nome": "Conkeldurr",
+"item": "Life Orb",
+"golpes": [
+"Mach Punch",
+"Close Combat",
+"Ice Punch",
+"Thunder Punch"
+],
+"evs": "4 HP / 252 Atk / 252 Spe",
+"nat": "Adamant",
+"hab": "Sheer Force"
+}
+]
+},
+{
+"paste": "32aa02ca1083892c",
+"topico": 152068,
+"time": [
+{
+"nome": "Blissey",
+"item": "Leftovers",
+"golpes": [
+"Stealth Rock",
+"Soft-Boiled",
+"Seismic Toss",
+"Toxic"
+],
+"evs": "252 HP / 252 Def / 4 SpD",
+"nat": "Bold",
+"hab": "Natural Cure"
+},
+{
+"nome": "Sableye",
+"item": "Leftovers",
+"golpes": [
+"Will-O-Wisp",
+"Knock Off",
+"Recover",
+"Taunt"
+],
+"evs": "252 HP / 252 Def / 4 SpD",
+"nat": "Impish",
+"hab": "Prankster"
+},
+{
+"nome": "Venusaur",
+"item": "Black Sludge",
+"golpes": [
+"Sludge Bomb",
+"Giga Drain",
+"Knock Off",
+"Synthesis"
+],
+"evs": "252 HP / 252 Def / 4 SpD",
+"nat": "Bold",
+"hab": "Overgrow"
+},
+{
+"nome": "Skarmory",
+"item": "Shed Shell",
+"golpes": [
+"Spikes",
+"Defog",
+"Roost",
+"Brave Bird"
+],
+"evs": "252 HP / 232 Def / 24 Spe",
+"nat": "Impish",
+"hab": "Sturdy"
+},
+{
+"nome": "Quagsire",
+"item": "Leftovers",
+"golpes": [
+"Scald",
+"Toxic",
+"Recover",
+"Rest"
+],
+"evs": "252 HP / 252 Def / 4 SpD",
+"nat": "Bold",
+"hab": "Unaware"
+},
+{
+"nome": "Weavile",
+"item": "Choice Band",
+"golpes": [
+"Night Slash",
+"Icicle Spear",
+"Pursuit",
+"Ice Shard"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Pressure"
+}
+]
+},
+{
+"paste": "36be3cb6e9c49125",
+"topico": 152068,
+"time": [
+{
+"nome": "Weezing",
+"item": "Black Sludge",
+"golpes": [
+"Flamethrower",
+"Will-O-Wisp",
+"Pain Split",
+"Toxic Spikes"
+],
+"evs": "252 HP / 248 Def / 8 SpD",
+"nat": "Bold",
+"hab": "Neutralizing Gas"
+},
+{
+"nome": "Chansey",
+"item": "Eviolite",
+"golpes": [
+"Wish",
+"Soft-Boiled",
+"Seismic Toss",
+"Teleport"
+],
+"evs": "248 HP / 252 Def / 8 SpD",
+"nat": "Bold",
+"hab": "Natural Cure"
+},
+{
+"nome": "Garchomp",
+"item": "Leftovers",
+"golpes": [
+"Stealth Rock",
+"Toxic",
+"Dragon Tail",
+"Earthquake"
+],
+"evs": "252 HP / 252 SpD / 6 Spe",
+"nat": "Careful",
+"hab": "Rough Skin"
+},
+{
+"nome": "Weavile",
+"item": "Choice Band",
+"golpes": [
+"Icicle Spear",
+"Pursuit",
+"Ice Shard",
+"Night Slash"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Pressure"
+},
+{
+"nome": "Rotom-Wash",
+"item": "Leftovers",
+"golpes": [
+"Volt Switch",
+"Hydro Pump",
+"Will-O-Wisp",
+"Defog"
+],
+"evs": "252 HP / 196 Def / 60 Spe",
+"nat": "Bold",
+"hab": "Levitate"
+},
+{
+"nome": "Ferrothorn",
+"item": "Leftovers",
+"golpes": [
+"Spikes",
+"Leech Seed",
+"Gyro Ball",
+"Protect"
+],
+"evs": "252 HP / 146 Def / 112 SpD",
+"nat": "Relaxed",
+"hab": "Iron Barbs"
+}
+]
+},
+{
+"paste": "3ce267e0acabc08b",
+"topico": 191536,
+"time": [
+{
+"nome": "Zapdos",
+"item": "Leftovers",
+"golpes": [
+"Discharge",
+"Hurricane",
+"Hidden Power [Ice]",
+"Roost"
+],
+"evs": "252 HP / 236 Def / 20 Spe",
+"nat": "Timid",
+"hab": "Pressure"
+},
+{
+"nome": "Crawdaunt",
+"item": "Choice Band",
+"golpes": [
+"Crabhammer",
+"Aqua Jet",
+"Crunch",
+"Close Combat"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Adamant",
+"hab": "Adaptability"
+},
+{
+"nome": "Jirachi",
+"item": "Choice Scarf",
+"golpes": [
+"Body Slam",
+"Iron Head",
+"Trick",
+"U-turn"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Serene Grace"
+},
+{
+"nome": "Tangrowth",
+"item": "Rocky Helmet",
+"golpes": [
+"Giga Drain",
+"Leech Seed",
+"Knock Off",
+"Sludge Bomb"
+],
+"evs": "252 HP / 252 Def / 4 SpA",
+"nat": "Relaxed",
+"hab": "Regenerator"
+},
+{
+"nome": "Excadrill",
+"item": "Leftovers",
+"golpes": [
+"Stealth Rock",
+"Rapid Spin",
+"Earthquake",
+"Toxic"
+],
+"evs": "252 HP / 212 SpD / 44 Spe",
+"nat": "Jolly",
+"hab": "Mold Breaker"
+},
+{
+"nome": "Jellicent",
+"item": "Leftovers",
+"golpes": [
+"Hex",
+"Will-O-Wisp",
+"Recover",
+"Taunt"
+],
+"evs": "252 HP / 252 Def / 4 SpD",
+"nat": "Bold",
+"hab": "Water Absorb"
+}
+]
+},
+{
+"paste": "401438b85e7f3a91",
+"topico": 191536,
+"time": [
+{
+"nome": "Jellicent",
+"item": "Leftovers",
+"golpes": [
+"Scald",
+"Toxic",
+"Recover",
+"Taunt"
+],
+"evs": "252 HP / 252 Def / 4 SpD",
+"nat": "Bold",
+"hab": "Water Absorb"
+},
+{
+"nome": "Garchomp",
+"item": "Choice Band",
+"golpes": [
+"Dragon Claw",
+"Earthquake",
+"Stone Edge",
+"Facade"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Adamant",
+"hab": "Rough Skin"
+},
+{
+"nome": "Weavile",
+"item": "Loaded Dice",
+"golpes": [
+"Icicle Spear",
+"Ice Shard",
+"Low Kick",
+"Swords Dance"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Pressure"
+},
+{
+"nome": "Ferrothorn",
+"item": "Leftovers",
+"golpes": [
+"Spikes",
+"Leech Seed",
+"Bullet Seed",
+"Knock Off"
+],
+"evs": "252 HP / 4 Atk / 252 Def",
+"nat": "Impish",
+"hab": "Iron Barbs"
+},
+{
+"nome": "Tentacruel",
+"item": "Black Sludge",
+"golpes": [
+"Rapid Spin",
+"Scald",
+"Haze",
+"Knock Off"
+],
+"evs": "252 HP / 156 SpD / 100 Spe",
+"nat": "Calm",
+"hab": "Liquid Ooze"
+},
+{
+"nome": "Gliscor",
+"item": "Toxic Orb",
+"golpes": [
+"Earthquake",
+"Stealth Rock",
+"Protect",
+"U-turn"
+],
+"evs": "204 HP / 228 Def / 76 Spe",
+"nat": "Impish",
+"hab": "Poison Heal"
+}
+]
+},
+{
+"paste": "4159997420aa7e33",
+"topico": 152068,
+"time": [
+{
+"nome": "Pelipper",
+"item": "Damp Rock",
+"golpes": [
+"Scald",
+"U-turn",
+"Defog",
+"Roost"
+],
+"evs": "252 HP / 208 Def / 48 Spe",
+"nat": "Bold",
+"hab": "Drizzle"
+},
+{
+"nome": "Ferrothorn",
+"item": "Eject Button",
+"golpes": [
+"Gyro Ball",
+"Spikes",
+"Leech Seed",
+"Power Whip"
+],
+"evs": "252 HP / 68 Def / 188 SpD",
+"nat": "Careful",
+"hab": "Iron Barbs"
+},
+{
+"nome": "Garchomp",
+"item": "Haban Berry",
+"golpes": [
+"Toxic",
+"Stealth Rock",
+"Dragon Claw",
+"Earthquake"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Rough Skin"
+},
+{
+"nome": "Crawdaunt",
+"item": "Choice Band",
+"golpes": [
+"Crabhammer",
+"Crunch",
+"Close Combat",
+"Aqua Jet"
+],
+"evs": "252 Atk / 252 Spe",
+"nat": "Adamant",
+"hab": "Adaptability"
+},
+{
+"nome": "Salamence",
+"item": "Choice Scarf",
+"golpes": [
+"Hurricane",
+"Draco Meteor",
+"Flamethrower",
+"Tailwind"
+],
+"evs": "252 SpA / 4 SpD / 252 Spe",
+"nat": "Timid",
+"hab": "Intimidate"
+},
+{
+"nome": "Kingdra",
+"item": "Choice Specs",
+"golpes": [
+"Dragon Pulse",
+"Hydro Pump",
+"Draco Meteor",
+"Surf"
+],
+"evs": "4 HP / 252 SpA / 252 Spe",
+"nat": "Modest",
+"hab": "Swift Swim"
+}
+]
+},
+{
+"paste": "44a8c1492abd699f",
+"topico": 152068,
+"time": [
+{
+"nome": "Aerodactyl",
+"item": "Focus Sash / Power Herb",
+"golpes": [
+"Double-Edge / Sky Attack / Tailwind",
+"Stone Edge",
+"Taunt",
+"Stealth Rock"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Pressure"
+},
+{
+"nome": "Serperior",
+"item": "Miracle Seed / Expert Belt",
+"golpes": [
+"Leaf Storm",
+"Glare",
+"Hidden Power [Fire]",
+"Dragon Pulse"
+],
+"evs": "252 SpA / 4 SpD / 252 Spe",
+"nat": "Timid",
+"hab": "Contrary"
+},
+{
+"nome": "Volcarona",
+"item": "Leftovers",
+"golpes": [
+"Quiver Dance",
+"Psychic",
+"Bug Buzz",
+"Fiery Dance"
+],
+"evs": "252 SpA / 4 SpD / 252 Spe",
+"nat": "Modest",
+"hab": "Flame Body"
+},
+{
+"nome": "Starmie",
+"item": "Leftovers",
+"golpes": [
+"Rapid Spin",
+"Psychic",
+"Surf",
+"Ice Beam / Thunderbolt"
+],
+"evs": "252 SpA / 4 SpD / 252 Spe",
+"nat": "Timid",
+"hab": "Natural Cure"
+},
+{
+"nome": "Dragonite",
+"item": "Expert Belt / Lum Berry",
+"golpes": [
+"Dragon Dance",
+"Fire Punch",
+"Extreme Speed",
+"Dragon Claw"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Adamant",
+"hab": "Inner Focus / Multiscale"
+},
+{
+"nome": "Scizor",
+"item": "Choice Band",
+"golpes": [
+"Bullet Punch",
+"Close Combat",
+"Aerial Ace",
+"U-turn"
+],
+"evs": "248 HP / 252 Atk / 8 SpD",
+"nat": "Adamant",
+"hab": "Technician"
+}
+]
+},
+{
+"paste": "4621fdefef7cd27b",
+"topico": 191536,
+"time": [
+{
+"nome": "Chansey",
+"item": "Eviolite",
+"golpes": [
+"Wish",
+"Teleport",
+"Stealth Rock",
+"Protect"
+],
+"evs": "248 HP / 252 Def / 8 SpD",
+"nat": "Bold",
+"hab": "Natural Cure"
+},
+{
+"nome": "Gliscor",
+"item": "Toxic Orb",
+"golpes": [
+"Earthquake",
+"Toxic",
+"Protect",
+"Substitute"
+],
+"evs": "252 HP / 4 Def / 252 Spe",
+"nat": "Jolly",
+"hab": "Poison Heal"
+},
+{
+"nome": "Zapdos",
+"item": "Leftovers",
+"golpes": [
+"Thunder",
+"Hidden Power [Ice]",
+"Roost",
+"Substitute"
+],
+"evs": "252 HP / 252 Spe",
+"nat": "Timid",
+"hab": "Pressure"
+},
+{
+"nome": "Weezing",
+"item": "Black Sludge",
+"golpes": [
+"Flamethrower",
+"Protect",
+"Toxic",
+"Toxic Spikes"
+],
+"evs": "252 HP / 252 Def / 4 SpA",
+"nat": "Bold",
+"hab": "Neutralizing Gas"
+},
+{
+"nome": "Skarmory",
+"item": "Rocky Helmet",
+"golpes": [
+"Counter",
+"Spikes",
+"Roost",
+"Defog"
+],
+"evs": "252 HP / 232 Def / 24 Spe",
+"nat": "Bold",
+"hab": "Sturdy"
+},
+{
+"nome": "Suicune",
+"item": "Leftovers",
+"golpes": [
+"Scald",
+"Calm Mind",
+"Rest",
+"Sleep Talk"
+],
+"evs": "252 HP / 252 Def / 4 SpD",
+"nat": "Bold",
+"hab": "Pressure"
+}
+]
+},
+{
+"paste": "480112f088e5341c",
+"topico": 191536,
+"time": [
+{
+"nome": "Mienshao",
+"item": "Assault Vest",
+"golpes": [
+"Rock Slide",
+"U-turn",
+"Drain Punch",
+"Knock Off"
+],
+"evs": "252 HP / 252 Spe",
+"nat": "Jolly",
+"hab": "Regenerator"
+},
+{
+"nome": "Umbreon",
+"item": "Leftovers",
+"golpes": [
+"Foul Play",
+"Protect",
+"Wish",
+"Heal Bell"
+],
+"evs": "252 HP / 4 Def / 252 SpD",
+"nat": "Calm",
+"hab": "Synchronize"
+},
+{
+"nome": "Gliscor",
+"item": "Toxic Orb",
+"golpes": [
+"Defog",
+"Protect",
+"Spikes",
+"Earthquake"
+],
+"evs": "204 HP / 232 SpD / 72 Spe",
+"nat": "Careful",
+"hab": "Poison Heal"
+},
+{
+"nome": "Bronzong",
+"item": "Leftovers",
+"golpes": [
+"Skill Swap",
+"Night Shade",
+"Stealth Rock",
+"Protect"
+],
+"evs": "252 HP / 252 Def / 4 SpD",
+"nat": "Relaxed",
+"hab": "Levitate"
+},
+{
+"nome": "Suicune",
+"item": "Leftovers",
+"golpes": [
+"Scald",
+"Protect",
+"Calm Mind",
+"Substitute"
+],
+"evs": "252 HP / 36 Def / 220 Spe",
+"nat": "Timid",
+"hab": "Pressure"
+},
+{
+"nome": "Weezing",
+"item": "Black Sludge",
+"golpes": [
+"Protect",
+"Toxic Spikes",
+"Flamethrower",
+"Toxic"
+],
+"evs": "252 HP / 252 Def / 4 SpA",
+"nat": "Bold",
+"hab": "Levitate"
+}
+]
+},
+{
+"paste": "4faf2bda75d94422",
+"topico": 191536,
+"time": [
+{
+"nome": "Gengar",
+"item": "Black Sludge",
+"golpes": [
+"Will-O-Wisp",
+"Hex",
+"Trick",
+"Taunt"
+],
+"evs": "252 HP / 4 SpA / 252 Spe",
+"nat": "Timid",
+"hab": "Cursed Body"
+},
+{
+"nome": "Gliscor",
+"item": "Toxic Orb",
+"golpes": [
+"Stealth Rock",
+"Toxic",
+"Earthquake",
+"Protect"
+],
+"evs": "252 HP / 4 Def / 252 SpD",
+"nat": "Careful",
+"hab": "Poison Heal"
+},
+{
+"nome": "Raikou",
+"item": "Leftovers",
+"golpes": [
+"Calm Mind",
+"Thunderbolt",
+"Aura Sphere",
+"Hidden Power [Ice]"
+],
+"evs": "252 SpA / 4 SpD / 252 Spe",
+"nat": "Timid",
+"hab": "Pressure"
+},
+{
+"nome": "Heatran",
+"item": "Choice Scarf",
+"golpes": [
+"Magma Storm",
+"Eruption",
+"Earth Power",
+"Hidden Power [Ice]"
+],
+"evs": "252 SpA / 4 SpD / 252 Spe",
+"nat": "Timid",
+"hab": "Flash Fire"
+},
+{
+"nome": "Serperior",
+"item": "Assault Vest",
+"golpes": [
+"Leaf Storm",
+"Giga Drain",
+"Hidden Power [Fire]",
+"Dragon Pulse"
+],
+"evs": "252 SpA / 4 SpD / 252 Spe",
+"nat": "Timid",
+"hab": "Contrary"
+},
+{
+"nome": "Hydreigon",
+"item": "Leftovers",
+"golpes": [
+"Nasty Plot",
+"Substitute",
+"Dragon Pulse",
+"Focus Blast"
+],
+"evs": "252 SpA / 4 SpD / 252 Spe",
+"nat": "Timid",
+"hab": "Levitate"
+}
+]
+},
+{
+"paste": "50dc740f6a508980",
+"topico": 152068,
+"time": [
+{
+"nome": "Excadrill",
+"item": "Focus Sash",
+"golpes": [
+"Stealth Rock",
+"Rapid Spin",
+"Earthquake",
+"Toxic"
+],
+"evs": "252 Atk / 4 Def / 252 Spe",
+"nat": "Jolly",
+"hab": "Sand Rush"
+},
+{
+"nome": "Scizor",
+"item": "Choice Band",
+"golpes": [
+"U-turn",
+"Bullet Punch",
+"Close Combat",
+"Pursuit"
+],
+"evs": "228 HP / 252 Atk / 28 Spe",
+"nat": "Adamant",
+"hab": "Technician"
+},
+{
+"nome": "Hydreigon",
+"item": "Choice Scarf",
+"golpes": [
+"U-turn",
+"Dragon Pulse",
+"Flamethrower",
+"Defog"
+],
+"evs": "4 Atk / 252 SpA / 252 Spe",
+"nat": "Modest",
+"hab": "Levitate"
+},
+{
+"nome": "Gengar",
+"item": "Focus Sash",
+"golpes": [
+"Nasty Plot",
+"Shadow Ball",
+"Focus Blast",
+"Sludge Wave"
+],
+"evs": "252 SpA / 4 SpD / 252 Spe",
+"nat": "Timid",
+"hab": "Levitate"
+},
+{
+"nome": "Volcarona",
+"item": "Leftovers",
+"golpes": [
+"Quiver Dance",
+"Flamethrower",
+"Bug Buzz",
+"Giga Drain"
+],
+"evs": "44 Def / 252 SpA / 212 Spe",
+"nat": "Modest",
+"hab": "Flame Body"
+},
+{
+"nome": "Ditto",
+"item": "Choice Scarf",
+"golpes": [
+"Transform"
+],
+"evs": "252 HP / 4 Atk / 252 Spe",
+"nat": "Jolly",
+"hab": "Imposter"
+}
+]
+},
+{
+"paste": "6139cbabd9614108",
+"topico": 191536,
+"time": [
+{
+"nome": "Hydreigon",
+"item": "Haban Berry",
+"golpes": [
+"Dragon Pulse",
+"Focus Blast",
+"Stealth Rock",
+"Taunt"
+],
+"evs": "252 SpA / 4 SpD / 252 Spe",
+"nat": "Timid",
+"hab": "Levitate"
+},
+{
+"nome": "Jirachi",
+"item": "Choice Scarf",
+"golpes": [
+"Iron Head",
+"Ice Punch",
+"U-turn",
+"Healing Wish"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Serene Grace"
+},
+{
+"nome": "Magnezone",
+"item": "Choice Scarf",
+"golpes": [
+"Volt Switch",
+"Thunderbolt",
+"Flash Cannon",
+"Hidden Power [Fire]"
+],
+"evs": "4 Def / 252 SpA / 252 Spe",
+"nat": "Timid",
+"hab": "Magnet Pull"
+},
+{
+"nome": "Dragonite",
+"item": "Weakness Policy",
+"golpes": [
+"Dragon Claw",
+"Earthquake",
+"Extreme Speed",
+"Dragon Dance"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Adamant",
+"hab": "Multiscale"
+},
+{
+"nome": "Garchomp",
+"item": "Dragon Gem",
+"golpes": [
+"Hone Claws",
+"Earthquake",
+"Dragon Rush",
+"Stone Edge"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Rough Skin"
+},
+{
+"nome": "Starmie",
+"item": "Life Orb",
+"golpes": [
+"Ice Beam",
+"Hydro Pump",
+"Thunderbolt",
+"Rapid Spin"
+],
+"evs": "252 SpA / 4 SpD / 252 Spe",
+"nat": "Timid",
+"hab": "Analytic"
+}
+]
+},
+{
+"paste": "6a0b7407f1ade18d",
+"topico": 191536,
+"time": [
+{
+"nome": "Tyranitar",
+"item": "Choice Scarf",
+"golpes": [
+"Crunch",
+"Ice Punch",
+"Stone Edge",
+"Superpower"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Sand Stream"
+},
+{
+"nome": "Zapdos",
+"item": "Rocky Helmet",
+"golpes": [
+"Volt Switch",
+"Hurricane",
+"Roost",
+"Defog"
+],
+"evs": "252 HP / 236 Def / 20 Spe",
+"nat": "Timid",
+"hab": "Pressure"
+},
+{
+"nome": "Empoleon",
+"item": "Shuca Berry",
+"golpes": [
+"Scald",
+"Ice Beam",
+"Roost",
+"Stealth Rock"
+],
+"evs": "252 HP / 4 SpA / 252 SpD",
+"nat": "Calm",
+"hab": "Torrent"
+},
+{
+"nome": "Garchomp",
+"item": "Choice Band",
+"golpes": [
+"Dragon Claw",
+"Earthquake",
+"Stone Edge",
+"Facade"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Rough Skin"
+},
+{
+"nome": "Amoonguss",
+"item": "Yache Berry",
+"golpes": [
+"Giga Drain",
+"Spore",
+"Foul Play",
+"Sludge Bomb"
+],
+"evs": "248 HP / 252 Def / 8 SpD",
+"nat": "Bold",
+"hab": "Regenerator"
+},
+{
+"nome": "Infernape",
+"item": "Life Orb",
+"golpes": [
+"Fire Punch",
+"Drain Punch",
+"Thunder Punch",
+"Swords Dance"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Iron Fist"
+}
+]
+},
+{
+"paste": "728657c5a40e1b9c",
+"topico": 191536,
+"time": [
+{
+"nome": "Gengar",
+"item": "Black Sludge",
+"golpes": [
+"Toxic Spikes",
+"Hex",
+"Will-O-Wisp",
+"Trick"
+],
+"evs": "252 HP / 228 Def / 28 Spe",
+"nat": "Timid",
+"hab": "Cursed Body"
+},
+{
+"nome": "Skarmory",
+"item": "Rocky Helmet",
+"golpes": [
+"Defog",
+"Roost",
+"Brave Bird",
+"Whirlwind"
+],
+"evs": "252 HP / 232 Def / 24 Spe",
+"nat": "Impish",
+"hab": "Sturdy"
+},
+{
+"nome": "Raikou",
+"item": "Leftovers",
+"golpes": [
+"Thunderbolt",
+"Hidden Power [Ice]",
+"Aura Sphere",
+"Calm Mind"
+],
+"evs": "252 SpA / 4 SpD / 252 Spe",
+"nat": "Timid",
+"hab": "Pressure"
+},
+{
+"nome": "Heatran",
+"item": "Leftovers",
+"golpes": [
+"Magma Storm",
+"Taunt",
+"Toxic",
+"Stealth Rock"
+],
+"evs": "252 HP / 4 SpA / 252 Spe",
+"nat": "Timid",
+"hab": "Flash Fire"
+},
+{
+"nome": "Dragonite",
+"item": "Choice Band",
+"golpes": [
+"Dragon Claw",
+"Extreme Speed",
+"Superpower",
+"Ice Punch"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Multiscale"
+},
+{
+"nome": "Gastrodon",
+"item": "Leftovers",
+"golpes": [
+"Scald",
+"Recover",
+"Spikes",
+"Toxic"
+],
+"evs": "252 HP / 252 Def / 4 SpD",
+"nat": "Bold",
+"hab": "Storm Drain"
+}
+]
+},
+{
+"paste": "77805c1be3734b2e",
+"topico": 191536,
+"time": [
+{
+"nome": "Metagross",
+"item": "Rocky Helmet",
+"golpes": [
+"Stealth Rock",
+"Ice Punch",
+"Heavy Slam",
+"Psychic"
+],
+"evs": "252 HP / 252 Def / 4 SpA",
+"nat": "Relaxed",
+"hab": "Clear Body"
+},
+{
+"nome": "Gengar",
+"item": "Choice Scarf",
+"golpes": [
+"Shadow Ball",
+"Focus Blast",
+"Nasty Plot",
+"Trick"
+],
+"evs": "252 SpA / 4 SpD / 252 Spe",
+"nat": "Timid",
+"hab": "Cursed Body"
+},
+{
+"nome": "Infernape",
+"item": "Choice Band",
+"golpes": [
+"U-turn",
+"Fire Punch",
+"Close Combat",
+"Mach Punch"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Iron Fist"
+},
+{
+"nome": "Garchomp",
+"item": "Dragon Gem",
+"golpes": [
+"Dragon Rush",
+"Earthquake",
+"Stone Edge",
+"Hone Claws"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Rough Skin"
+},
+{
+"nome": "Rotom-Wash",
+"item": "Leftovers",
+"golpes": [
+"Volt Switch",
+"Hydro Pump",
+"Pain Split",
+"Defog"
+],
+"evs": "252 HP / 252 SpD / 4 Spe",
+"nat": "Calm",
+"hab": "Levitate"
+},
+{
+"nome": "Hydreigon",
+"item": "Choice Specs",
+"golpes": [
+"Dragon Pulse",
+"Dark Pulse",
+"Focus Blast",
+"U-turn"
+],
+"evs": "252 SpA / 4 SpD / 252 Spe",
+"nat": "Timid",
+"hab": "Levitate"
+}
+]
+},
+{
+"paste": "7a41c932249d3819",
+"topico": 152068,
+"time": [
+{
+"nome": "Garchomp",
+"item": "Life Orb",
+"golpes": [
+"Dragon Claw",
+"Earthquake",
+"Stealth Rock",
+"Fire Blast"
+],
+"evs": "128 Atk / 128 SpA / 252 Spe",
+"nat": "Naive",
+"hab": "Rough Skin"
+},
+{
+"nome": "Starmie",
+"item": "Leftovers",
+"golpes": [
+"Rapid Spin",
+"Ice Beam",
+"Surf",
+"Psyshock"
+],
+"evs": "252 SpA / 4 SpD / 252 Spe",
+"nat": "Timid",
+"hab": "Natural Cure"
+},
+{
+"nome": "Dragonite",
+"item": "Leftovers",
+"golpes": [
+"Dragon Dance",
+"Dragon Claw",
+"Fire Punch",
+"Extreme Speed"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Multiscale"
+},
+{
+"nome": "Serperior",
+"item": "Assault Vest",
+"golpes": [
+"Leaf Storm",
+"Giga Drain",
+"Dragon Pulse",
+"Hidden Power [Fire]"
+],
+"evs": "252 SpA / 4 SpD / 252 Spe",
+"nat": "Timid",
+"hab": "Contrary"
+},
+{
+"nome": "Volcarona",
+"item": "Leftovers",
+"golpes": [
+"Bug Buzz",
+"Fiery Dance",
+"Giga Drain",
+"Quiver Dance"
+],
+"evs": "252 SpA / 4 SpD / 252 Spe",
+"nat": "Timid",
+"hab": "Flame Body"
+},
+{
+"nome": "Scizor",
+"item": "Choice Band",
+"golpes": [
+"Bullet Punch",
+"Assurance",
+"U-turn",
+"Close Combat"
+],
+"evs": "248 HP / 252 Atk / 8 SpD",
+"nat": "Adamant",
+"hab": "Technician"
+}
+]
+},
+{
+"paste": "7eaf7a393e41d75a",
+"topico": 152068,
+"time": [
+{
+"nome": "Blissey",
+"item": "Leftovers",
+"golpes": [
+"Wish",
+"Soft-Boiled",
+"Ice Beam",
+"Teleport"
+],
+"evs": "252 HP / 252 Def / 6 SpA",
+"nat": "Bold",
+"hab": "Natural Cure"
+},
+{
+"nome": "Garchomp",
+"item": "Choice Scarf",
+"golpes": [
+"Stealth Rock",
+"Poison Jab",
+"Dragon Claw",
+"Earthquake"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Rough Skin"
+},
+{
+"nome": "Conkeldurr",
+"item": "Flame Orb",
+"golpes": [
+"Close Combat",
+"Mach Punch",
+"Facade",
+"Ice Punch"
+],
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant",
+"hab": "Guts"
+},
+{
+"nome": "Rotom-Wash",
+"item": "Leftovers",
+"golpes": [
+"Volt Switch",
+"Hydro Pump",
+"Will-O-Wisp",
+"Defog"
+],
+"evs": "252 HP / 232 Def / 26 Spe",
+"nat": "Bold",
+"hab": "Levitate"
+},
+{
+"nome": "Darmanitan",
+"item": "Choice Band",
+"golpes": [
+"Flare Blitz",
+"U-turn",
+"Trick",
+"Rock Polish"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Adamant",
+"hab": "Sheer Force"
+},
+{
+"nome": "Cofagrigus",
+"item": "Leftovers",
+"golpes": [
+"Shadow Ball",
+"Will-O-Wisp",
+"Haze",
+"Pain Split"
+],
+"evs": "252 HP / 252 Def / 6 SpD",
+"nat": "Bold",
+"hab": "Mummy"
+}
+]
+},
+{
+"paste": "82e00f049a76e9ce",
+"topico": 191536,
+"time": [
+{
+"nome": "Gliscor",
+"item": "Toxic Orb",
+"golpes": [
+"Swords Dance",
+"Earthquake",
+"Facade",
+"Roost"
+],
+"evs": "202 HP / 118 SpD / 188 Spe",
+"nat": "Jolly",
+"hab": "Poison Heal"
+},
+{
+"nome": "Tentacruel",
+"item": "Black Sludge",
+"golpes": [
+"Toxic",
+"Ice Beam",
+"Rapid Spin",
+"Scald"
+],
+"evs": "252 HP / 252 SpD / 4 Spe",
+"nat": "Calm",
+"hab": "Liquid Ooze"
+},
+{
+"nome": "Ferrothorn",
+"item": "Leftovers",
+"golpes": [
+"Spikes",
+"Bullet Seed",
+"Gyro Ball",
+"Leech Seed"
+],
+"evs": "252 HP / 32 Def / 224 SpD",
+"nat": "Careful",
+"hab": "Iron Barbs"
+},
+{
+"nome": "Jellicent",
+"item": "Leftovers",
+"golpes": [
+"Will-O-Wisp",
+"Ice Beam",
+"Recover",
+"Taunt"
+],
+"evs": "252 HP / 236 Def / 20 Spe",
+"nat": "Bold",
+"hab": "Water Absorb"
+},
+{
+"nome": "Garchomp",
+"item": "Rocky Helmet",
+"golpes": [
+"Dragon Tail",
+"Earthquake",
+"Toxic",
+"Stealth Rock"
+],
+"evs": "252 HP / 236 Def / 20 Spe",
+"nat": "Impish",
+"hab": "Rough Skin"
+},
+{
+"nome": "Weavile",
+"item": "Choice Band",
+"golpes": [
+"Ice Shard",
+"Icicle Spear",
+"Pursuit",
+"Punishment"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Pressure"
+}
+]
+},
+{
+"paste": "848980dedd0e1029",
+"topico": 152068,
+"time": [
+{
+"nome": "Gliscor",
+"item": "Toxic Orb",
+"golpes": [
+"Swords Dance",
+"Earthquake",
+"Facade",
+"Roost"
+],
+"evs": "252 HP / 52 Def / 140 SpD / 60 Spe",
+"nat": "Careful",
+"hab": "Poison Heal"
+},
+{
+"nome": "Empoleon",
+"item": "Shuca Berry",
+"golpes": [
+"Stealth Rock",
+"Scald",
+"Ice Beam",
+"Roost"
+],
+"evs": "252 HP / 44 SpA / 212 SpD",
+"nat": "Calm",
+"hab": "Torrent"
+},
+{
+"nome": "Hydreigon",
+"item": "Life Orb",
+"golpes": [
+"Nasty Plot",
+"Dark Pulse",
+"Focus Blast",
+"Roost"
+],
+"evs": "252 SpA / 4 SpD / 252 Spe",
+"nat": "Timid",
+"hab": "Levitate"
+},
+{
+"nome": "Rotom-Mow",
+"item": "Leftovers",
+"golpes": [
+"Leaf Storm",
+"Volt Switch",
+"Will-O-Wisp",
+"Defog"
+],
+"evs": "252 HP / 32 Def / 224 Spe",
+"nat": "Timid",
+"hab": "Levitate"
+},
+{
+"nome": "Mienshao",
+"item": "Choice Scarf",
+"golpes": [
+"Close Combat",
+"Stone Edge",
+"Knock Off",
+"U-turn"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Regenerator"
+},
+{
+"nome": "Weezing",
+"item": "Black Sludge",
+"golpes": [
+"Sludge Bomb",
+"Flamethrower",
+"Will-O-Wisp",
+"Pain Split"
+],
+"evs": "252 HP / 252 Def / 4 SpD",
+"nat": "Bold",
+"hab": "Neutralizing Gas"
+}
+]
+},
+{
+"paste": "85a7c960ecee256b",
+"topico": 152068,
+"time": [
+{
+"nome": "Krookodile",
+"item": "Rocky Helmet",
+"golpes": [
+"Stealth Rock",
+"Taunt",
+"Dragon Tail",
+"Earthquake"
+],
+"evs": "212 HP / 252 Def / 44 Spe",
+"nat": "Impish",
+"hab": "Intimidate"
+},
+{
+"nome": "Dragonite",
+"item": "Dragon Gem",
+"golpes": [
+"Dragon Dance",
+"Dragon Claw",
+"Fire Punch",
+"Roost"
+],
+"evs": "44 HP / 252 Atk / 212 Spe",
+"nat": "Adamant",
+"hab": "Multiscale"
+},
+{
+"nome": "Mamoswine",
+"item": "Life Orb",
+"golpes": [
+"Icicle Crash",
+"Earthquake",
+"Superpower",
+"Ice Shard"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Adamant",
+"hab": "Thick Fat"
+},
+{
+"nome": "Magnezone",
+"item": "Choice Scarf",
+"golpes": [
+"Volt Switch",
+"Thunderbolt",
+"Flash Cannon",
+"Hidden Power [Fire]"
+],
+"evs": "252 SpA / 4 SpD / 252 Spe",
+"nat": "Timid",
+"hab": "Magnet Pull"
+},
+{
+"nome": "Hydreigon",
+"item": "Choice Scarf",
+"golpes": [
+"U-turn",
+"Dragon Pulse",
+"Flamethrower",
+"Defog"
+],
+"evs": "4 Atk / 252 SpA / 252 Spe",
+"nat": "Modest",
+"hab": "Levitate"
+},
+{
+"nome": "Gengar",
+"item": "Salac Berry",
+"golpes": [
+"Nasty Plot",
+"Shadow Ball",
+"Focus Blast",
+"Endure"
+],
+"evs": "252 SpA / 4 SpD / 252 Spe",
+"nat": "Modest",
+"hab": "Levitate"
+}
+]
+},
+{
+"paste": "87dec9534992d61e",
+"topico": 191536,
+"time": [
+{
+"nome": "Ninetales",
+"item": "Heat Rock",
+"golpes": [
+"Weather Ball",
+"Encore",
+"Baton Pass",
+"Healing Wish"
+],
+"evs": "252 HP / 4 SpA / 252 Spe",
+"nat": "Timid",
+"hab": "Drought"
+},
+{
+"nome": "Venusaur",
+"item": "Life Orb",
+"golpes": [
+"Growth",
+"Earth Power",
+"Giga Drain",
+"Weather Ball"
+],
+"evs": "252 SpA / 4 SpD / 252 Spe",
+"nat": "Modest",
+"hab": "Chlorophyll"
+},
+{
+"nome": "Heatran",
+"item": "Choice Scarf",
+"golpes": [
+"Eruption",
+"Fire Blast",
+"Hidden Power [Ice]",
+"Earth Power"
+],
+"evs": "252 SpA / 4 SpD / 252 Spe",
+"nat": "Timid",
+"hab": "Flash Fire"
+},
+{
+"nome": "Excadrill",
+"item": "Air Balloon",
+"golpes": [
+"Stealth Rock",
+"Rapid Spin",
+"Earthquake",
+"Rock Slide"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Mold Breaker"
+},
+{
+"nome": "Entei",
+"item": "Choice Band",
+"golpes": [
+"Sacred Fire",
+"Extreme Speed",
+"Stone Edge",
+"Flare Blitz"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Adamant",
+"hab": "Pressure"
+},
+{
+"nome": "Conkeldurr",
+"item": "Leftovers",
+"golpes": [
+"Mach Punch",
+"Drain Punch",
+"Bulk Up",
+"Thunder Punch"
+],
+"evs": "252 HP / 252 Atk / 4 SpD",
+"nat": "Adamant",
+"hab": "Guts"
+}
+]
+},
+{
+"paste": "8c94459c4fbda502",
+"topico": 191536,
+"time": [
+{
+"nome": "Scizor",
+"item": "Choice Band",
+"golpes": [
+"Bullet Punch",
+"U-turn",
+"Close Combat",
+"Bug Bite"
+],
+"evs": "248 HP / 252 Atk / 8 SpD",
+"nat": "Adamant",
+"hab": "Technician"
+},
+{
+"nome": "Medicham",
+"item": "Choice Scarf",
+"golpes": [
+"Close Combat",
+"Zen Headbutt",
+"Ice Punch",
+"Trick"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Pure Power"
+},
+{
+"nome": "Garchomp",
+"item": "Leftovers",
+"golpes": [
+"Substitute",
+"Hone Claws",
+"Dragon Claw",
+"Earthquake"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Rough Skin"
+},
+{
+"nome": "Hippowdon",
+"item": "Leftovers",
+"golpes": [
+"Earthquake",
+"Slack Off",
+"Stealth Rock",
+"Toxic"
+],
+"evs": "252 HP / 4 Def / 252 SpD",
+"nat": "Careful",
+"hab": "Sand Stream"
+},
+{
+"nome": "Rotom-Wash",
+"item": "Leftovers",
+"golpes": [
+"Volt Switch",
+"Hydro Pump",
+"Defog",
+"Pain Split"
+],
+"evs": "252 HP / 4 Def / 252 SpD",
+"nat": "Calm",
+"hab": "Levitate"
+},
+{
+"nome": "Amoonguss",
+"item": "Black Sludge",
+"golpes": [
+"Spore",
+"Giga Drain",
+"Hidden Power [Fire]",
+"Sludge Bomb"
+],
+"evs": "252 HP / 252 Def / 4 SpD",
+"nat": "Bold",
+"hab": "Regenerator"
+}
+]
+},
+{
+"paste": "98782655aa032e4a",
+"topico": 152068,
+"time": [
+{
+"nome": "Dragonite",
+"item": "Choice Band",
+"golpes": [
+"Wing Attack",
+"Fire Punch",
+"Dragon Claw",
+"Extreme Speed"
+],
+"evs": "4 HP / 252 Atk / 252 Spe",
+"nat": "Adamant",
+"hab": "Inner Focus"
+},
+{
+"nome": "Serperior",
+"item": "Leftovers",
+"golpes": [
+"Leaf Storm",
+"Substitute",
+"Leech Seed",
+"Hidden Power [Fire]"
+],
+"evs": "20 HP / 236 SpA / 252 Spe",
+"nat": "Timid",
+"hab": "Contrary"
+},
+{
+"nome": "Volcarona",
+"item": "Bug Gem",
+"golpes": [
+"Fiery Dance",
+"Bug Buzz",
+"Hidden Power [Rock]",
+"Quiver Dance"
+],
+"evs": "4 HP / 252 SpA / 248 Spe",
+"nat": "Modest",
+"hab": "Flame Body"
+},
+{
+"nome": "Magnezone",
+"item": "Choice Scarf",
+"golpes": [
+"Volt Switch",
+"Thunderbolt",
+"Flash Cannon",
+"Hidden Power [Fire]"
+],
+"evs": "248 SpA / 12 SpD / 248 Spe",
+"nat": "Timid",
+"hab": "Magnet Pull"
+},
+{
+"nome": "Conkeldurr",
+"item": "Flame Orb",
+"golpes": [
+"Facade",
+"Close Combat",
+"Stone Edge",
+"Mach Punch"
+],
+"evs": "44 HP / 252 Atk / 212 Spe",
+"nat": "Adamant",
+"hab": "Guts"
+},
+{
+"nome": "Aerodactyl",
+"item": "Focus Sash",
+"golpes": [
+"Rock Slide",
+"Stealth Rock",
+"Earthquake",
+"Taunt"
+],
+"evs": "252 Atk / 4 Def / 252 Spe",
+"nat": "Jolly",
+"hab": "Pressure"
+}
+]
+},
+{
+"paste": "9c384d5a6033ec9f",
+"topico": 191536,
+"time": [
+{
+"nome": "Sableye",
+"item": "Light Clay",
+"golpes": [
+"Light Screen",
+"Reflect",
+"Taunt",
+"Encore"
+],
+"evs": "248 HP / 252 Def / 8 SpD",
+"nat": "Bold",
+"hab": "Prankster"
+},
+{
+"nome": "Dragonite",
+"item": "Dragon Gem",
+"golpes": [
+"Hone Claws",
+"Fire Blast",
+"Dragon Rush",
+"Extreme Speed"
+],
+"evs": "252 Atk / 4 Def / 252 Spe",
+"nat": "Naughty",
+"hab": "Multiscale"
+},
+{
+"nome": "Raikou",
+"item": "Leftovers",
+"golpes": [
+"Calm Mind",
+"Thunderbolt",
+"Hidden Power [Ice]",
+"Aura Sphere"
+],
+"evs": "252 SpA / 4 SpD / 252 Spe",
+"nat": "Timid",
+"hab": "Pressure"
+},
+{
+"nome": "Garchomp",
+"item": "Dragon Gem",
+"golpes": [
+"Draco Meteor",
+"Earthquake",
+"Stealth Rock",
+"Fire Blast"
+],
+"evs": "4 Atk / 252 SpA / 252 Spe",
+"nat": "Naive",
+"hab": "Rough Skin"
+},
+{
+"nome": "Feraligatr",
+"item": "Life Orb",
+"golpes": [
+"Waterfall",
+"Ice Punch",
+"Crunch",
+"Dragon Dance"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Adamant",
+"hab": "Sheer Force"
+},
+{
+"nome": "Scizor",
+"item": "Bug Gem",
+"golpes": [
+"Swords Dance",
+"Bullet Punch",
+"Bug Bite",
+"Roost"
+],
+"evs": "248 HP / 252 Atk / 8 SpD",
+"nat": "Adamant",
+"hab": "Technician"
+}
+]
+},
+{
+"paste": "a185251f65b451b1",
+"topico": 191536,
+"time": [
+{
+"nome": "Volcarona",
+"item": "Life Orb",
+"golpes": [
+"Quiver Dance",
+"Fire Blast",
+"Bug Buzz",
+"Hidden Power [Ground]"
+],
+"evs": "4 HP / 4 Def / 248 SpA / 252 Spe",
+"nat": "Modest",
+"hab": "Flame Body"
+},
+{
+"nome": "Conkeldurr",
+"item": "Leftovers",
+"golpes": [
+"Bulk Up",
+"Drain Punch",
+"Mach Punch",
+"Rock Blast"
+],
+"evs": "252 HP / 4 Atk / 252 SpD",
+"nat": "Careful",
+"hab": "Guts"
+},
+{
+"nome": "Tyranitar",
+"item": "Choice Scarf",
+"golpes": [
+"Crunch",
+"Pursuit",
+"Stone Edge",
+"Ice Punch"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Sand Stream"
+},
+{
+"nome": "Garchomp",
+"item": "Choice Band",
+"golpes": [
+"Dragon Claw",
+"Earthquake",
+"Stone Edge",
+"Stealth Rock"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Adamant",
+"hab": "Rough Skin"
+},
+{
+"nome": "Jellicent",
+"item": "Leftovers",
+"golpes": [
+"Scald",
+"Toxic",
+"Taunt",
+"Recover"
+],
+"evs": "252 HP / 252 Def / 4 SpD",
+"nat": "Bold",
+"hab": "Cursed Body"
+},
+{
+"nome": "Serperior",
+"item": "Life Orb",
+"golpes": [
+"Leaf Storm",
+"Defog",
+"Giga Drain",
+"Hidden Power [Rock]"
+],
+"evs": "252 SpA / 4 SpD / 252 Spe",
+"nat": "Timid",
+"hab": "Contrary"
+}
+]
+},
+{
+"paste": "a2bf54b022de726a",
+"topico": 191536,
+"time": [
+{
+"nome": "Chansey",
+"item": "Eviolite",
+"golpes": [
+"Seismic Toss",
+"Wish",
+"Teleport",
+"Protect"
+],
+"evs": "248 HP / 252 Def / 8 SpD",
+"nat": "Bold",
+"hab": "Natural Cure"
+},
+{
+"nome": "Starmie",
+"item": "Leftovers",
+"golpes": [
+"Scald",
+"Toxic",
+"Rapid Spin",
+"Recover"
+],
+"evs": "252 HP / 252 Def / 4 Spe",
+"nat": "Bold",
+"hab": "Natural Cure"
+},
+{
+"nome": "Zapdos",
+"item": "Leftovers",
+"golpes": [
+"Volt Switch",
+"Hurricane",
+"Roost",
+"Defog"
+],
+"evs": "252 HP / 236 Def / 20 Spe",
+"nat": "Timid",
+"hab": "Pressure"
+},
+{
+"nome": "Weavile",
+"item": "Loaded Dice",
+"golpes": [
+"Icicle Spear",
+"Punishment",
+"Low Kick",
+"Swords Dance"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Pressure"
+},
+{
+"nome": "Gliscor",
+"item": "Toxic Orb",
+"golpes": [
+"Stealth Rock",
+"U-turn",
+"Protect",
+"Earthquake"
+],
+"evs": "204 HP / 252 Def / 52 SpD",
+"nat": "Impish",
+"hab": "Poison Heal"
+},
+{
+"nome": "Conkeldurr",
+"item": "Life Orb",
+"golpes": [
+"Mach Punch",
+"Close Combat",
+"Thunder Punch",
+"Ice Punch"
+],
+"evs": "252 HP / 252 Atk / 4 SpD",
+"nat": "Adamant",
+"hab": "Sheer Force"
+}
+]
+},
+{
+"paste": "a3ee378628ca9471",
+"topico": 191536,
+"time": [
+{
+"nome": "Chansey",
+"item": "Eviolite",
+"golpes": [
+"Wish",
+"Teleport",
+"Protect",
+"Heal Bell"
+],
+"evs": "248 HP / 252 Def / 8 SpD",
+"nat": "Bold",
+"hab": "Natural Cure"
+},
+{
+"nome": "Gyarados",
+"item": "Leftovers",
+"golpes": [
+"Waterfall",
+"Ice Fang",
+"Power Whip",
+"Dragon Dance"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Adamant",
+"hab": "Intimidate"
+},
+{
+"nome": "Scizor",
+"item": "Life Orb",
+"golpes": [
+"Swords Dance",
+"Bullet Punch",
+"Close Combat",
+"Bug Bite"
+],
+"evs": "248 HP / 252 Atk / 8 SpD",
+"nat": "Adamant",
+"hab": "Technician"
+},
+{
+"nome": "Gliscor",
+"item": "Leftovers",
+"golpes": [
+"Earthquake",
+"Roost",
+"Defog",
+"U-turn"
+],
+"evs": "252 HP / 252 Def / 4 SpD",
+"nat": "Impish",
+"hab": "Poison Heal"
+},
+{
+"nome": "Ferrothorn",
+"item": "Leftovers",
+"golpes": [
+"Leech Seed",
+"Bullet Seed",
+"Stealth Rock",
+"Thunder Wave"
+],
+"evs": "252 HP / 252 SpD",
+"nat": "Careful",
+"hab": "Iron Barbs"
+},
+{
+"nome": "Volcarona",
+"item": "Leftovers",
+"golpes": [
+"Fiery Dance",
+"Bug Buzz",
+"Hidden Power [Ice]",
+"Quiver Dance"
+],
+"evs": "252 SpA / 4 SpD / 252 Spe",
+"nat": "Modest",
+"hab": "Flame Body"
+}
+]
+},
+{
+"paste": "a412db5f475051a1",
+"topico": 191536,
+"time": [
+{
+"nome": "Gliscor",
+"item": "Toxic Orb",
+"golpes": [
+"Defog",
+"U-turn",
+"Earthquake",
+"Protect"
+],
+"evs": "204 HP / 244 SpD / 60 Spe",
+"nat": "Careful",
+"hab": "Poison Heal"
+},
+{
+"nome": "Slowbro",
+"item": "Rocky Helmet",
+"golpes": [
+"Slack Off",
+"Scald",
+"Psychic",
+"Ice Beam"
+],
+"evs": "252 HP / 252 Def / 4 SpD",
+"nat": "Bold",
+"hab": "Regenerator"
+},
+{
+"nome": "Ferrothorn",
+"item": "Leftovers",
+"golpes": [
+"Leech Seed",
+"Gyro Ball",
+"Bullet Seed",
+"Spikes"
+],
+"evs": "252 HP / 124 Def / 132 SpD",
+"nat": "Impish",
+"hab": "Iron Barbs"
+},
+{
+"nome": "Weavile",
+"item": "Choice Band",
+"golpes": [
+"Ice Shard",
+"Icicle Spear",
+"Punishment",
+"Pursuit"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Pressure"
+},
+{
+"nome": "Weezing",
+"item": "Black Sludge",
+"golpes": [
+"Toxic",
+"Flamethrower",
+"Toxic Spikes",
+"Protect"
+],
+"evs": "252 HP / 252 Def / 4 SpD",
+"nat": "Bold",
+"hab": "Neutralizing Gas"
+},
+{
+"nome": "Chansey",
+"item": "Eviolite",
+"golpes": [
+"Soft-Boiled",
+"Seismic Toss",
+"Toxic",
+"Stealth Rock"
+],
+"evs": "252 HP / 252 Def / 4 SpD",
+"nat": "Bold",
+"hab": "Natural Cure"
+}
+]
+},
+{
+"paste": "a794edf8ee624ab2",
+"topico": 191536,
+"time": [
+{
+"nome": "Skarmory",
+"item": "Rocky Helmet",
+"golpes": [
+"Brave Bird",
+"Roost",
+"Stealth Rock",
+"Whirlwind"
+],
+"evs": "252 HP / 232 Def / 24 Spe",
+"nat": "Impish",
+"hab": "Sturdy"
+},
+{
+"nome": "Gastrodon",
+"item": "Leftovers",
+"golpes": [
+"Scald",
+"Recover",
+"Spikes",
+"Toxic"
+],
+"evs": "252 HP / 4 Def / 252 SpD",
+"nat": "Calm",
+"hab": "Storm Drain"
+},
+{
+"nome": "Rotom-Wash",
+"item": "Leftovers",
+"golpes": [
+"Hydro Pump",
+"Volt Switch",
+"Will-O-Wisp",
+"Defog"
+],
+"evs": "252 HP / 164 Def / 92 Spe",
+"nat": "Bold",
+"hab": "Levitate"
+},
+{
+"nome": "Heatran",
+"item": "Leftovers",
+"golpes": [
+"Lava Plume",
+"Toxic",
+"Taunt",
+"Protect"
+],
+"evs": "252 HP / 92 SpD / 164 Spe",
+"nat": "Calm",
+"hab": "Flash Fire"
+},
+{
+"nome": "Conkeldurr",
+"item": "Life Orb",
+"golpes": [
+"Mach Punch",
+"Close Combat",
+"Ice Punch",
+"Thunder Punch"
+],
+"evs": "252 HP / 252 Atk / 4 SpD",
+"nat": "Adamant",
+"hab": "Sheer Force"
+},
+{
+"nome": "Reuniclus",
+"item": "Leftovers",
+"golpes": [
+"Psyshock",
+"Focus Blast",
+"Calm Mind",
+"Recover"
+],
+"evs": "252 HP / 252 Def / 4 SpA",
+"nat": "Bold",
+"hab": "Magic Guard"
+}
+]
+},
+{
+"paste": "b04b84af6437414d",
+"topico": 191536,
+"time": [
+{
+"nome": "Garchomp",
+"item": "Dragon Gem",
+"golpes": [
+"Draco Meteor",
+"Earthquake",
+"Fire Blast",
+"Stealth Rock"
+],
+"evs": "4 Atk / 252 SpA / 252 Spe",
+"nat": "Naive",
+"hab": "Rough Skin"
+},
+{
+"nome": "Breloom",
+"item": "Focus Sash",
+"golpes": [
+"Spore",
+"Swords Dance",
+"Bullet Seed",
+"Mach Punch"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Adamant",
+"hab": "Technician"
+},
+{
+"nome": "Scizor",
+"item": "Choice Band",
+"golpes": [
+"Bullet Punch",
+"U-turn",
+"Close Combat",
+"Pursuit"
+],
+"evs": "248 HP / 252 Atk / 8 SpD",
+"nat": "Adamant",
+"hab": "Technician"
+},
+{
+"nome": "Starmie",
+"item": "Life Orb",
+"golpes": [
+"Hydro Pump",
+"Thunderbolt",
+"Ice Beam",
+"Rapid Spin"
+],
+"evs": "252 SpA / 4 SpD / 252 Spe",
+"nat": "Timid",
+"hab": "Analytic"
+},
+{
+"nome": "Volcarona",
+"item": "Bug Gem",
+"golpes": [
+"Fiery Dance",
+"Bug Buzz",
+"Hidden Power [Ground]",
+"Quiver Dance"
+],
+"evs": "4 HP / 252 SpA / 252 Spe",
+"nat": "Timid",
+"hab": "Flame Body"
+},
+{
+"nome": "Dragonite",
+"item": "Lum Berry",
+"golpes": [
+"Dragon Claw",
+"Fire Punch",
+"Extreme Speed",
+"Dragon Dance"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Adamant",
+"hab": "Multiscale"
+}
+]
+},
+{
+"paste": "b44bbd8a1ff818da",
+"topico": 191536,
+"time": [
+{
+"nome": "Sableye",
+"item": "Leftovers",
+"golpes": [
+"Will-O-Wisp",
+"Foul Play",
+"Recover",
+"Encore"
+],
+"evs": "252 HP / 252 Def / 4 SpD",
+"nat": "Impish",
+"hab": "Prankster"
+},
+{
+"nome": "Mienshao",
+"item": "Choice Scarf",
+"golpes": [
+"Close Combat",
+"Knock Off",
+"U-turn",
+"Stone Edge"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Regenerator"
+},
+{
+"nome": "Magnezone",
+"item": "Choice Scarf",
+"golpes": [
+"Volt Switch",
+"Thunderbolt",
+"Hidden Power [Fire]",
+"Flash Cannon"
+],
+"evs": "252 SpA / 4 SpD / 252 Spe",
+"nat": "Timid",
+"hab": "Magnet Pull"
+},
+{
+"nome": "Gliscor",
+"item": "Toxic Orb",
+"golpes": [
+"Earthquake",
+"Facade",
+"Roost",
+"Swords Dance"
+],
+"evs": "252 HP / 4 Def / 252 SpD",
+"nat": "Careful",
+"hab": "Poison Heal"
+},
+{
+"nome": "Amoonguss",
+"item": "Rocky Helmet",
+"golpes": [
+"Spore",
+"Giga Drain",
+"Clear Smog",
+"Foul Play"
+],
+"evs": "252 HP / 252 Def / 4 SpD",
+"nat": "Bold",
+"hab": "Regenerator"
+},
+{
+"nome": "Chansey",
+"item": "Eviolite",
+"golpes": [
+"Stealth Rock",
+"Soft-Boiled",
+"Toxic",
+"Seismic Toss"
+],
+"evs": "248 HP / 252 Def / 8 SpD",
+"nat": "Bold",
+"hab": "Natural Cure"
+}
+]
+},
+{
+"paste": "b67b85dabc1f00b8",
+"topico": 191536,
+"time": [
+{
+"nome": "Dragonite",
+"item": "Life Orb",
+"golpes": [
+"Draco Meteor",
+"Fire Blast",
+"Extreme Speed",
+"Superpower"
+],
+"evs": "252 Atk / 4 SpA / 252 Spe",
+"nat": "Hasty",
+"hab": "Multiscale"
+},
+{
+"nome": "Lucario",
+"item": "Life Orb",
+"golpes": [
+"Swords Dance",
+"Extreme Speed",
+"Close Combat",
+"Meteor Mash"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Inner Focus"
+},
+{
+"nome": "Garchomp",
+"item": "Choice Band",
+"golpes": [
+"Dragon Claw",
+"Earthquake",
+"Stone Edge",
+"Spikes"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Rough Skin"
+},
+{
+"nome": "Bronzong",
+"item": "Occa Berry",
+"golpes": [
+"Trick Room",
+"Stealth Rock",
+"Explosion",
+"Night Shade"
+],
+"evs": "252 HP / 4 Atk / 252 SpD",
+"nat": "Sassy",
+"hab": "Levitate"
+},
+{
+"nome": "Reuniclus",
+"item": "Life Orb",
+"golpes": [
+"Psychic",
+"Focus Blast",
+"Shadow Ball",
+"Trick Room"
+],
+"evs": "252 HP / 252 SpA / 4 SpD",
+"nat": "Quiet",
+"hab": "Magic Guard"
+},
+{
+"nome": "Conkeldurr",
+"item": "Life Orb",
+"golpes": [
+"Mach Punch",
+"Close Combat",
+"Thunder Punch",
+"Ice Punch"
+],
+"evs": "252 HP / 252 Atk / 4 SpD",
+"nat": "Brave",
+"hab": "Sheer Force"
+}
+]
+},
+{
+"paste": "bd571bef5c5debe7",
+"topico": 152068,
+"time": [
+{
+"nome": "Hippowdon",
+"item": "Rocky Helmet",
+"golpes": [
+"Earthquake",
+"Stealth Rock",
+"Roar",
+"Slack Off"
+],
+"evs": "252 HP / 4 Atk / 252 Def",
+"nat": "Impish",
+"hab": "Sand Stream"
+},
+{
+"nome": "Mandibuzz",
+"item": "Leftovers",
+"golpes": [
+"Foul Play",
+"U-turn",
+"Roost",
+"Defog"
+],
+"evs": "248 HP / 8 Def / 252 SpD",
+"nat": "Careful",
+"hab": "Overcoat"
+},
+{
+"nome": "Reuniclus",
+"item": "Leftovers",
+"golpes": [
+"Psychic",
+"Focus Blast",
+"Calm Mind",
+"Recover"
+],
+"evs": "252 HP / 252 Def / 4 SpA",
+"nat": "Bold",
+"hab": "Magic Guard"
+},
+{
+"nome": "Scizor",
+"item": "Choice Band",
+"golpes": [
+"U-turn",
+"Bullet Punch",
+"Close Combat",
+"Aerial Ace"
+],
+"evs": "248 HP / 252 Atk / 8 SpD",
+"nat": "Adamant",
+"hab": "Technician"
+},
+{
+"nome": "Toxicroak",
+"item": "Life Orb",
+"golpes": [
+"Sucker Punch",
+"Drain Punch",
+"Gunk Shot",
+"Swords Dance"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Dry Skin"
+},
+{
+"nome": "Chandelure",
+"item": "Choice Scarf",
+"golpes": [
+"Flamethrower",
+"Shadow Ball",
+"Energy Ball",
+"Trick"
+],
+"evs": "252 SpA / 4 SpD / 252 Spe",
+"nat": "Timid",
+"hab": "Flash Fire"
+}
+]
+},
+{
+"paste": "c1f96b188c149aab",
+"topico": 191536,
+"time": [
+{
+"nome": "Metagross",
+"item": "Custap Berry",
+"golpes": [
+"Stealth Rock",
+"Explosion",
+"Psychic",
+"Hidden Power [Fire]"
+],
+"evs": "252 HP / 4 Atk / 252 SpA",
+"nat": "Quiet",
+"hab": "Clear Body"
+},
+{
+"nome": "Gyarados",
+"item": "Lum Berry",
+"golpes": [
+"Waterfall",
+"Ice Fang",
+"Power Whip",
+"Dragon Dance"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Adamant",
+"hab": "Moxie"
+},
+{
+"nome": "Tyranitar",
+"item": "Choice Scarf",
+"golpes": [
+"Dark Pulse",
+"Power Gem",
+"Ice Beam",
+"Thunder"
+],
+"evs": "252 SpA / 4 SpD / 252 Spe",
+"nat": "Timid",
+"hab": "Sand Stream"
+},
+{
+"nome": "Excadrill",
+"item": "Life Orb",
+"golpes": [
+"Earthquake",
+"Rock Slide",
+"Iron Head",
+"Swords Dance"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Adamant",
+"hab": "Sand Rush"
+},
+{
+"nome": "Conkeldurr",
+"item": "Life Orb",
+"golpes": [
+"Mach Punch",
+"Close Combat",
+"Ice Punch",
+"Thunder Punch"
+],
+"evs": "252 HP / 252 Atk / 4 SpD",
+"nat": "Adamant",
+"hab": "Sheer Force"
+},
+{
+"nome": "Reuniclus",
+"item": "Life Orb",
+"golpes": [
+"Psychic",
+"Focus Blast",
+"Shadow Ball",
+"Trick Room"
+],
+"evs": "252 HP / 252 SpA / 4 SpD",
+"nat": "Quiet",
+"hab": "Magic Guard"
+}
+]
+},
+{
+"paste": "c5ba94b2e06f2b5f",
+"topico": 191536,
+"time": [
+{
+"nome": "Zapdos",
+"item": "Rocky Helmet",
+"golpes": [
+"Volt Switch",
+"Hurricane",
+"Roost",
+"Defog"
+],
+"evs": "252 HP / 236 Def / 20 Spe",
+"nat": "Timid",
+"hab": "Pressure"
+},
+{
+"nome": "Empoleon",
+"item": "Leftovers",
+"golpes": [
+"Scald",
+"Roost",
+"Stealth Rock",
+"Roar"
+],
+"evs": "252 HP / 252 SpD / 4 Spe",
+"nat": "Calm",
+"hab": "Competitive"
+},
+{
+"nome": "Gliscor",
+"item": "Toxic Orb",
+"golpes": [
+"Earthquake",
+"Facade",
+"Swords Dance",
+"Protect"
+],
+"evs": "204 HP / 84 SpD / 220 Spe",
+"nat": "Jolly",
+"hab": "Poison Heal"
+},
+{
+"nome": "Mamoswine",
+"item": "Choice Band",
+"golpes": [
+"Icicle Crash",
+"Earthquake",
+"Ice Shard",
+"Superpower"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Adamant",
+"hab": "Thick Fat"
+},
+{
+"nome": "Mienshao",
+"item": "Choice Scarf",
+"golpes": [
+"Close Combat",
+"U-turn",
+"Rock Slide",
+"Knock Off"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Regenerator"
+},
+{
+"nome": "Hydreigon",
+"item": "Choice Specs",
+"golpes": [
+"Dragon Pulse",
+"Focus Blast",
+"Dark Pulse",
+"U-turn"
+],
+"evs": "252 SpA / 4 SpD / 252 Spe",
+"nat": "Timid",
+"hab": "Levitate"
+}
+]
+},
+{
+"paste": "d20bc4d754632664",
+"topico": 191536,
+"time": [
+{
+"nome": "Crobat",
+"item": "Black Sludge",
+"golpes": [
+"Brave Bird",
+"U-turn",
+"Roost",
+"Defog"
+],
+"evs": "212 HP / 156 Def / 140 Spe",
+"nat": "Jolly",
+"hab": "Infiltrator"
+},
+{
+"nome": "Tyranitar",
+"item": "Choice Band",
+"golpes": [
+"Crunch",
+"Ice Punch",
+"Superpower",
+"Stone Edge"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Sand Stream"
+},
+{
+"nome": "Medicham",
+"item": "Choice Scarf",
+"golpes": [
+"Close Combat",
+"Zen Headbutt",
+"Ice Punch",
+"Trick"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Pure Power"
+},
+{
+"nome": "Gliscor",
+"item": "Toxic Orb",
+"golpes": [
+"Stealth Rock",
+"U-turn",
+"Earthquake",
+"Protect"
+],
+"evs": "204 HP / 252 Def / 52 Spe",
+"nat": "Impish",
+"hab": "Poison Heal"
+},
+{
+"nome": "Jellicent",
+"item": "Leftovers",
+"golpes": [
+"Scald",
+"Will-O-Wisp",
+"Recover",
+"Taunt"
+],
+"evs": "252 HP / 252 Def / 4 Spe",
+"nat": "Bold",
+"hab": "Water Absorb"
+},
+{
+"nome": "Ferrothorn",
+"item": "Leftovers",
+"golpes": [
+"Leech Seed",
+"Bullet Seed",
+"Spikes",
+"Knock Off"
+],
+"evs": "252 HP / 52 Def / 204 SpD",
+"nat": "Careful",
+"hab": "Iron Barbs"
+}
+]
+},
+{
+"paste": "d4b56c7c1d18b8f1",
+"topico": 191536,
+"time": [
+{
+"nome": "Starmie",
+"item": "Leftovers",
+"golpes": [
+"Scald",
+"Rapid Spin",
+"Ice Beam",
+"Thunderbolt"
+],
+"evs": "252 SpA / 4 SpD / 252 Spe",
+"nat": "Timid",
+"hab": "Analytic"
+},
+{
+"nome": "Zapdos",
+"item": "Rocky Helmet",
+"golpes": [
+"Discharge",
+"Hurricane",
+"Roost",
+"U-turn"
+],
+"evs": "252 HP / 236 Def / 20 Spe",
+"nat": "Timid",
+"hab": "Pressure"
+},
+{
+"nome": "Scizor",
+"item": "Choice Band",
+"golpes": [
+"Bullet Punch",
+"Close Combat",
+"U-turn",
+"Pursuit"
+],
+"evs": "248 HP / 252 Atk / 8 SpD",
+"nat": "Adamant",
+"hab": "Technician"
+},
+{
+"nome": "Tyranitar",
+"item": "Assault Vest",
+"golpes": [
+"Crunch",
+"Superpower",
+"Ice Punch",
+"Stone Edge"
+],
+"evs": "252 HP / 252 Atk / 4 SpD",
+"nat": "Adamant",
+"hab": "Sand Stream"
+},
+{
+"nome": "Garchomp",
+"item": "Choice Scarf",
+"golpes": [
+"Dragon Claw",
+"Earthquake",
+"Stone Edge",
+"Facade"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Rough Skin"
+},
+{
+"nome": "Serperior",
+"item": "Leftovers",
+"golpes": [
+"Leaf Storm",
+"Hidden Power [Fire]",
+"Synthesis",
+"Glare"
+],
+"evs": "252 SpA / 4 SpD / 252 Spe",
+"nat": "Timid",
+"hab": "Contrary"
+}
+]
+},
+{
+"paste": "d9e1d1099a255e3f",
+"topico": 191536,
+"time": [
+{
+"nome": "Chansey",
+"item": "Eviolite",
+"golpes": [
+"Stealth Rock",
+"Wish",
+"Teleport",
+"Toxic"
+],
+"evs": "248 HP / 252 Def / 8 SpD",
+"nat": "Bold",
+"hab": "Natural Cure"
+},
+{
+"nome": "Skarmory",
+"item": "Rocky Helmet",
+"golpes": [
+"Brave Bird",
+"Spikes",
+"Roost",
+"Whirlwind"
+],
+"evs": "252 HP / 232 Def / 24 Spe",
+"nat": "Impish",
+"hab": "Sturdy"
+},
+{
+"nome": "Weavile",
+"item": "Loaded Dice",
+"golpes": [
+"Punishment",
+"Icicle Spear",
+"Low Kick",
+"Swords Dance"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Pressure"
+},
+{
+"nome": "Suicune",
+"item": "Leftovers",
+"golpes": [
+"Scald",
+"Calm Mind",
+"Rest",
+"Roar"
+],
+"evs": "252 HP / 252 Def / 4 SpD",
+"nat": "Bold",
+"hab": "Pressure"
+},
+{
+"nome": "Gliscor",
+"item": "Toxic Orb",
+"golpes": [
+"Earthquake",
+"Defog",
+"Protect",
+"Toxic"
+],
+"evs": "252 HP / 184 Def / 72 Spe",
+"nat": "Impish",
+"hab": "Poison Heal"
+},
+{
+"nome": "Amoonguss",
+"item": "Black Sludge",
+"golpes": [
+"Spore",
+"Clear Smog",
+"Giga Drain",
+"Hidden Power [Fire]"
+],
+"evs": "252 HP / 252 Def / 4 SpD",
+"nat": "Bold",
+"hab": "Regenerator"
+}
+]
+},
+{
+"paste": "dbae36f901266659",
+"topico": 152068,
+"time": [
+{
+"nome": "Weezing",
+"item": "Rocky Helmet",
+"golpes": [
+"Toxic Spikes",
+"Flamethrower",
+"Pain Split",
+"Clear Smog"
+],
+"evs": "252 HP / 208 Def / 48 Spe",
+"nat": "Bold",
+"hab": "Neutralizing Gas"
+},
+{
+"nome": "Blissey",
+"item": "Leftovers",
+"golpes": [
+"Wish",
+"Teleport",
+"Soft-Boiled",
+"Seismic Toss"
+],
+"evs": "252 HP / 252 Def / 4 SpD",
+"nat": "Bold",
+"hab": "Natural Cure"
+},
+{
+"nome": "Weavile",
+"item": "Choice Band",
+"golpes": [
+"Pursuit",
+"Icicle Spear",
+"Ice Shard",
+"Night Slash"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Pressure"
+},
+{
+"nome": "Hippowdon",
+"item": "Leftovers",
+"golpes": [
+"Stealth Rock",
+"Rock Slide",
+"Earthquake",
+"Slack Off"
+],
+"evs": "252 HP / 232 SpD / 24 Spe",
+"nat": "Careful",
+"hab": "Sand Stream"
+},
+{
+"nome": "Lucario",
+"item": "Life Orb",
+"golpes": [
+"Nasty Plot",
+"Aura Sphere",
+"Dark Pulse",
+"Vacuum Wave"
+],
+"evs": "252 SpA / 4 SpD / 252 Spe",
+"nat": "Timid",
+"hab": "Inner Focus"
+},
+{
+"nome": "Rotom-Wash",
+"item": "Rindo Berry",
+"golpes": [
+"Volt Switch",
+"Defog",
+"Hydro Pump",
+"Pain Split"
+],
+"evs": "252 HP / 164 Def / 92 Spe",
+"nat": "Bold",
+"hab": "Levitate"
+}
+]
+},
+{
+"paste": "e1c19a08484a211e",
+"topico": 152068,
+"time": [
+{
+"nome": "Weezing",
+"item": "Black Sludge",
+"golpes": [
+"Flamethrower",
+"Will-O-Wisp",
+"Pain Split",
+"Toxic Spikes"
+],
+"evs": "252 HP / 248 Def / 8 SpD",
+"nat": "Bold",
+"hab": "Neutralizing Gas"
+},
+{
+"nome": "Chansey",
+"item": "Eviolite",
+"golpes": [
+"Wish",
+"Soft-Boiled",
+"Seismic Toss",
+"Teleport"
+],
+"evs": "248 HP / 252 Def / 8 SpD",
+"nat": "Bold",
+"hab": "Natural Cure"
+},
+{
+"nome": "Garchomp",
+"item": "Leftovers",
+"golpes": [
+"Stealth Rock",
+"Toxic",
+"Dragon Tail",
+"Earthquake"
+],
+"evs": "252 HP / 252 SpD / 6 Spe",
+"nat": "Careful",
+"hab": "Rough Skin"
+},
+{
+"nome": "Weavile",
+"item": "Choice Band",
+"golpes": [
+"Icicle Spear",
+"Pursuit",
+"Ice Shard",
+"Night Slash"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Pressure"
+},
+{
+"nome": "Rotom-Wash",
+"item": "Leftovers",
+"golpes": [
+"Volt Switch",
+"Hydro Pump",
+"Will-O-Wisp",
+"Defog"
+],
+"evs": "252 HP / 196 Def / 60 Spe",
+"nat": "Bold",
+"hab": "Levitate"
+},
+{
+"nome": "Ferrothorn",
+"item": "Leftovers",
+"golpes": [
+"Spikes",
+"Leech Seed",
+"Gyro Ball",
+"Protect"
+],
+"evs": "252 HP / 146 Def / 112 SpD",
+"nat": "Relaxed",
+"hab": "Iron Barbs"
+}
+]
+},
+{
+"paste": "e4c1f78fac93e1b4",
+"topico": 191536,
+"time": [
+{
+"nome": "Jellicent",
+"item": "Leftovers",
+"golpes": [
+"Scald",
+"Toxic",
+"Recover",
+"Taunt"
+],
+"evs": "252 HP / 252 Def / 4 SpD",
+"nat": "Bold",
+"hab": "Water Absorb"
+},
+{
+"nome": "Hydreigon",
+"item": "Choice Scarf",
+"golpes": [
+"Dragon Pulse",
+"Dark Pulse",
+"Focus Blast",
+"U-turn"
+],
+"evs": "252 SpA / 4 SpD / 252 Spe",
+"nat": "Modest",
+"hab": "Levitate"
+},
+{
+"nome": "Garchomp",
+"item": "Rocky Helmet",
+"golpes": [
+"Earthquake",
+"Dragon Tail",
+"Spikes",
+"Stealth Rock"
+],
+"evs": "252 HP / 236 Def / 20 Spe",
+"nat": "Impish",
+"hab": "Rough Skin"
+},
+{
+"nome": "Infernape",
+"item": "Life Orb",
+"golpes": [
+"Swords Dance",
+"Fire Punch",
+"Drain Punch",
+"Mach Punch"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Iron Fist"
+},
+{
+"nome": "Mamoswine",
+"item": "Leftovers",
+"golpes": [
+"Icicle Crash",
+"Smack Down",
+"Earthquake",
+"Substitute"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Thick Fat"
+},
+{
+"nome": "Scizor",
+"item": "Choice Band",
+"golpes": [
+"Bullet Punch",
+"Close Combat",
+"U-turn",
+"Bug Bite"
+],
+"evs": "248 HP / 252 Atk / 8 SpD",
+"nat": "Adamant",
+"hab": "Technician"
+}
+]
+},
+{
+"paste": "ea4305ed402032cc",
+"topico": 191536,
+"time": [
+{
+"nome": "Tyranitar",
+"item": "Choice Scarf",
+"golpes": [
+"Crunch",
+"Pursuit",
+"Stone Edge",
+"Superpower"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Sand Stream"
+},
+{
+"nome": "Chansey",
+"item": "Eviolite",
+"golpes": [
+"Wish",
+"Teleport",
+"Toxic",
+"Seismic Toss"
+],
+"evs": "248 HP / 252 Def / 8 SpD",
+"nat": "Bold",
+"hab": "Natural Cure"
+},
+{
+"nome": "Skarmory",
+"item": "Rocky Helmet",
+"golpes": [
+"Brave Bird",
+"Stealth Rock",
+"Roost",
+"Whirlwind"
+],
+"evs": "252 HP / 232 Def / 24 Spe",
+"nat": "Impish",
+"hab": "Sturdy"
+},
+{
+"nome": "Gastrodon",
+"item": "Leftovers",
+"golpes": [
+"Scald",
+"Recover",
+"Spikes",
+"Ice Beam"
+],
+"evs": "252 HP / 252 Def / 4 SpA",
+"nat": "Bold",
+"hab": "Storm Drain"
+},
+{
+"nome": "Rotom-Wash",
+"item": "Choice Scarf",
+"golpes": [
+"Hydro Pump",
+"Volt Switch",
+"Defog",
+"Trick"
+],
+"evs": "252 SpA / 4 SpD / 252 Spe",
+"nat": "Timid",
+"hab": "Levitate"
+},
+{
+"nome": "Amoonguss",
+"item": "Black Sludge",
+"golpes": [
+"Spore",
+"Giga Drain",
+"Sludge Bomb",
+"Hidden Power [Fire]"
+],
+"evs": "252 HP / 252 Def / 4 SpD",
+"nat": "Bold",
+"hab": "Regenerator"
+}
+]
+},
+{
+"paste": "f1e1108a26b5a678",
+"topico": 152068,
+"time": [
+{
+"nome": "Pelipper",
+"item": "Choice Specs",
+"golpes": [
+"Weather Ball",
+"Hurricane",
+"Ice Beam",
+"U-turn"
+],
+"evs": "6 HP / 252 SpA / 252 Spe",
+"nat": "Timid",
+"hab": "Drizzle"
+},
+{
+"nome": "Scizor",
+"item": "Choice Band",
+"golpes": [
+"Bullet Punch",
+"U-turn",
+"Close Combat",
+"Pursuit"
+],
+"evs": "236 HP / 252 Atk / 22 Spe",
+"nat": "Adamant",
+"hab": "Technician"
+},
+{
+"nome": "Kabutops",
+"item": "Choice Band",
+"golpes": [
+"Waterfall",
+"Stone Edge",
+"Aqua Jet",
+"Superpower"
+],
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant",
+"hab": "Swift Swim"
+},
+{
+"nome": "Kingdra",
+"item": "Choice Specs",
+"golpes": [
+"Surf",
+"Dragon Pulse",
+"Hydro Pump",
+"Draco Meteor"
+],
+"evs": "6 HP / 252 SpA / 252 Spe",
+"nat": "Modest",
+"hab": "Swift Swim"
+},
+{
+"nome": "Toxicroak",
+"item": "Life Orb",
+"golpes": [
+"Close Combat",
+"Thunder Punch",
+"Sucker Punch",
+"Swords Dance"
+],
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant",
+"hab": "Dry Skin"
+},
+{
+"nome": "Seismitoad",
+"item": "Life Orb",
+"golpes": [
+"Earthquake",
+"Power Whip",
+"Weather Ball",
+"Stealth Rock"
+],
+"evs": "180 Atk / 76 SpA / 252 Spe",
+"nat": "Naughty",
+"hab": "Swift Swim"
+}
+]
+},
+{
+"paste": "f26500976e9ce3e4",
+"topico": 191536,
+"time": [
+{
+"nome": "Hippowdon",
+"item": "Leftovers",
+"golpes": [
+"Earthquake",
+"Stealth Rock",
+"Whirlwind",
+"Slack Off"
+],
+"evs": "252 HP / 4 Def / 252 SpD",
+"nat": "Careful",
+"hab": "Sand Stream"
+},
+{
+"nome": "Skarmory",
+"item": "Rocky Helmet",
+"golpes": [
+"Spikes",
+"Brave Bird",
+"Roost",
+"Whirlwind"
+],
+"evs": "252 HP / 232 Def / 24 Spe",
+"nat": "Impish",
+"hab": "Sturdy"
+},
+{
+"nome": "Tentacruel",
+"item": "Black Sludge",
+"golpes": [
+"Scald",
+"Sludge Bomb",
+"Rapid Spin",
+"Toxic Spikes"
+],
+"evs": "252 HP / 204 SpD / 52 Spe",
+"nat": "Calm",
+"hab": "Liquid Ooze"
+},
+{
+"nome": "Tangrowth",
+"item": "Rocky Helmet",
+"golpes": [
+"Leech Seed",
+"Knock Off",
+"Giga Drain",
+"Sludge Bomb"
+],
+"evs": "252 HP / 252 Def / 4 SpD",
+"nat": "Relaxed",
+"hab": "Regenerator"
+},
+{
+"nome": "Mienshao",
+"item": "Assault Vest",
+"golpes": [
+"Close Combat",
+"Rock Slide",
+"U-turn",
+"Knock Off"
+],
+"evs": "252 HP / 180 SpD / 76 Spe",
+"nat": "Careful",
+"hab": "Regenerator"
+},
+{
+"nome": "Chandelure",
+"item": "Choice Scarf",
+"golpes": [
+"Shadow Ball",
+"Flamethrower",
+"Energy Ball",
+"Trick"
+],
+"evs": "252 SpA / 4 SpD / 252 Spe",
+"nat": "Timid",
+"hab": "Flash Fire"
+}
+]
+},
+{
+"paste": "f92ac5d7f16308d9",
+"topico": 191536,
+"time": [
+{
+"nome": "Zapdos",
+"item": "Leftovers",
+"golpes": [
+"Volt Switch",
+"Hurricane",
+"Heat Wave",
+"Roost"
+],
+"evs": "252 HP / 236 Def / 20 Spe",
+"nat": "Timid",
+"hab": "Pressure"
+},
+{
+"nome": "Scizor",
+"item": "Choice Band",
+"golpes": [
+"Bullet Punch",
+"Close Combat",
+"U-turn",
+"Pursuit"
+],
+"evs": "248 HP / 252 Atk / 8 SpD",
+"nat": "Adamant",
+"hab": "Technician"
+},
+{
+"nome": "Excadrill",
+"item": "Leftovers",
+"golpes": [
+"Stealth Rock",
+"Rapid Spin",
+"Earthquake",
+"Toxic"
+],
+"evs": "180 HP / 196 SpD / 132 Spe",
+"nat": "Careful",
+"hab": "Mold Breaker"
+},
+{
+"nome": "Mamoswine",
+"item": "Never-Melt Ice",
+"golpes": [
+"Icicle Crash",
+"Earthquake",
+"Ice Shard",
+"Superpower"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Adamant",
+"hab": "Thick Fat"
+},
+{
+"nome": "Conkeldurr",
+"item": "Life Orb",
+"golpes": [
+"Mach Punch",
+"Close Combat",
+"Ice Punch",
+"Thunder Punch"
+],
+"evs": "252 HP / 252 Atk / 4 SpD",
+"nat": "Adamant",
+"hab": "Sheer Force"
+},
+{
+"nome": "Jellicent",
+"item": "Leftovers",
+"golpes": [
+"Scald",
+"Recover",
+"Taunt",
+"Toxic"
+],
+"evs": "252 HP / 252 Def / 4 SpD",
+"nat": "Bold",
+"hab": "Water Absorb"
+}
+]
+},
+{
+"paste": "fb7d2a2619941d6c",
+"topico": 191536,
+"time": [
+{
+"nome": "Scizor",
+"item": "Steel Gem",
+"golpes": [
+"Bullet Punch",
+"Swords Dance",
+"Bug Bite",
+"Close Combat"
+],
+"evs": "248 HP / 252 Atk / 8 SpD",
+"nat": "Adamant",
+"hab": "Technician"
+},
+{
+"nome": "Tyranitar",
+"item": "Choice Scarf",
+"golpes": [
+"Crunch",
+"Pursuit",
+"Ice Punch",
+"Stone Edge"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Sand Stream"
+},
+{
+"nome": "Breloom",
+"item": "Life Orb",
+"golpes": [
+"Mach Punch",
+"Bullet Seed",
+"Zen Headbutt",
+"Swords Dance"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Technician"
+},
+{
+"nome": "Garchomp",
+"item": "Rocky Helmet",
+"golpes": [
+"Earthquake",
+"Dragon Tail",
+"Stealth Rock",
+"Spikes"
+],
+"evs": "252 HP / 172 Def / 84 Spe",
+"nat": "Impish",
+"hab": "Rough Skin"
+},
+{
+"nome": "Excadrill",
+"item": "Life Orb",
+"golpes": [
+"Rapid Spin",
+"Swords Dance",
+"Earthquake",
+"Stealth Rock"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Adamant",
+"hab": "Sand Rush"
+},
+{
+"nome": "Jellicent",
+"item": "Choice Scarf",
+"golpes": [
+"Water Spout",
+"Ice Beam",
+"Shadow Ball",
+"Trick"
+],
+"evs": "252 SpA / 4 SpD / 252 Spe",
+"nat": "Timid",
+"hab": "Water Absorb"
+}
+]
+},
+{
+"paste": "fdd72bcddecc91b2",
+"topico": 152068,
+"time": [
+{
+"nome": "Blissey",
+"item": "Leftovers",
+"golpes": [
+"Wish",
+"Soft-Boiled",
+"Ice Beam",
+"Teleport"
+],
+"evs": "252 HP / 252 Def / 6 SpA",
+"nat": "Bold",
+"hab": "Natural Cure"
+},
+{
+"nome": "Garchomp",
+"item": "Choice Scarf",
+"golpes": [
+"Stealth Rock",
+"Poison Jab",
+"Dragon Claw",
+"Earthquake"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Jolly",
+"hab": "Rough Skin"
+},
+{
+"nome": "Conkeldurr",
+"item": "Flame Orb",
+"golpes": [
+"Close Combat",
+"Mach Punch",
+"Facade",
+"Ice Punch"
+],
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant",
+"hab": "Guts"
+},
+{
+"nome": "Rotom-Wash",
+"item": "Leftovers",
+"golpes": [
+"Volt Switch",
+"Hydro Pump",
+"Will-O-Wisp",
+"Defog"
+],
+"evs": "252 HP / 232 Def / 26 Spe",
+"nat": "Bold",
+"hab": "Levitate"
+},
+{
+"nome": "Darmanitan",
+"item": "Choice Band",
+"golpes": [
+"Flare Blitz",
+"U-turn",
+"Trick",
+"Rock Slide"
+],
+"evs": "252 Atk / 4 SpD / 252 Spe",
+"nat": "Adamant",
+"hab": "Sheer Force"
+},
+{
+"nome": "Cofagrigus",
+"item": "Leftovers",
+"golpes": [
+"Shadow Ball",
+"Will-O-Wisp",
+"Haze",
+"Pain Split"
+],
+"evs": "252 HP / 252 Def / 6 SpD",
+"nat": "Bold",
+"hab": "Mummy"
+}
+]
+}
+],
+"compendios": {
+"OU": [
+{
+"nome": "Gengar",
+"item": "Focus Sash / Life Orb",
+"golpes": [
+"Shadow Ball",
+"Focus Blast",
+"Hidden Power Ice / Sludge Wave",
+"Nasty Plot"
+],
+"hab": "Cursed Body",
+"evs": "252 SpA / 6 SpD / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Gengar",
+"item": "Black Sludge / Salac Berry",
+"golpes": [
+"Shadow Ball",
+"Focus Blast",
+"Substitute / Endure",
+"Nasty Plot"
+],
+"hab": "Cursed Body",
+"evs": "252 SpA / 6 SpD / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Gengar",
+"item": "Choice Specs / Choice Scarf",
+"golpes": [
+"Shadow Ball",
+"Focus Blast",
+"Hidden Power Ice / Sludge Wave / Thunderbolt",
+"Trick"
+],
+"hab": "Cursed Body",
+"evs": "252 SpA / 6 SpD / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Weezing",
+"item": "Black Sludge / Rocky Helmet",
+"golpes": [
+"Sludge Bomb",
+"Flamethrower / Thunderbolt",
+"Will-O-Wisp / Toxic / Toxic Spikes",
+"Pain Split / Protect"
+],
+"hab": "Neutralizing Gas",
+"evs": "252 HP / 252 Def / 6 SpD",
+"nat": "Bold"
+},
+{
+"nome": "Chansey",
+"item": "Eviolite",
+"golpes": [
+"Seismic Toss / Psywave",
+"Teleport",
+"Soft-Boiled",
+"Wish"
+],
+"hab": "Natural Cure",
+"evs": "252 HP / 252 Def / 6 SpD",
+"nat": "Bold"
+},
+{
+"nome": "Chansey",
+"item": "Eviolite",
+"golpes": [
+"Seismic Toss / Psywave",
+"Soft-Boiled",
+"Toxic / Teleport",
+"Stealth Rock"
+],
+"hab": "Natural Cure",
+"evs": "252 HP / 252 Def / 6 SpD",
+"nat": "Bold"
+},
+{
+"nome": "Starmie",
+"item": "Life Orb / Leftovers",
+"golpes": [
+"Surf / Hydro Pump",
+"Psyshock / Psychic / Thunderbolt",
+"Rapid Spin",
+"Ice Beam"
+],
+"hab": "Analytic",
+"evs": "252 SpA / 6 SpD / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Starmie",
+"item": "Choice Specs / Expert Belt",
+"golpes": [
+"Surf / Hydro Pump",
+"Psyshock / Psychic / Hidden Power Fire",
+"Ice Beam",
+"Trick / Thunderbolt"
+],
+"hab": "Analytic",
+"evs": "252 SpA / 6 SpD / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Starmie",
+"item": "Leftovers",
+"golpes": [
+"Scald",
+"Ice Beam / Toxic",
+"Rapid Spin",
+"Recover"
+],
+"hab": "Natural Cure",
+"evs": "252 HP / 252 Def / 6 SpD",
+"nat": "Bold"
+},
+{
+"nome": "Gyarados",
+"item": "Leftovers / Lum Berry / Life Orb",
+"golpes": [
+"Waterfall",
+"Power Whip",
+"Ice Fang / Bounce",
+"Dragon Dance"
+],
+"hab": "Moxie / Intimidate",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Jolly / Adamant"
+},
+{
+"nome": "Gyarados",
+"item": "Leftovers",
+"golpes": [
+"Waterfall",
+"Bounce",
+"Substitute",
+"Dragon Dance"
+],
+"hab": "Intimidate",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Jolly / Adamant"
+},
+{
+"nome": "Kabutops",
+"item": "Life Orb",
+"golpes": [
+"Stone Edge",
+"Waterfall",
+"Superpower",
+"Aqua Jet / Swords Dance"
+],
+"hab": "Swift Swim",
+"evs": "252 Atk / 6 SpD / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Kabutops",
+"item": "Choice Band",
+"golpes": [
+"Stone Edge",
+"Waterfall",
+"Superpower",
+"Aqua Jet"
+],
+"hab": "Swift Swim",
+"evs": "252 Atk / 6 SpD / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Zapdos",
+"item": "Leftovers",
+"golpes": [
+"Volt Switch",
+"Hurricane / Hidden Power Ice",
+"Roost",
+"Defog / Heat Wave"
+],
+"hab": "Pressure",
+"evs": "252 HP / 156 Def / 100 Spe or 252 HP / 156 SpD / 100 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Zapdos",
+"item": "Leftovers",
+"golpes": [
+"Volt Switch",
+"Hurricane / Toxic",
+"Roost",
+"Defog / Heat Wave"
+],
+"hab": "Pressure",
+"evs": "252 HP / 228 Def / 28 Spe or 252 HP / 228 SpD / 28 Spe",
+"nat": "Bold / Calm"
+},
+{
+"nome": "Zapdos",
+"item": "Choice Specs",
+"golpes": [
+"Volt Switch",
+"Thunderbolt",
+"Hidden Power [Ice]",
+"Hurricane"
+],
+"hab": "Pressure",
+"evs": "6 HP / 252 SpA / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Dragonite",
+"item": "Leftovers / Dragon Gem / Lum Berry",
+"golpes": [
+"Dragon Claw",
+"Fire Punch",
+"Extreme Speed / Roost",
+"Dragon Dance"
+],
+"hab": "Multiscale",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Dragonite",
+"item": "Choice Band",
+"golpes": [
+"Dragon Claw",
+"Fire Punch",
+"Extreme Speed",
+"Superpower"
+],
+"hab": "Multiscale",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Dragonite",
+"item": "Dragon Gem / Life Orb / White Herb",
+"golpes": [
+"Draco Meteor",
+"Flamethrower",
+"Extreme Speed",
+"Superpower"
+],
+"hab": "Multiscale",
+"evs": "6 Atk / 252 SpA / 252 Spe",
+"nat": "Rash"
+},
+{
+"nome": "Espeon",
+"item": "Leftovers",
+"golpes": [
+"Psychic",
+"Baton Pass / Calm Mind",
+"Wish",
+"Protect"
+],
+"hab": "Magic Bounce",
+"evs": "252 HP / 220 Def / 36 Spe",
+"nat": "Bold"
+},
+{
+"nome": "Espeon",
+"item": "Light Clay",
+"golpes": [
+"Psychic",
+"Baton Pass",
+"Reflect",
+"Light Screen"
+],
+"hab": "Magic Bounce",
+"evs": "252 HP / 6 SpD / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Espeon",
+"item": "Choice Specs / Choice Scarf",
+"golpes": [
+"Psychic / Psyshock",
+"Hidden Power Fire / Hidden Power Fight",
+"Signal Beam / Shadow Ball / Grass Knot",
+"Trick"
+],
+"hab": "Magic Bounce",
+"evs": "252 SpA / 6 SpD / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Scizor",
+"item": "Choice Band",
+"golpes": [
+"Bullet Punch",
+"U-turn",
+"Close Combat",
+"Pursuit"
+],
+"hab": "Technician",
+"evs": "6 HP / 252 Atk / 252 Spe or 236 HP / 252 Atk / 20 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Scizor",
+"item": "Life Orb / Leftovers",
+"golpes": [
+"Bullet Punch",
+"Bug Bite / Psycho Cut",
+"Close Combat",
+"Swords Dance"
+],
+"hab": "Technician",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Scizor",
+"item": "Leftovers",
+"golpes": [
+"Bullet Punch",
+"Acrobatics / Thief",
+"Roost",
+"Swords Dance"
+],
+"hab": "Technician",
+"evs": "236 HP / 252 Atk / 20 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Skarmory",
+"item": "Leftovers / Rocky Helmet",
+"golpes": [
+"Brave Bird",
+"Roost",
+"Whirlwind / Counter",
+"Stealth Rock / Spikes / Defog"
+],
+"hab": "Sturdy",
+"evs": "252 HP / 252 Def / 6 SpD",
+"nat": "Impish"
+},
+{
+"nome": "Skarmory",
+"item": "Custap Berry / Mental Herb",
+"golpes": [
+"Brave Bird",
+"Taunt",
+"Spikes",
+"Stealth Rock"
+],
+"hab": "Sturdy",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Kingdra",
+"item": "Choice Specs / Life Orb",
+"golpes": [
+"Surf",
+"Hurricane / Hydro Pump",
+"Dragon Pulse",
+"Draco Meteor"
+],
+"hab": "Swift Swim",
+"evs": "6 HP / 252 SpA / 252 Spe",
+"nat": "Modest"
+},
+{
+"nome": "Porygon2",
+"item": "Eviolite",
+"golpes": [
+"Discharge / Tri Attack",
+"Ice Beam",
+"Toxic / Teleport",
+"Recover"
+],
+"hab": "Trace",
+"evs": "252 HP / 6 Def / 252 SpD or 252 HP / 252 Def / 6 SpD",
+"nat": "Calm / Bold"
+},
+{
+"nome": "Suicune",
+"item": "Leftovers",
+"golpes": [
+"Scald",
+"Protect / Ice Beam",
+"Substitute",
+"Calm Mind"
+],
+"hab": "Pressure",
+"evs": "252 HP / 6 SpD / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Suicune",
+"item": "Leftovers",
+"golpes": [
+"Scald",
+"Roar",
+"Calm Mind",
+"Rest"
+],
+"hab": "Pressure",
+"evs": "252 HP / 252 Def / 6 Spe",
+"nat": "Bold"
+},
+{
+"nome": "Tyranitar",
+"item": "Assault Vest",
+"golpes": [
+"Stone Edge",
+"Crunch",
+"Ice Punch / Superpower",
+"Pursuit"
+],
+"hab": "Sand Stream",
+"evs": "132 HP / 220 Atk / 156 SpD or 252 HP / 6 Atk / 252 SpD",
+"nat": "Adamant / Careful"
+},
+{
+"nome": "Tyranitar",
+"item": "Choice Band",
+"golpes": [
+"Stone Edge",
+"Crunch",
+"Ice Punch / Superpower",
+"Pursuit"
+],
+"hab": "Sand Stream",
+"evs": "252 Atk / 6 SpD / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Tyranitar",
+"item": "Choice Scarf",
+"golpes": [
+"Stone Edge",
+"Crunch",
+"Ice Punch / Superpower",
+"Pursuit"
+],
+"hab": "Sand Stream",
+"evs": "252 Atk / 6 SpD / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Pelipper",
+"item": "Damp Rock",
+"golpes": [
+"Scald",
+"Hurricane / Defog",
+"Roost",
+"U-turn"
+],
+"hab": "Drizzle",
+"evs": "252 HP / 252 Def / 6 SpD",
+"nat": "Bold"
+},
+{
+"nome": "Pelipper",
+"item": "Choice Scarf",
+"golpes": [
+"Surf",
+"Hurricane",
+"Ice Beam",
+"U-turn"
+],
+"hab": "Drizzle",
+"evs": "252 SpA / 6 SpD / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Breloom",
+"item": "Focus Sash / Life Orb",
+"golpes": [
+"Mach Punch",
+"Bullet Seed",
+"Zen Headbutt / Rock Tomb",
+"Spore / Swords Dance"
+],
+"hab": "Technician",
+"evs": "252 Atk / 6 SpD / 252 Spe",
+"nat": "Adamant / Jolly"
+},
+{
+"nome": "Breloom",
+"item": "Choice Band",
+"golpes": [
+"Close Combat",
+"Mach Punch",
+"Zen Headbutt / Rock Tomb",
+"Bullet Seed"
+],
+"hab": "Technician",
+"evs": "252 Atk / 6 SpD / 252 Spe",
+"nat": "Adamant / Jolly"
+},
+{
+"nome": "Torkoal",
+"item": "Heat Rock / Eject Button",
+"golpes": [
+"Lava Plume",
+"Explosion / Toxic / Will-O-Wisp",
+"Rapid Spin",
+"Stealth Rock"
+],
+"hab": "Drought",
+"evs": "252 HP / 252 Def / 6 SpD",
+"nat": "Relaxed"
+},
+{
+"nome": "Crawdaunt",
+"item": "Choice Band",
+"golpes": [
+"Crabhammer",
+"Crunch",
+"Aqua Jet",
+"Close Combat"
+],
+"hab": "Adaptability",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Crawdaunt",
+"item": "Life Orb",
+"golpes": [
+"Crabhammer",
+"Crunch",
+"Aqua Jet",
+"Swords Dance"
+],
+"hab": "Adaptability",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Metagross",
+"item": "Rocky Helmet / Leftovers",
+"golpes": [
+"Zen Headbutt / Thunder Punch / Toxic",
+"Ice Punch",
+"Bullet Punch / Earthquake / Hammer Arm",
+"Stealth Rock"
+],
+"hab": "Clear Body",
+"evs": "252 HP / 252 Atk / 6 SpD or 252 HP / 252 Def / 6 Atk",
+"nat": "Adamant / Impish"
+},
+{
+"nome": "Metagross",
+"item": "Shuca Berry / Custap Berry",
+"golpes": [
+"Zen Headbutt / Heavy Slam",
+"Ice Punch / Earthquake",
+"Explosion",
+"Stealth Rock"
+],
+"hab": "Clear Body",
+"evs": "6 HP / 252 Atk / 252 Spe or 252 HP / 252 Atk / 6 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Metagross",
+"item": "Choice Band / Choice Scarf",
+"golpes": [
+"Zen Headbutt",
+"Heavy Slam",
+"Ice Punch",
+"Trick / Earthquake / Hammer Arm"
+],
+"hab": "Clear Body",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Infernape",
+"item": "Choice Scarf / Choice Band",
+"golpes": [
+"Close Combat",
+"Flare Blitz",
+"Stone Edge / Thunder Punch / Mach Punch",
+"U-turn / Switcheroo"
+],
+"hab": "Blaze / Iron Fist",
+"evs": "252 Atk / 6 SpD / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Infernape",
+"item": "Life Orb",
+"golpes": [
+"Close Combat",
+"Overheat",
+"Vacuum Wave / Thunder Punch",
+"Hidden Power Ice"
+],
+"hab": "Blaze",
+"evs": "92 Atk / 164 SpA / 252 Spe",
+"nat": "Naive"
+},
+{
+"nome": "Infernape",
+"item": "Focus Sash",
+"golpes": [
+"Close Combat",
+"Overheat",
+"Taunt",
+"Stealth Rock"
+],
+"hab": "Blaze",
+"evs": "6 Atk / 252 SpA / 252 Spe",
+"nat": "Naive"
+},
+{
+"nome": "Empoleon",
+"item": "Leftovers / Shuca Berry",
+"golpes": [
+"Scald",
+"Ice Beam / Toxic / Roar",
+"Roost",
+"Stealth Rock / Defog"
+],
+"hab": "Defiant",
+"evs": "252 HP / 6 Def / 252 SpD",
+"nat": "Calm"
+},
+{
+"nome": "Staraptor",
+"item": "Choice Band / Choice Scarf",
+"golpes": [
+"Brave Bird",
+"U-turn",
+"Double-Edge",
+"Close Combat"
+],
+"hab": "Reckless",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Gastrodon",
+"item": "Leftovers",
+"golpes": [
+"Scald",
+"Ice Beam / Earth Power",
+"Recover",
+"Stealth Rock / Spikes / Toxic"
+],
+"hab": "Storm Drain",
+"evs": "252 HP / 252 Def / 6 SpD",
+"nat": "Bold"
+},
+{
+"nome": "Gastrodon",
+"item": "Leftovers",
+"golpes": [
+"Scald",
+"Ice Beam / Earth Power",
+"Recover",
+"Stealth Rock / Spikes / Toxic"
+],
+"hab": "Storm Drain",
+"evs": "252 HP / 6 Def / 252 SpD",
+"nat": "Calm"
+},
+{
+"nome": "Bronzong",
+"item": "Mental Herb / Leftovers",
+"golpes": [
+"Explosion",
+"Earthquake / Night Shade",
+"Trick Room",
+"Stealth Rock"
+],
+"hab": "Levitate",
+"evs": "252 HP / 6 Def / 252 SpD or 252 HP / 252 Def / 6 SpD",
+"nat": "Sassy / Relaxed"
+},
+{
+"nome": "Bronzong",
+"item": "Leftovers",
+"golpes": [
+"Psywave",
+"Hidden Power Ice / Rest",
+"Toxic / Skill Swap",
+"Stealth Rock"
+],
+"hab": "Levitate",
+"evs": "252 HP / 252 Def / 6 SpD or 252 HP / 6 Def / 252 SpDef",
+"nat": "Bold / Calm"
+},
+{
+"nome": "Bronzong",
+"item": "Leftovers",
+"golpes": [
+"Future Sight",
+"Hidden Power Ice",
+"Toxic / Protect",
+"Stealth Rock"
+],
+"hab": "Levitate",
+"evs": "252 HP / 252 SpA / 6 Spe",
+"nat": "Modest"
+},
+{
+"nome": "Garchomp",
+"item": "Life Orb / Focus Sash",
+"golpes": [
+"Earthquake",
+"Draco Meteor",
+"Flamethrower / Fire Blast",
+"Stealth Rock"
+],
+"hab": "Rough Skin",
+"evs": "6 Atk / 252 SpA / 252 Spe",
+"nat": "Naive"
+},
+{
+"nome": "Garchomp",
+"item": "Choice Scarf / Choice Band",
+"golpes": [
+"Earthquake",
+"Dragon Claw / Dual Chop",
+"Stone Edge / Rock Slide",
+"Fire Fang / Aqua Tail"
+],
+"hab": "Rough Skin",
+"evs": "252 Atk / 6 SpD / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Garchomp",
+"item": "Rocky Helmet / Leftovers",
+"golpes": [
+"Earthquake",
+"Dragon Tail / Dragon Claw",
+"Toxic / Endure / Fire Blast",
+"Stealth Rock"
+],
+"hab": "Rough Skin",
+"evs": "252 HP / 244 Def / 12 Spe",
+"nat": "Impish"
+},
+{
+"nome": "Garchomp",
+"item": "Dragon Gem / Lum Berry",
+"golpes": [
+"Earthquake",
+"Dragon Rush",
+"Fire Blast",
+"Hone Claws"
+],
+"hab": "Rough Skin",
+"evs": "252 Atk / 6 SpA / 252 Spe",
+"nat": "Jolly / Naive"
+},
+{
+"nome": "Lucario",
+"item": "Life Orb / Focus Sash",
+"golpes": [
+"Close Combat",
+"Ice Punch / Meteor Mash",
+"Extreme Speed",
+"Swords Dance"
+],
+"hab": "Inner Focus",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant / Jolly"
+},
+{
+"nome": "Lucario",
+"item": "Life Orb / Focus Sash",
+"golpes": [
+"Aura Sphere",
+"Flash Cannon / Dark Pulse",
+"Vacuum Wave",
+"Nasty Plot"
+],
+"hab": "Steadfast",
+"evs": "6 HP / 252 SpA / 252 Spe",
+"nat": "Modest / Timid"
+},
+{
+"nome": "Weavile",
+"item": "Choice Band / Life Orb",
+"golpes": [
+"Icicle Spear",
+"Night Slash",
+"Ice Shard / Low Kick",
+"Pursuit"
+],
+"hab": "Pressure",
+"evs": "252 Atk / 6 SpD / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Weavile",
+"item": "Dark Gem / Focus Sash",
+"golpes": [
+"Icicle Spear",
+"Night Slash",
+"Low Kick / Ice Shard",
+"Swords Dance"
+],
+"hab": "Pickpocket",
+"evs": "252 Atk / 6 SpD / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Magnezone",
+"item": "Choice Scarf",
+"golpes": [
+"Volt Switch",
+"Thunderbolt",
+"Hidden Power Fire",
+"Flash Cannon"
+],
+"hab": "Magnet Pull",
+"evs": "6 HP / 252 SpA / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Magnezone",
+"item": "Leftovers",
+"golpes": [
+"Charge Beam",
+"Flash Cannon",
+"Substitute",
+"Agility"
+],
+"hab": "Magnet Pull",
+"evs": "6 HP / 252 SpA / 252 Spe",
+"nat": "Modest"
+},
+{
+"nome": "Togekiss",
+"item": "Leftovers",
+"golpes": [
+"Air Slash",
+"Roost / Soft-Boiled",
+"Heal Bell / Thunder Wave",
+"Calm Mind / Nasty Plot"
+],
+"hab": "Serene Grace",
+"evs": "252 HP / 6 SpD / 252 Spe or 252 HP / 252 Def / 6 Spe",
+"nat": "Timid / Bold"
+},
+{
+"nome": "Togekiss",
+"item": "Choice Scarf",
+"golpes": [
+"Air Slash",
+"Aura Sphere",
+"Flamethrower / Tri Attack",
+"Trick"
+],
+"hab": "Serene Grace",
+"evs": "6 HP / 252 SpA / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Gliscor",
+"item": "Toxic Orb",
+"golpes": [
+"Earthquake",
+"U-turn / Toxic / Ice Fang",
+"Roost",
+"Stealth Rock / Spikes / Defog"
+],
+"hab": "Poison Heal",
+"evs": "204 HP / 244 Def / 60 Spe or 204 HP / 244 SpDef / 60 Spe",
+"nat": "Impish / Careful"
+},
+{
+"nome": "Gliscor",
+"item": "Toxic Orb",
+"golpes": [
+"Earthquake",
+"Facade",
+"Protect / Roost",
+"Swords Dance"
+],
+"hab": "Poison Heal",
+"evs": "204 HP / 244 SpD / 60 Spe",
+"nat": "Careful"
+},
+{
+"nome": "Gliscor",
+"item": "Toxic Orb",
+"golpes": [
+"Earthquake",
+"Toxic",
+"Substitute / Taunt",
+"Protect"
+],
+"hab": "Poison Heal",
+"evs": "204 HP / 52 SpD / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Mamoswine",
+"item": "Focus Sash",
+"golpes": [
+"Earthquake",
+"Icicle Spear / Icicle Crash",
+"Ice Shard / Endeavor",
+"Stealth Rock"
+],
+"hab": "Thick Fat",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant / Jolly"
+},
+{
+"nome": "Mamoswine",
+"item": "Choice Band / Life Orb / Assault Vest",
+"golpes": [
+"Earthquake",
+"Icicle Crash / Icicle Spear",
+"Ice Shard",
+"Superpower / Smack Down"
+],
+"hab": "Thick Fat",
+"evs": "252 Atk / 6 SpD / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Mamoswine",
+"item": "Leftovers",
+"golpes": [
+"Earthquake",
+"Icicle Crash / Smack Down",
+"Ice Shard",
+"Substitute"
+],
+"hab": "Thick Fat",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Gallade",
+"item": "Life Orb / Lum Berry",
+"golpes": [
+"Sacred Sword",
+"Psycho Cut",
+"Ice Punch / Leaf Blade / Shadow Snake",
+"Swords Dance"
+],
+"hab": "Sharpness",
+"evs": "252 Atk / 6 Def / 252 Spe",
+"nat": "Adamant / Jolly"
+},
+{
+"nome": "Gallade",
+"item": "Choice Scarf / Choice Band",
+"golpes": [
+"Sacred Sword",
+"Psycho Cut",
+"Ice Punch / Leaf Blade/ Night Slash",
+"Trick"
+],
+"hab": "Sharpness",
+"evs": "252 Atk / 6 Def / 252 Spe",
+"nat": "Adamant / Jolly"
+},
+{
+"nome": "Gallade",
+"item": "Assault Vest",
+"golpes": [
+"Sacred Sword",
+"Psycho Cut",
+"Ice Punch",
+"Leaf Blade / Night Slash / Shadow Sneak"
+],
+"hab": "Sharpness",
+"evs": "252 Atk / 6 SpD / 252 Spe",
+"nat": "Adamant / Jolly"
+},
+{
+"nome": "Rotom-Wash",
+"item": "Leftovers",
+"golpes": [
+"Volt Switch",
+"Hydro Pump",
+"Will-O-Wisp / Pain Split",
+"Defog"
+],
+"hab": "Levitate",
+"evs": "252 HP / 164 Def / 92 Spe or 252 HP / 164 SpD / 92 Spe",
+"nat": "Bold / Calm"
+},
+{
+"nome": "Rotom-Wash",
+"item": "Choice Scarf",
+"golpes": [
+"Volt Switch",
+"Hydro Pump",
+"Defog",
+"Trick"
+],
+"hab": "Levitate",
+"evs": "252 HP / 6 SpA / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Serperior",
+"item": "Leftovers",
+"golpes": [
+"Leaf Storm",
+"Hidden Power Fire / Rock",
+"Dragon Pulse",
+"Glare / Substitute / Taunt"
+],
+"hab": "Contrary",
+"evs": "252 SpA / 6 SpD / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Serperior",
+"item": "Assault Vest / Life Orb",
+"golpes": [
+"Leaf Storm",
+"Hidden Power Fire / Rock",
+"Dragon Pulse",
+"Giga Drain"
+],
+"hab": "Contrary",
+"evs": "252 SpA / 6 SpD / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Serperior",
+"item": "Leftovers",
+"golpes": [
+"Leaf Storm",
+"Glare / Hidden Power Fire",
+"Synthesis",
+"Defog"
+],
+"hab": "Contrary",
+"evs": "252 HP / 244 Def / 12 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Excadrill",
+"item": "Focus Sash",
+"golpes": [
+"Earthquake",
+"Rock Slide / Rock Tomb / Toxic",
+"Rapid Spin",
+"Stealth Rock"
+],
+"hab": "Mold Breaker",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Excadrill",
+"item": "Focus Sash / Life Orb",
+"golpes": [
+"Earthquake",
+"Rock Slide",
+"Iron Head / Rapid Spin",
+"Swords Dance"
+],
+"hab": "Mold Breaker",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Excadrill",
+"item": "Life Orb",
+"golpes": [
+"Earthquake",
+"Rock Slide",
+"Iron Head / Rapid Spin",
+"Swords Dance"
+],
+"hab": "Sand Rush",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Conkeldurr",
+"item": "Flame Orb",
+"golpes": [
+"Close Combat / Drain Punch",
+"Mach Punch",
+"Ice Punch",
+"Thunder Punch / Earthquake / Facade"
+],
+"hab": "Guts",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Conkeldurr",
+"item": "Life Orb",
+"golpes": [
+"Close Combat",
+"Mach Punch",
+"Ice Punch",
+"Thunder Punch / Earthquake"
+],
+"hab": "Sheer Force",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Conkeldurr",
+"item": "Leftovers",
+"golpes": [
+"Drain Punch",
+"Mach Punch",
+"Rock Blast / Ice Punch",
+"Bulk Up"
+],
+"hab": "Guts",
+"evs": "252 HP / 6 Def / 252 SpD",
+"nat": "Careful"
+},
+{
+"nome": "Darmanitan",
+"item": "Choice Scarf / Choice Band",
+"golpes": [
+"Flare Blitz",
+"U-turn",
+"Rock Slide",
+"Trick / Superpower"
+],
+"hab": "Sheer Force",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant / Jolly"
+},
+{
+"nome": "Reuniclus",
+"item": "Leftovers / Rocky Helmet",
+"golpes": [
+"Psyshock / Psychic",
+"Focus Blast",
+"Calm Mind",
+"Recover"
+],
+"hab": "Magic Guard",
+"evs": "252 HP / 252 Def / 6 SpD",
+"nat": "Bold"
+},
+{
+"nome": "Reuniclus",
+"item": "Rocky Helmet",
+"golpes": [
+"Stored Power",
+"Recover",
+"Calm Mind",
+"Acid Armor"
+],
+"hab": "Magic Guard",
+"evs": "252 HP / 252 Def / 6 SpD",
+"nat": "Bold"
+},
+{
+"nome": "Reuniclus",
+"item": "Life Orb",
+"golpes": [
+"Psyshock",
+"Focus Blast",
+"Shadow Ball",
+"Trick Room"
+],
+"hab": "Magic Guard",
+"evs": "252 HP / 6 Def / 252 SpA",
+"nat": "Quiet"
+},
+{
+"nome": "Amoonguss",
+"item": "Rocky Helmet",
+"golpes": [
+"Giga Drain",
+"Sludge Bomb / Clear Smog",
+"Spore / Synthesis",
+"Foul Play / Hidden Power Fire"
+],
+"hab": "Regenerator",
+"evs": "236 HP / 252 Def / 20 SpD",
+"nat": "Bold"
+},
+{
+"nome": "Amoonguss",
+"item": "Black Sludge",
+"golpes": [
+"Giga Drain",
+"Sludge Bomb / Clear Smog",
+"Spore / Synthesis",
+"Foul Play / Hidden Power Fire"
+],
+"hab": "Regenerator",
+"evs": "236 HP / 20 Def / 252 SpD",
+"nat": "Calm"
+},
+{
+"nome": "Amoonguss",
+"item": "Assault Vest",
+"golpes": [
+"Giga Drain",
+"Sludge Bomb / Clear Smog",
+"Foul Play / Hidden Power Fire",
+"Clear Smog"
+],
+"hab": "Regenerator",
+"evs": "236 HP / 116 Def / 156 SpD",
+"nat": "Calm"
+},
+{
+"nome": "Jellicent",
+"item": "Leftovers",
+"golpes": [
+"Scald",
+"Ice Beam / Toxic",
+"Taunt / Will-O-Wisp",
+"Recover"
+],
+"hab": "Cursed Body",
+"evs": "252 HP / 252 Def / 6 SpD",
+"nat": "Bold"
+},
+{
+"nome": "Ferrothorn",
+"item": "Leftovers",
+"golpes": [
+"Power Whip",
+"Gyro Ball / Thunder Wave",
+"Leech Seed",
+"Stealth Rock / Spikes"
+],
+"hab": "Iron Barbs",
+"evs": "252 HP / 252 Def / 6 SpD or 252 HP / 6 Def / 252 SpD",
+"nat": "Relaxed / Sassy"
+},
+{
+"nome": "Ferrothorn",
+"item": "Custap Berry",
+"golpes": [
+"Power Whip",
+"Gyro Ball",
+"Explosion",
+"Stealth Rock"
+],
+"hab": "Iron Barbs",
+"evs": "252 HP / 252 Atk / 6 SpD",
+"nat": "Brave"
+},
+{
+"nome": "Chandelure",
+"item": "Choice Scarf / Choice Specs",
+"golpes": [
+"Shadow Ball",
+"Flamethrower",
+"Hidden Power Ice / Fight",
+"Trick / Energyball"
+],
+"hab": "Infiltrator / Flash Fire",
+"evs": "252 SpA / 6 SpD / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Chandelure",
+"item": "Leftovers",
+"golpes": [
+"Shadow Ball",
+"Flamethrower",
+"Calm Mind",
+"Substitute"
+],
+"hab": "Flash Fire / Infiltrator",
+"evs": "252 SpA / 6 SpD / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Haxorus",
+"item": "Life Orb / Leftovers",
+"golpes": [
+"Dragon Claw",
+"Close Combat",
+"Earthquake",
+"Dragon Dance"
+],
+"hab": "Mold Breaker",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Haxorus",
+"item": "Choice Band / Choice Scarf",
+"golpes": [
+"Dragon Claw",
+"Close Combat",
+"Earthquake",
+"Rock Slide / Aqua Tail"
+],
+"hab": "Mold Breaker",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Mienshao",
+"item": "Assault Vest",
+"golpes": [
+"Close Combat",
+"U-turn",
+"Rock Slide / Rock Tomb",
+"Knock Off"
+],
+"hab": "Regenerator",
+"evs": "100 HP / 156 SpD / 252 Spe or 244 HP / 244 SpD / 20 Spe",
+"nat": "Jolly / Careful"
+},
+{
+"nome": "Mienshao",
+"item": "Life Orb / Choice Scarf",
+"golpes": [
+"Close Combat",
+"U-turn",
+"Stone Edge",
+"Fake Out / Hidden Power Ice / Knock Off"
+],
+"hab": "Regenerator",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Jolly / Naive"
+},
+{
+"nome": "Hydreigon",
+"item": "Leftovers / Haban Berry",
+"golpes": [
+"Dragon Pulse",
+"Focus Blast / Flamethrower",
+"Substitute / Taunt",
+"Nasty Plot"
+],
+"hab": "Levitate",
+"evs": "252 SpA / 6 SpD / 252 Spe",
+"nat": "Timid / Modest"
+},
+{
+"nome": "Hydreigon",
+"item": "Choice Scarf / Choice Specs",
+"golpes": [
+"Dragon Pulse",
+"Flamethrower",
+"Dark Pulse / Focus Blast",
+"U-turn"
+],
+"hab": "Levitate",
+"evs": "252 SpA / 6 SpD / 252 Spe",
+"nat": "Timid / Modest"
+},
+{
+"nome": "Hydreigon",
+"item": "Haban Berry / Focus Sash",
+"golpes": [
+"Dragon Pulse",
+"Flamethrower",
+"Roost / Taunt",
+"Stealth Rock"
+],
+"hab": "Levitate",
+"evs": "252 SpA / 6 SpD / 252 Spe",
+"nat": "Timid / Modest"
+},
+{
+"nome": "Volcarona",
+"item": "Leftovers / Life Orb",
+"golpes": [
+"Fiery Dance",
+"Bug Buzz",
+"Giga Drain / Hidden Power Ice",
+"Quiver Dance"
+],
+"hab": "Flame Body",
+"evs": "6 HP / 252 SpA / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Volcarona",
+"item": "Leftovers",
+"golpes": [
+"Flamethrower",
+"Bug Buzz / Safeguard",
+"Roost",
+"Quiver Dance"
+],
+"hab": "Flame Body",
+"evs": "244 HP / 244 Def / 20 Spe",
+"nat": "Bold"
+},
+{
+"nome": "Volcarona",
+"item": "Choice Specs",
+"golpes": [
+"Fiery Dance / Overheat",
+"Bug Buzz",
+"Hidden Power Ice / Psychic",
+"U-turn"
+],
+"hab": "Flame Body",
+"evs": "6 HP / 252 SpA / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Gengar",
+"item": "Focus Sash / Life Orb",
+"golpes": [
+"Shadow Ball",
+"Focus Blast",
+"Sludge Wave / Thunderbolt / Destiny Bond",
+"Nasty Plot"
+],
+"hab": "Cursed Body",
+"evs": "252 SpA / 6 SpD / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Chansey",
+"item": "Eviolite",
+"golpes": [
+"Seismic Toss / Psywave",
+"Teleport",
+"Soft-Boiled",
+"Wish"
+],
+"hab": "Natural Cure",
+"evs": "252 HP / 252 Def / 6 SpD",
+"nat": "Bold"
+},
+{
+"nome": "Chansey",
+"item": "Eviolite",
+"golpes": [
+"Seismic Toss / Psywave",
+"Soft-Boiled",
+"Toxic / Teleport",
+"Stealth Rock"
+],
+"hab": "Natural Cure",
+"evs": "252 HP / 252 Def / 6 SpD",
+"nat": "Bold"
+},
+{
+"nome": "Dragonite",
+"item": "Dragon Gem / Life Orb",
+"golpes": [
+"Draco Meteor",
+"Flamethrower",
+"Extreme Speed",
+"Superpower"
+],
+"hab": "Multiscale",
+"evs": "6 Atk / 252 SpA / 252 Spe",
+"nat": "Rash"
+},
+{
+"nome": "Espeon",
+"item": "Leftovers",
+"golpes": [
+"Psychic",
+"Baton Pass / Calm Mind",
+"Wish",
+"Protect"
+],
+"hab": "Magic Bounce",
+"evs": "252 HP / 252 Def / 6 Spe",
+"nat": "Bold"
+},
+{
+"nome": "Suicune",
+"item": "Leftovers",
+"golpes": [
+"Scald",
+"Protect / Ice Beam",
+"Substitute",
+"Calm Mind"
+],
+"hab": "Pressure",
+"evs": "252 HP / 156 Def / 100 Spe",
+"nat": "Bold"
+},
+{
+"nome": "Suicune",
+"item": "Leftovers",
+"golpes": [
+"Scald",
+"Roar",
+"Calm Mind",
+"Rest"
+],
+"hab": "Pressure",
+"evs": "252 HP / 252 Def / 6 Spe",
+"nat": "Bold"
+},
+{
+"nome": "Tyranitar",
+"item": "Choice Band",
+"golpes": [
+"Stone Edge",
+"Crunch",
+"Ice Punch / Superpower",
+"Pursuit"
+],
+"hab": "Sand Stream",
+"evs": "252 Atk / 6 SpD / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Pelipper",
+"item": "Damp Rock",
+"golpes": [
+"Scald",
+"Hurricane / Defog",
+"Roost",
+"U-turn"
+],
+"hab": "Drizzle",
+"evs": "252 HP / 252 Def / 6 Spe",
+"nat": "Bold"
+},
+{
+"nome": "Salamence",
+"item": "Rocky Helmet",
+"golpes": [
+"Draco Meteor",
+"Flamethrower",
+"Roost",
+"Defog"
+],
+"hab": "Intimidate",
+"evs": "252 HP / 236 Def / 20 Spe",
+"nat": "Bold"
+},
+{
+"nome": "Garchomp",
+"item": "Rocky Helmet / Leftovers",
+"golpes": [
+"Earthquake",
+"Dragon Tail / Dragon Claw",
+"Toxic / Endure",
+"Stealth Rock"
+],
+"hab": "Rough Skin",
+"evs": "252 HP / 244 Def / 12 Spe",
+"nat": "Impish"
+},
+{
+"nome": "Conkeldurr",
+"item": "Flame Orb",
+"golpes": [
+"Close Combat / Drain Punch",
+"Mach Punch",
+"Ice Punch",
+"Thunder Punch / Earthquake / Facade"
+],
+"hab": "Guts",
+"evs": "6 HP / 252 Atk / 252 Spe or 252 HP / 252 Atk / 6 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Mienshao",
+"item": "Assault Vest",
+"golpes": [
+"Close Combat",
+"U-turn",
+"Rock Slide / Rock Tomb",
+"Knock Off"
+],
+"hab": "Regenerator",
+"evs": "100 HP / 156 SpD / 252 Spe or 244 HP / 244 SpD / 20 Spe",
+"nat": "Jolly / Careful"
+}
+],
+"UU": [
+{
+"nome": "Venusaur",
+"item": "Life Orb",
+"golpes": [
+"Giga Drain",
+"Sludge Bomb",
+"Weather Ball",
+"Growth"
+],
+"hab": "Chlorophyll",
+"evs": "6 HP / 252 SpA / 252 Spe",
+"nat": "Modest"
+},
+{
+"nome": "Venusaur",
+"item": "Black Sludge",
+"golpes": [
+"Giga Drain",
+"Sludge Bomb",
+"Sleep Powder / Knock Off",
+"Leech Seed / Synthesis"
+],
+"hab": "Overgrow",
+"evs": "252 HP / 196 Def / 60 Spe or 252 HP / 196 SpD / 60 Spe",
+"nat": "Bold / Calm"
+},
+{
+"nome": "Nidoking",
+"item": "Life Orb / Focus Sash",
+"golpes": [
+"Sludge Wave",
+"Earth Power",
+"Ice Beam",
+"Stealth Rock / Flamethrower / Focus Blast"
+],
+"hab": "Sheer Force",
+"evs": "6 HP / 252 SpA / 252 Spe",
+"nat": "Timid / Modest"
+},
+{
+"nome": "Nidoking",
+"item": "Choice Scarf",
+"golpes": [
+"Earth Power",
+"Sludge Wave",
+"Ice Beam",
+"Flamethrower / Thunderbolt"
+],
+"hab": "Sheer Force",
+"evs": "6 HP / 252 SpA / 252 Spe",
+"nat": "Timid / Modest"
+},
+{
+"nome": "Clefable",
+"item": "Leftovers",
+"golpes": [
+"Psywave /Seismic Toss",
+"Wish",
+"Protect / Soft-Boiled",
+"Heal Bell / Stealth Rock"
+],
+"hab": "Unaware",
+"evs": "252 HP / 6 Def / 252 SpD",
+"nat": "Calm"
+},
+{
+"nome": "Clefable",
+"item": "Leftovers",
+"golpes": [
+"Stored Power",
+"Charge Beam",
+"Soft-Boiled",
+"Cosmic Power"
+],
+"hab": "Unaware / Magic Guard",
+"evs": "252 HP / 252 Def / 6 Spe",
+"nat": "Bold"
+},
+{
+"nome": "Clefable",
+"item": "Life Orb",
+"golpes": [
+"Hyper Voice",
+"Flamethrower / Thunderbolt / Ice Beam",
+"Soft-Boiled",
+"Calm Mind / Stealth Rock"
+],
+"hab": "Magic Guard",
+"evs": "252 HP / 252 SpA / 6 Spe",
+"nat": "Modest"
+},
+{
+"nome": "Ninetales",
+"item": "Heat Rock",
+"golpes": [
+"Flamethrower / Fire Blast",
+"Energy Ball / Solar Beam",
+"Psyshock / Sunny Day / Healing Wish",
+"Nasty Plot"
+],
+"hab": "Drought",
+"evs": "6 HP / 252 SpA / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Ninetales",
+"item": "Heat Rock",
+"golpes": [
+"Flamethrower",
+"Will-O-Wisp",
+"Pain Split / Rest",
+"Healing Wish / Memento / Sunny Day"
+],
+"hab": "Drought",
+"evs": "252 HP / 236 Def / 20 Spe",
+"nat": "Bold"
+},
+{
+"nome": "Venomoth",
+"item": "Black Sludge",
+"golpes": [
+"Bug Buzz",
+"Psychic / Disable",
+"Sleep Powder / Substitute",
+"Quiver Dance"
+],
+"hab": "Tinted Lens",
+"evs": "252 SpA / 6 SpD / 252 Spe",
+"nat": "Timid / Modest"
+},
+{
+"nome": "Venomoth",
+"item": "Black Sludge",
+"golpes": [
+"Bug Buzz",
+"Psychic / Substitute",
+"Roost",
+"Quiver Dance"
+],
+"hab": "Tinted Lens",
+"evs": "252 HP / 244 Def / 12 Spe",
+"nat": "Bold"
+},
+{
+"nome": "Arcanine",
+"item": "Choice Band / Choice Scarf",
+"golpes": [
+"Flare Blitz",
+"Extreme Speed",
+"Close Combat",
+"Wild Charge"
+],
+"hab": "Intimidate",
+"evs": "252 Atk / 6 SpD / 252 Spe",
+"nat": "Jolly / Adamant"
+},
+{
+"nome": "Arcanine",
+"item": "Rocky Helmet",
+"golpes": [
+"Flamethrower / Flare Blitz",
+"Morning Sun",
+"Teleport",
+"Toxic / Will-O-Wisp"
+],
+"hab": "Intimidate",
+"evs": "252 HP / 196 Def / 60 Spe",
+"nat": "Bold / Impish"
+},
+{
+"nome": "Poliwrath",
+"item": "Choice Scarf / Choice Band",
+"golpes": [
+"Close Combat",
+"Waterfall",
+"Ice Punch",
+"Earthquake"
+],
+"hab": "Water Absorb / Swift Swim",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Jolly / Adamant"
+},
+{
+"nome": "Poliwrath",
+"item": "Sitrus Berry",
+"golpes": [
+"Drain Punch",
+"Waterfall",
+"Belly Drum",
+"Ice Punch / Earthquake"
+],
+"hab": "Swift Swim",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Poliwrath",
+"item": "Leftovers",
+"golpes": [
+"Scald",
+"Circle Throw / Drain Punch",
+"Rest / Refresh",
+"Sleep Talk / Ice Beam / Vacuum Wave / Toxic"
+],
+"hab": "Water Absorb",
+"evs": "252 HP / 252 Def / 6 SpD",
+"nat": "Relaxed"
+},
+{
+"nome": "Machamp",
+"item": "Flame Orb",
+"golpes": [
+"Close Combat / Drain Punch",
+"Mach Punch",
+"Ice Punch / Stone Edge",
+"Thunder Punch / Bulk Up"
+],
+"hab": "Guts",
+"evs": "6 HP / 252 Atk / 252 Spe or 252 HP / 252 Atk / 6 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Machamp",
+"item": "Assault Vest",
+"golpes": [
+"Drain Punch / Dynamic Punch",
+"Mach Punch",
+"Ice Punch/ Stone Edge / Thunder Punch",
+"Knock Off"
+],
+"hab": "Guts / No Guard",
+"evs": "252 HP / 252 Atk / 6 SpD",
+"nat": "Adamant"
+},
+{
+"nome": "Tentacruel",
+"item": "Black Sludge",
+"golpes": [
+"Scald",
+"Toxic Spikes / Ice Beam",
+"Rapid Spin",
+"Knock Off / Toxic / Haze / Mirror Coat"
+],
+"hab": "Liquid Ooze",
+"evs": "252 HP / 236 Def / 20 Spe or 252 HP / 236 SpD / 20 Spe",
+"nat": "Bold / Calm"
+},
+{
+"nome": "Tentacruel",
+"item": "Assault Vest / Life Orb",
+"golpes": [
+"Hydro Pump / Scald",
+"Giga Drain / Sludge Bomb",
+"Ice Beam",
+"Rapid Spin"
+],
+"hab": "Liquid Ooze",
+"evs": "252 SpA / 6 SpD / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Golem",
+"item": "Custap Berry",
+"golpes": [
+"Earthquake",
+"Rock Blast / Stone Edge",
+"Rapid Spin",
+"Stealth Rock"
+],
+"hab": "Sturdy",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Magneton",
+"item": "Choice Specs / Choice Scarf",
+"golpes": [
+"Volt Switch",
+"Thunderbolt",
+"Hidden Power Grass / Ice",
+"Flash Cannon"
+],
+"hab": "Magnet Pull / Analytic",
+"evs": "6 HP / 252 SpA / 252 Spe",
+"nat": "Timid / Modest"
+},
+{
+"nome": "Magneton",
+"item": "Eviolite",
+"golpes": [
+"Volt Switch",
+"Thunderbolt",
+"Hidden Power Grass / Ice",
+"Flash Cannon"
+],
+"hab": "Magnet Pull / Analytic",
+"evs": "252 HP / 252 SpA / 6 SpD or 6 HP / 252 SpA / 252 Spe",
+"nat": "Modest / Timid"
+},
+{
+"nome": "Cloyster",
+"item": "Focus Sash",
+"golpes": [
+"Icicle Spear",
+"Ice Shard / Drill Run",
+"Rock Blast",
+"Shell Smash"
+],
+"hab": "Skill Link",
+"evs": "252 Atk / 6 SpD / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Cloyster",
+"item": "Choice Band / Choice Scarf",
+"golpes": [
+"Icicle Spear",
+"Ice Shard",
+"Rock Blast",
+"Drill Run / Spikes / Toxic Spikes"
+],
+"hab": "Skill Link",
+"evs": "252 Atk / 6 SpD / 252 Spe",
+"nat": "Adamant / Jolly"
+},
+{
+"nome": "Cloyster",
+"item": "Focus Sash",
+"golpes": [
+"Icicle Spear",
+"Rapid Spin",
+"Spikes",
+"Shell Smash / Rock Blast"
+],
+"hab": "Skill Link",
+"evs": "252 Atk / 6 SpD / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Jolteon",
+"item": "Choice Specs / Life Orb / Expert Belt",
+"golpes": [
+"Volt Switch",
+"Thunderbolt",
+"Hidden Power Grass / Ice",
+"Baton Pass / Shadow Ball"
+],
+"hab": "Volt Absorb",
+"evs": "6 HP / 252 SpA / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Jolteon",
+"item": "Leftovers",
+"golpes": [
+"Thunderbolt",
+"Hidden Power Grass / Ice",
+"Substitute",
+"Calm Mind / Baton Pass"
+],
+"hab": "Volt Absorb",
+"evs": "6 HP / 252 SpA / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Jolteon",
+"item": "Flame Orb",
+"golpes": [
+"Volt Switch",
+"Thunder / Thunderbolt",
+"Hidden Power Grass / Ice",
+"Weather Ball"
+],
+"hab": "Quick Feet",
+"evs": "6 HP / 252 SpA / 252 Spe",
+"nat": "Modest"
+},
+{
+"nome": "Snorlax",
+"item": "Leftovers",
+"golpes": [
+"Body Slam",
+"Heat Crash / Sleep Talk",
+"Rest",
+"Curse"
+],
+"hab": "Thick Fat",
+"evs": "144 HP / 188 Def / 176 SpD",
+"nat": "Careful"
+},
+{
+"nome": "Snorlax",
+"item": "Leftovers",
+"golpes": [
+"Body Slam",
+"Heat Crash / Sleep Talk",
+"Rest",
+"Curse"
+],
+"hab": "Thick Fat",
+"evs": "76 HP / 252 Def / 180 SpD",
+"nat": "Impish"
+},
+{
+"nome": "Snorlax",
+"item": "Assault Vest / Choice Band",
+"golpes": [
+"Body Slam / Return",
+"Earthquake",
+"Heat Crash / Fire Punch",
+"Pursuit / Crunch / Superpower"
+],
+"hab": "Thick Fat",
+"evs": "252 Atk / 6 Def / 252 SpD",
+"nat": "Adamant"
+},
+{
+"nome": "Feraligatr",
+"item": "Life Orb",
+"golpes": [
+"Waterfall",
+"Ice Punch",
+"Earthquake / Crunch",
+"Dragon Dance"
+],
+"hab": "Sheer Force",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Feraligatr",
+"item": "Life Orb",
+"golpes": [
+"Waterfall",
+"Body Slam / Crunch / Ice Punch",
+"Aqua Jet",
+"Swords Dance"
+],
+"hab": "Sheer Force",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Feraligatr",
+"item": "Life Orb",
+"golpes": [
+"Waterfall",
+"Crunch",
+"Ice Punch",
+"Earthquake"
+],
+"hab": "Sheer Force",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Crobat",
+"item": "Black Sludge",
+"golpes": [
+"Brave Bird",
+"Roost",
+"Taunt",
+"Toxic / Super Fang / U-turn / Defog"
+],
+"hab": "Infiltrator",
+"evs": "252 HP / 156 Def / 100 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Crobat",
+"item": "Choice Band / Choice Scarf",
+"golpes": [
+"Brave Bird",
+"U-turn",
+"Cross Poison / Super Fang",
+"Pursuit / Quick Attack"
+],
+"hab": "Infiltrator",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Jolly / Adamant"
+},
+{
+"nome": "Xatu",
+"item": "Rocky Helmet / Leftovers",
+"golpes": [
+"Psychic / Future Sight",
+"Heat Wave / Toxic / Thunder Wave",
+"Roost",
+"Teleport / U-turn / Baton Pass"
+],
+"hab": "Magic Bounce",
+"evs": "252 HP / 252 Def / 6 Spe",
+"nat": "Bold"
+},
+{
+"nome": "Xatu",
+"item": "Light Clay",
+"golpes": [
+"Psychic",
+"Reflect",
+"Light Screen",
+"Teleport / U-turn / Baton Pass"
+],
+"hab": "Magic Bounce",
+"evs": "252 HP / 6 SpD / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Politoed",
+"item": "Damp Rock",
+"golpes": [
+"Scald",
+"Ice Beam / Earth Power",
+"Encore",
+"Toxic / Rest"
+],
+"hab": "Drizzle",
+"evs": "252 HP / 252 Def / 6 SpA",
+"nat": "Bold"
+},
+{
+"nome": "Politoed",
+"item": "Damp Rock / Choice Scarf / Choice Specs",
+"golpes": [
+"Hydro Pump",
+"Ice Beam",
+"Encore / Focus Blast",
+"Earth Power / Hidden Power Grass"
+],
+"hab": "Drizzle",
+"evs": "6 HP/ 252 SpA / 252 Spe",
+"nat": "Modest / Timid"
+},
+{
+"nome": "Umbreon",
+"item": "Leftovers",
+"golpes": [
+"Foul Play",
+"Wish",
+"Protect",
+"Heal Bell / Baton Pass / Toxic"
+],
+"hab": "Synchronize",
+"evs": "252 HP / 6 Def / 252 SpD or 252 HP / 252 Def / 6 SpD",
+"nat": "Calm / Bold"
+},
+{
+"nome": "Forretress",
+"item": "Leftovers / Rocky Helmet",
+"golpes": [
+"Volt Switch",
+"Rapid Spin",
+"Spikes / Giga Drain",
+"Stealth Rock / Giga Drain"
+],
+"hab": "Sturdy",
+"evs": "252 HP / 252 Def / 6 SpD",
+"nat": "Bold"
+},
+{
+"nome": "Forretress",
+"item": "Custap Berry",
+"golpes": [
+"Explosion",
+"Rapid Spin",
+"Spikes",
+"Stealth Rock"
+],
+"hab": "Sturdy",
+"evs": "252 HP / 252 Atk / 6 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Heracross",
+"item": "Flame Orb",
+"golpes": [
+"Close Combat",
+"Facade",
+"Night Slash / Stone Edge",
+"Swords Dance"
+],
+"hab": "Guts",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Jolly / Adamant"
+},
+{
+"nome": "Heracross",
+"item": "Choice Scarf",
+"golpes": [
+"Close Combat",
+"Stone Edge",
+"Megahorn",
+"Earthquake"
+],
+"hab": "Guts",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Jolly / Adamant"
+},
+{
+"nome": "Heracross",
+"item": "Leftovers",
+"golpes": [
+"Close Combat",
+"Rock Blast",
+"Earthquake",
+"Spikes"
+],
+"hab": "Guts",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant / Jolly"
+},
+{
+"nome": "Donphan",
+"item": "Custap Berry / Ground Gem",
+"golpes": [
+"Earthquake",
+"Head Smash / Seed Bomb / Ice Shard",
+"Rapid Spin",
+"Stealth Rock"
+],
+"hab": "Sturdy",
+"evs": "6 HP / 252 Atk / 252 Spe or 252 HP / 252 Atk / 6 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Donphan",
+"item": "Leftovers",
+"golpes": [
+"Earthquake",
+"Stone Edge / Ice Shard / Toxic",
+"Rapid Spin",
+"Stealth Rock"
+],
+"hab": "Sturdy",
+"evs": "252 HP / 252 Def / 6 Spe",
+"nat": "Impish"
+},
+{
+"nome": "Blaziken",
+"item": "Choice Scarf / Choice Band",
+"golpes": [
+"Close Combat",
+"Flare Blitz",
+"Stone Edge / Thunder Punch",
+"U-turn"
+],
+"hab": "Blaze",
+"evs": "252 Atk / 6 SpD / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Blaziken",
+"item": "Life Orb",
+"golpes": [
+"Close Combat",
+"Overheat / Fire Blast",
+"Vacuum Wave",
+"Hidden Power Ice / Grass"
+],
+"hab": "Blaze",
+"evs": "6 Atk / 252 SpA / 252 Spe",
+"nat": "Naive"
+},
+{
+"nome": "Blaziken",
+"item": "Choice Specs",
+"golpes": [
+"Aura Sphere",
+"Overheat / Fire Blast",
+"Vacuum Wave",
+"Hidden Power Ice / Grass"
+],
+"hab": "Blaze",
+"evs": "252 SpA / 4 SpD / 252 Spe",
+"nat": "Timid / Modest"
+},
+{
+"nome": "Swampert",
+"item": "Leftovers",
+"golpes": [
+"Earthquake",
+"Scald",
+"Ice Beam / Toxic",
+"Stealth Rock"
+],
+"hab": "Torrent",
+"evs": "252 HP / 6 Def / 252 SpD",
+"nat": "Sassy"
+},
+{
+"nome": "Swampert",
+"item": "Custap Berry",
+"golpes": [
+"Earthquake",
+"Waterfall",
+"Ice Punch",
+"Stealth Rock"
+],
+"hab": "Torrent",
+"evs": "252 HP / 252 Atk / 6 Spe or 6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Swampert",
+"item": "Leftovers",
+"golpes": [
+"Earthquake",
+"Waterfall",
+"Substitute",
+"Bulk Up"
+],
+"hab": "Torrent",
+"evs": "252 HP / 204 SpD/ 52 Spe",
+"nat": "Careful"
+},
+{
+"nome": "Ludicolo",
+"item": "Life Orb",
+"golpes": [
+"Weather Ball / Surf",
+"Giga Drain",
+"Ice Beam",
+"Focus Blast / Rain Dance"
+],
+"hab": "Swift Swim",
+"evs": "6 HP / 252 SpA / 252 Spe",
+"nat": "Modest"
+},
+{
+"nome": "Ninjask",
+"item": "Flying Gem",
+"golpes": [
+"Acrobatics",
+"Leech Life / U-turn",
+"Protect / Substitute",
+"Swords Dance"
+],
+"hab": "Speed Boost",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Sableye",
+"item": "Rocky Helmet / Leftovers",
+"golpes": [
+"Foul Play",
+"Will-O-Wisp / Toxic",
+"Taunt / Encore",
+"Recover"
+],
+"hab": "Prankster",
+"evs": "252 HP / 252 Def / 6 SpD or 252 HP / 6 Def / 252 SpD",
+"nat": "Bold / Calm"
+},
+{
+"nome": "Sableye",
+"item": "Light Clay",
+"golpes": [
+"Reflect",
+"Light Screen",
+"Taunt",
+"Encore / Foul Play"
+],
+"hab": "Prankster",
+"evs": "252 HP / 252 Def / 6 SpD",
+"nat": "Bold"
+},
+{
+"nome": "Medicham",
+"item": "Choice Scarf / Choice Band",
+"golpes": [
+"Close Combat",
+"Psycho Cut / Zen Headbutt",
+"Ice Punch",
+"Trick"
+],
+"hab": "Pure Power",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Jolly / Adamant"
+},
+{
+"nome": "Medicham",
+"item": "Life Orb",
+"golpes": [
+"Drain Punch",
+"Psycho Cut / Zen Headbutt",
+"Ice Punch / Bullet Punch",
+"Fake Out / Thunder Punch"
+],
+"hab": "Pure Power",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Jolly / Adamant"
+},
+{
+"nome": "Flygon",
+"item": "Choice Band / Choice Scarf",
+"golpes": [
+"Earthquake",
+"Dragon Claw",
+"Stone Edge",
+"U-turn"
+],
+"hab": "Levitate",
+"evs": "252 Atk / 6 SpD / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Flygon",
+"item": "Life Orb",
+"golpes": [
+"Earthquake",
+"Draco Meteor",
+"Flamethrower",
+"Roost"
+],
+"hab": "Levitate",
+"evs": "6 Atk / 252 SpA / 252 Spe",
+"nat": "Hasty / Naive"
+},
+{
+"nome": "Flygon",
+"item": "Ground Gem / Dragon Gem",
+"golpes": [
+"Earthquake",
+"Dragon Claw",
+"Stone Edge / Roost",
+"Dragon Dance"
+],
+"hab": "Levitate",
+"evs": "252 Atk / 6 SpD / 252 Spe",
+"nat": "Adamant / Jolly"
+},
+{
+"nome": "Crawdaunt",
+"item": "Choice Band",
+"golpes": [
+"Crabhammer",
+"Crunch",
+"Aqua Jet",
+"Close Combat"
+],
+"hab": "Adaptability",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Crawdaunt",
+"item": "Life Orb",
+"golpes": [
+"Crabhammer",
+"Crunch",
+"Close Combat / Aqua Jet",
+"Dragon Dance / Swords Dance"
+],
+"hab": "Adaptability",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Jolly / Adamant"
+},
+{
+"nome": "Dusclops",
+"item": "Eviolite",
+"golpes": [
+"Night Shade / Seismic Toss",
+"Will-O-Wisp / Toxic",
+"Haze",
+"Rest / Pain Split"
+],
+"hab": "Pressure",
+"evs": "252 HP / 6 Def / 252 SpD",
+"nat": "Calm"
+},
+{
+"nome": "Dusclops",
+"item": "Eviolite",
+"golpes": [
+"Night Shade / Seismic Toss",
+"Will-O-Wisp / Toxic",
+"Haze",
+"Rest / Pain Split"
+],
+"hab": "Pressure",
+"evs": "252 HP / 252 Def / 6 SpD",
+"nat": "Bold"
+},
+{
+"nome": "Empoleon",
+"item": "Leftovers",
+"golpes": [
+"Scald",
+"Ice Beam / Toxic / Roar / Grass Knot / Knock Off",
+"Roost",
+"Stealth Rock / Defog"
+],
+"hab": "Competitive",
+"evs": "252 HP / 6 Def / 252 SpD",
+"nat": "Calm"
+},
+{
+"nome": "Empoleon",
+"item": "Shuca Berry / Chopple Berry",
+"golpes": [
+"Hydro Pump",
+"Ice Beam",
+"Grass Knot",
+"Stealth Rock / Defog"
+],
+"hab": "Competitive",
+"evs": "6 HP / 252 SpA / 252 Spe",
+"nat": "Modest"
+},
+{
+"nome": "Empoleon",
+"item": "Shuca Berry / Mystic Water",
+"golpes": [
+"Waterfall",
+"Aqua Jet",
+"Earthquake",
+"Swords Dance"
+],
+"hab": "Torrent",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Roserade",
+"item": "Life Orb / Choice Scarf / Choice Specs",
+"golpes": [
+"Giga Drain",
+"Leaf Storm / Sleep Powder",
+"Sludge Bomb",
+"Hidden Power Fire / Extrasensory"
+],
+"hab": "Natural Cure / Technician",
+"evs": "6 HP / 252 SpA / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Roserade",
+"item": "Black Sludge",
+"golpes": [
+"Giga Drain",
+"Sludge Bomb",
+"Sleep Powder / Extrasensory",
+"Spikes / Toxic Spikes"
+],
+"hab": "Natural Cure",
+"evs": "252 HP / 252 SpD / 6 Spe",
+"nat": "Calm"
+},
+{
+"nome": "Ambipom",
+"item": "Silk Scarf",
+"golpes": [
+"Fake Out",
+"Quick Attack",
+"Double-Edge",
+"U-turn / Baton Pass"
+],
+"hab": "Technician",
+"evs": "252 Atk / 6 SpD / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Spiritomb",
+"item": "Assault Vest",
+"golpes": [
+"Payback",
+"Sucker Punch",
+"Pursuit",
+"Psychic"
+],
+"hab": "Infiltrator",
+"evs": "252 HP / 252 Atk / 6 SpD",
+"nat": "Brave"
+},
+{
+"nome": "Spiritomb",
+"item": "Leftovers",
+"golpes": [
+"Dark Pulse / Foul Play",
+"Calm Mind / Will-O-Wisp",
+"Sleep Talk",
+"Rest"
+],
+"hab": "Pressure",
+"evs": "252 HP / 252 Def / 6 SpD",
+"nat": "Bold"
+},
+{
+"nome": "Hippowdon",
+"item": "Rocky Helmet",
+"golpes": [
+"Earthquake",
+"Whirlwind",
+"Slack Off",
+"Stealth Rock"
+],
+"hab": "Sand Stream",
+"evs": "252 HP / 252 Def / 6 Spe",
+"nat": "Impish"
+},
+{
+"nome": "Hippowdon",
+"item": "Leftovers",
+"golpes": [
+"Earthquake",
+"Toxic / Rock Slide",
+"Slack Off",
+"Stealth Rock"
+],
+"hab": "Sand Stream",
+"evs": "252 HP / 6 Def / 252 SpD",
+"nat": "Careful"
+},
+{
+"nome": "Toxicroak",
+"item": "Life Orb",
+"golpes": [
+"Close Combat",
+"Sucker Punch",
+"Ice Punch / Thunder Punch",
+"Swords Dance"
+],
+"hab": "Dry Skin",
+"evs": "252 Atk / 6 SpD / 252 Spe",
+"nat": "Jolly / Adamant"
+},
+{
+"nome": "Toxicroak",
+"item": "Life Orb",
+"golpes": [
+"Focus Blast",
+"Vacuum Wave",
+"Dark Pulse",
+"Nasty Plot"
+],
+"hab": "Dry Skin",
+"evs": "252 SpA / 6 SpD / 252 Spe",
+"nat": "Timid / Modest"
+},
+{
+"nome": "Rhyperior",
+"item": "Leftovers",
+"golpes": [
+"Earthquake",
+"Stone Edge",
+"Substitute / Ice Punch",
+"Swords Dance / Rock Polish"
+],
+"hab": "Solid Rock",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant / Jolly"
+},
+{
+"nome": "Rhyperior",
+"item": "Leftovers",
+"golpes": [
+"Earthquake",
+"Rock Blast",
+"Toxic / Ice Punch",
+"Stealth Rock"
+],
+"hab": "Solid Rock",
+"evs": "252 HP / 6 Def / 252 SpD",
+"nat": "Careful"
+},
+{
+"nome": "Yanmega",
+"item": "Choice Specs",
+"golpes": [
+"Bug Buzz",
+"Air Slash",
+"Giga Drain",
+"U-turn / Psychic"
+],
+"hab": "Tinted Lens",
+"evs": "252 SpA / 6 SpD / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Yanmega",
+"item": "Life Orb",
+"golpes": [
+"Bug Buzz",
+"Air Slash",
+"Giga Drain / Psychic",
+"Protect"
+],
+"hab": "Speed Boost",
+"evs": "252 SpA / 6 SpD / 252 Spe",
+"nat": "Modest"
+},
+{
+"nome": "Porygon-Z",
+"item": "Choice Scarf / Choice Specs",
+"golpes": [
+"Tri Attack",
+"Thunderbolt",
+"Ice Beam / Dark Pulse",
+"Trick"
+],
+"hab": "Adaptability",
+"evs": "6 HP / 252 SpA / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Porygon-Z",
+"item": "Leftovers",
+"golpes": [
+"Tri Attack",
+"Thunderbolt",
+"Agility / Recover",
+"Nasty Plot"
+],
+"hab": "Adaptability",
+"evs": "6 HP / 252 SpA / 252 Spe or 252 HP / 6 SpA / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Porygon-Z",
+"item": "Life Orb",
+"golpes": [
+"Tri Attack",
+"Thunderbolt",
+"Ice Beam",
+"Agility"
+],
+"hab": "Adaptability",
+"evs": "6 HP / 252 SpA / 252 Spe",
+"nat": "Modest"
+},
+{
+"nome": "Rotom-Heat",
+"item": "Choice Scarf / Choice Specs",
+"golpes": [
+"Volt Switch",
+"Overheat",
+"Hidden Power Ice / Grass / Defog",
+"Trick"
+],
+"hab": "Levitate",
+"evs": "252 SpA / 6 SpD / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Rotom-Heat",
+"item": "Leftovers",
+"golpes": [
+"Volt Switch",
+"Overheat",
+"Will-O-Wisp / Toxic / Pain Split",
+"Defog"
+],
+"hab": "Levitate",
+"evs": "252 HP / 6 SpD / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Rotom-Heat",
+"item": "Leftovers",
+"golpes": [
+"Thunderbolt",
+"Overheat",
+"Hidden Power Grass / Ice",
+"Nasty Plot"
+],
+"hab": "Levitate",
+"evs": "252 SpA / 6 SpD / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Rotom-Mow",
+"item": "Choice Scarf",
+"golpes": [
+"Volt Switch",
+"Leaf Storm",
+"Hidden Power Ice / Defog",
+"Trick"
+],
+"hab": "Levitate",
+"evs": "252 SpA / 6 SpD / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Rotom-Mow",
+"item": "Leftovers",
+"golpes": [
+"Volt Switch",
+"Leaf Storm",
+"Will-O-Wisp / Pain Split",
+"Defog"
+],
+"hab": "Levitate",
+"evs": "252 HP / 252 Def / 6 Spe",
+"nat": "Bold"
+},
+{
+"nome": "Rotom-Mow",
+"item": "Leftovers",
+"golpes": [
+"Thunderbolt",
+"Leaf Storm",
+"Substitute / Pain Split",
+"Nasty Plot"
+],
+"hab": "Levitate",
+"evs": "252 SpA / 6 SpD / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Seismitoad",
+"item": "Life Orb",
+"golpes": [
+"Earthquake",
+"Power Whip",
+"Weather Ball",
+"Stealth Rock"
+],
+"hab": "Swift Swim",
+"evs": "252 Atk / 6 SpA / 252 Spe",
+"nat": "Lonely"
+},
+{
+"nome": "Seismitoad",
+"item": "Life Orb",
+"golpes": [
+"Earth Power",
+"Weather Ball",
+"Focus Blast / Sludge Wave",
+"Stealth Rock /Rain Dance"
+],
+"hab": "Swift Swim",
+"evs": "252 SpA / 6 SpD / 252 Spe",
+"nat": "Modest"
+},
+{
+"nome": "Krookodile",
+"item": "Choice Scarf / Choice Band",
+"golpes": [
+"Earthquake",
+"Crunch",
+"Close Combat / Stone Edge",
+"Pursuit"
+],
+"hab": "Moxie",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Krookodile",
+"item": "Focus Sash / Rocky Helmet",
+"golpes": [
+"Earthquake",
+"Crunch",
+"Taunt",
+"Stealth Rock"
+],
+"hab": "Intimidate",
+"evs": "6 HP / 252 Atk / 252 Spe or 252 HP / 6 Atk / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Krookodile",
+"item": "Ground Gem / Leftovers",
+"golpes": [
+"Earthquake",
+"Crunch",
+"Stone Edge / Substitute",
+"Bulk Up"
+],
+"hab": "Moxie",
+"evs": "6 HP / 252 Atk / 252 Spe or 252 HP / 6 Atk / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Sigilyph",
+"item": "Life Orb",
+"golpes": [
+"Psyshock / Psychic",
+"Air Slash",
+"Heat Wave",
+"Energy Ball / Roost"
+],
+"hab": "Magic Guard",
+"evs": "252 SpA / 6 SpD / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Sigilyph",
+"item": "Life Orb",
+"golpes": [
+"Psyshock",
+"Air Slash",
+"Roost",
+"Calm Mind"
+],
+"hab": "Magic Guard",
+"evs": "252 SpA / 6 SpD / 252 Spe or 252 HP / 6 SpD / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Sigilyph",
+"item": "Flame Orb",
+"golpes": [
+"Stored Power",
+"Psycho Shift",
+"Roost",
+"Cosmic Power"
+],
+"hab": "Magic Guard",
+"evs": "252 HP / 6 SpD / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Zoroark",
+"item": "Focus Sash / Black Glasses",
+"golpes": [
+"Dark Pulse",
+"Focus Blast",
+"Psychic",
+"Nasty Plot"
+],
+"hab": "Illusion",
+"evs": "252 SpA / 6 SpD / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Zoroark",
+"item": "Choice Scarf / Choice Specs",
+"golpes": [
+"Dark Pulse",
+"Focus Blast",
+"Psychic",
+"Trick"
+],
+"hab": "Illusion",
+"evs": "252 SpA / 6 SpD / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Jellicent",
+"item": "Leftovers",
+"golpes": [
+"Scald",
+"Will-O-Wisp / Toxic",
+"Taunt",
+"Recover"
+],
+"hab": "Cursed Body / Water Absorb",
+"evs": "252 HP / 204 Def / 52 Spe",
+"nat": "Bold"
+},
+{
+"nome": "Jellicent",
+"item": "Choice Scarf",
+"golpes": [
+"Water Spout / Hydro Pump",
+"Shadow Ball",
+"Ice Beam / Energy Ball",
+"Trick"
+],
+"hab": "Water Absorb",
+"evs": "252 SpA / 6 SpD / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Bisharp",
+"item": "Life Orb / Black Glasses",
+"golpes": [
+"Night Slash / Iron Head",
+"Sucker Punch",
+"Brick Break / Psycho Cut",
+"Swords Dance"
+],
+"hab": "Defiant",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Bisharp",
+"item": "Choice Band",
+"golpes": [
+"Night Slash / Iron Head",
+"Sucker Punch",
+"Brick Break / Psycho Cut",
+"Pursuit"
+],
+"hab": "Defiant",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Mandibuzz",
+"item": "Leftovers",
+"golpes": [
+"Foul Play",
+"Brave Bird / Toxic / U-turn",
+"Roost",
+"Defog / Taunt / Knock Off"
+],
+"hab": "Overcoat",
+"evs": "252 HP / 6 Def / 252 SpD",
+"nat": "Careful"
+},
+{
+"nome": "Mandibuzz",
+"item": "Rocky Helmet / Leftovers",
+"golpes": [
+"Foul Play",
+"Brave Bird / Toxic / U-turn",
+"Roost",
+"Defog / Taunt / Knock Off"
+],
+"hab": "Overcoat",
+"evs": "252 HP / 252 Def / 6 SpD",
+"nat": "Impish"
+},
+{
+"nome": "Durant",
+"item": "Leftovers / Life Orb",
+"golpes": [
+"Iron Head",
+"X-Scissor",
+"Superpower",
+"Hone Claws"
+],
+"hab": "Hustle",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Durant",
+"item": "Choice Band / Choice Scarf",
+"golpes": [
+"Iron Head",
+"X-Scissor",
+"Superpower",
+"Rock Slide / Thunder Fang / Baton Pass"
+],
+"hab": "Hustle",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Jolly"
+}
+],
+"NU": [
+{
+"nome": "Blastoise",
+"item": "White Herb / Mystic Water",
+"golpes": [
+"Surf",
+"Ice Beam",
+"Hidden Power Grass / Electric",
+"Shell Smash"
+],
+"hab": "Torrent",
+"evs": "6 HP / 252 SpA / 252 Spe",
+"nat": "Modest"
+},
+{
+"nome": "Blastoise",
+"item": "White Herb / Mystic Water",
+"golpes": [
+"Waterfall",
+"Earthquake",
+"Substitute / Aqua Jet",
+"Shell Smash"
+],
+"hab": "Torrent",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Blastoise",
+"item": "Leftovers",
+"golpes": [
+"Scald",
+"Ice Beam",
+"Toxic",
+"Rapid Spin"
+],
+"hab": "Torrent",
+"evs": "252 HP / 220 Def / 36 Spe",
+"nat": "Bold"
+},
+{
+"nome": "Pikachu",
+"item": "Light Ball",
+"golpes": [
+"Fake Out / Volt Switch",
+"Extreme Speed",
+"Surf / Grass Knot",
+"Volt Tackle"
+],
+"hab": "Lightning Rod",
+"evs": "252 Atk / 6 SpA / 252 Spe",
+"nat": "Naive / Naughty"
+},
+{
+"nome": "Golbat",
+"item": "Eviolite",
+"golpes": [
+"Brave Bird",
+"U-turn / Toxic",
+"Roost",
+"Defog / Taunt"
+],
+"hab": "Infiltrator",
+"evs": "252 HP / 252 Def / 6 Spe",
+"nat": "Impish"
+},
+{
+"nome": "Golbat",
+"item": "Eviolite",
+"golpes": [
+"Brave Bird",
+"U-turn / Toxic",
+"Roost",
+"Defog / Taunt"
+],
+"hab": "Infiltrator",
+"evs": "252 HP / 6 SpD / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Alakazam",
+"item": "Life Orb / Focus Sash / Leftovers",
+"golpes": [
+"Psychic / Psyshock",
+"Focus Blast",
+"Shadow Ball / Energyball / Hidden Power Fire / Substitute",
+"Nasty Plot"
+],
+"hab": "Synchronize",
+"evs": "6 HP / 252 SpA / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Alakazam",
+"item": "Choice Specs",
+"golpes": [
+"Psychic / Psyshock",
+"Focus Blast",
+"Shadow Ball / Energyball / Hidden Power Fire",
+"Trick"
+],
+"hab": "Synchronize",
+"evs": "6 HP / 252 SpA / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Golem",
+"item": "Custap Berry",
+"golpes": [
+"Earthquake",
+"Rock Blast / Stone Edge",
+"Rapid Spin",
+"Stealth Rock"
+],
+"hab": "Sturdy",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Slowbro",
+"item": "Rocky Helmet / Leftovers",
+"golpes": [
+"Scald",
+"Future Sight / Psychic / Foul Play",
+"Slack Off",
+"Teleport / Toxic / Thunder Wave"
+],
+"hab": "Oblivious",
+"evs": "252 HP / 252 Def / 6 SpD",
+"nat": "Bold"
+},
+{
+"nome": "Magneton",
+"item": "Choice Specs / Choice Scarf",
+"golpes": [
+"Volt Switch",
+"Thunderbolt",
+"Hidden Power Grass / Fire / Ground",
+"Flash Cannon"
+],
+"hab": "Magnet Pull / Analytic",
+"evs": "6 HP / 252 SpA / 252 Spe",
+"nat": "Timid / Modest"
+},
+{
+"nome": "Magneton",
+"item": "Eviolite",
+"golpes": [
+"Volt Switch / Magnet Rise",
+"Thunderbolt",
+"Hidden Power Grass / Fire / Ground",
+"Flash Cannon"
+],
+"hab": "Magnet Pull / Analytic",
+"evs": "252 HP / 252 SpA / 6 SpD or 6 HP / 252 SpA / 252 Spe",
+"nat": "Modest / Timid"
+},
+{
+"nome": "Kingler",
+"item": "Life Orb",
+"golpes": [
+"Razor Shell",
+"Rock Slide / Body Slam",
+"Agility",
+"Swords Dance"
+],
+"hab": "Sheer Force",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Kingler",
+"item": "Choice Band",
+"golpes": [
+"Razor Shell",
+"Body Slam",
+"Rock Slide",
+"Superpower"
+],
+"hab": "Sheer Force",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Hitmonchan",
+"item": "Life Orb",
+"golpes": [
+"Drain Punch",
+"Mach Punch",
+"Ice Punch / Thunder Punch",
+"Rapid Spin"
+],
+"hab": "Iron Fist",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Hitmonchan",
+"item": "Assault Vest",
+"golpes": [
+"Drain Punch",
+"Mach Punch",
+"Ice Punch / Thunder Punch",
+"Rapid Spin"
+],
+"hab": "Iron Fist",
+"evs": "244 HP / 252 Atk / 12 SpD",
+"nat": "Adamant"
+},
+{
+"nome": "Moltres",
+"item": "Choice Specs / Choice Scarf",
+"golpes": [
+"Flamethrower / Fire Blast",
+"Air Slash / Hurricane",
+"Hidden Power Grass / Electric",
+"U-turn"
+],
+"hab": "Pressure",
+"evs": "252 SpA / 6 SpD / 252 Spe",
+"nat": "Timid / Modest"
+},
+{
+"nome": "Moltres",
+"item": "Leftovers",
+"golpes": [
+"Flamethrower",
+"Toxic / Air Slash / U-turn",
+"Roost",
+"Defog"
+],
+"hab": "Pressure",
+"evs": "252 HP / 252 Def / 6 SpA",
+"nat": "Bold"
+},
+{
+"nome": "Typhlosion",
+"item": "Choice Specs / Choice Scarf",
+"golpes": [
+"Eruption",
+"Flamethrower / Overheat",
+"Focus Blast",
+"Hidden Power Grass / Ice / Electric"
+],
+"hab": "Flash Fire / Blaze",
+"evs": "252 SpA / 6 SpD / 252 Spe",
+"nat": "Timid / Modest"
+},
+{
+"nome": "Lanturn",
+"item": "Leftovers",
+"golpes": [
+"Volt Switch",
+"Scald",
+"Heal Bell",
+"Toxic"
+],
+"hab": "Volt Absorb",
+"evs": "252 HP / 6 Def / 252 SpD",
+"nat": "Calm"
+},
+{
+"nome": "Lanturn",
+"item": "Leftovers",
+"golpes": [
+"Volt Switch",
+"Scald",
+"Heal Bell",
+"Toxic"
+],
+"hab": "Volt Absorb",
+"evs": "252 HP / 252 Def / 6 SpD",
+"nat": "Bold"
+},
+{
+"nome": "Lanturn",
+"item": "Assault Vest / Choice Specs / Expert Belt",
+"golpes": [
+"Volt Switch",
+"Thunderbolt",
+"Hydro Pump",
+"Ice Beam"
+],
+"hab": "Volt Absorb",
+"evs": "252 HP / 252 SpA / 6 Spe or 6 HP / 252 SpA / 252 Spe",
+"nat": "Modest"
+},
+{
+"nome": "Azumarill",
+"item": "Choice Band",
+"golpes": [
+"Waterfall",
+"Aqua Jet",
+"Ice Punch",
+"Return / Superpower"
+],
+"hab": "Huge Power",
+"evs": "6 HP / 252 Atk / 252 Spe or 252 HP / 252 Atk / 6 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Azumarill",
+"item": "Sitrus Berry",
+"golpes": [
+"Waterfall",
+"Aqua Jet",
+"Return / Ice Punch",
+"Belly Drum"
+],
+"hab": "Huge Power",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Steelix",
+"item": "Leftovers",
+"golpes": [
+"Earthquake",
+"Heavy Slam / Rock Blast / Smack Down",
+"Toxic / Roar",
+"Stealth Rock"
+],
+"hab": "Sturdy",
+"evs": "252 HP / 252 Def / 6 Spe or 252 HP / 252 SpD / 6 Spe",
+"nat": "Impish / Careful"
+},
+{
+"nome": "Steelix",
+"item": "Custap Berry",
+"golpes": [
+"Earthquake",
+"Stone Edge",
+"Explosion",
+"Stealth Rock"
+],
+"hab": "Sturdy",
+"evs": "252 HP / 252 Atk / 6 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Steelix",
+"item": "Life Orb",
+"golpes": [
+"Earth Power",
+"Flash Cannon",
+"Dark Pulse",
+"Stealth Rock"
+],
+"hab": "Sheer Force",
+"evs": "252 HP / 252 SpA / 6 Spe",
+"nat": "Modest"
+},
+{
+"nome": "Qwilfish",
+"item": "Black Sludge / Life Orb / Poison Gem",
+"golpes": [
+"Waterfall",
+"Gunk Shot",
+"Aqua Jet",
+"Swords Dance"
+],
+"hab": "Intimidate / Swift Swim",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Jolly / Adamant"
+},
+{
+"nome": "Qwilfish",
+"item": "Rocky Helmet / Black Sludge",
+"golpes": [
+"Waterfall",
+"Taunt / Thunder Wave / Toxic",
+"Pain Split",
+"Spikes / Toxic Spikes"
+],
+"hab": "Intimidate",
+"evs": "252 HP / 252 Def / 6 Spe",
+"nat": "Impish"
+},
+{
+"nome": "Piloswine",
+"item": "Eviolite",
+"golpes": [
+"Earthquake",
+"Icicle Spear",
+"Ice Shard",
+"Stealth Rock"
+],
+"hab": "Thick Fat",
+"evs": "252 HP / 252 Atk / 6 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Piloswine",
+"item": "Choice Band",
+"golpes": [
+"Earthquake",
+"Icicle Crash",
+"Superpower",
+"Ice Shard"
+],
+"hab": "Thick Fat",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Mantine",
+"item": "Leftovers",
+"golpes": [
+"Scald",
+"Air Slash / Toxic",
+"Roost",
+"Defog"
+],
+"hab": "Water Absorb",
+"evs": "252 HP / 252 Def / 6 Spe or 252 HP / 252 SpD / 6 Spe",
+"nat": "Bold / Calm"
+},
+{
+"nome": "Mantine",
+"item": "Life Orb / Leftovers",
+"golpes": [
+"Surf",
+"Hurricane",
+"Roost / Substitute",
+"Rain Dance"
+],
+"hab": "Swift Swim",
+"evs": "6 HP / 252 SpA / 252 Spe",
+"nat": "Modest"
+},
+{
+"nome": "Houndoom",
+"item": "Life Orb",
+"golpes": [
+"Crunch",
+"Sucker Punch",
+"Pursuit",
+"Overheat / Flamethrower"
+],
+"hab": "Flash Fire",
+"evs": "252 Atk / 6 SpA / 252 Spe",
+"nat": "Hasty / Lonely"
+},
+{
+"nome": "Houndoom",
+"item": "Choice Specs",
+"golpes": [
+"Dark Pulse",
+"Flamethrower",
+"Hidden Power Grass",
+"Overheat"
+],
+"hab": "Flash Fire",
+"evs": "6 HP / 252 SpA / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Houndoom",
+"item": "Black Glasses",
+"golpes": [
+"Dark Pulse",
+"Flamethrower",
+"Hidden Power Grass",
+"Nasty Plot"
+],
+"hab": "Flash Fire",
+"evs": "6 HP / 252 SpA / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Hitmontop",
+"item": "Fighting Gem / Lum Berry",
+"golpes": [
+"Close Combat",
+"Mach Punch",
+"Thief",
+"Rapid Spin / Fake Out"
+],
+"hab": "Technician",
+"evs": "6 HP / 252 Atk / 252 Spe or 252 HP / 252 Atk / 6 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Hitmontop",
+"item": "Assault Vest",
+"golpes": [
+"Close Combat",
+"Mach Punch",
+"Thief",
+"Rapid Spin / Fake Out"
+],
+"hab": "Technician",
+"evs": "252 HP / 252 Atk / 6 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Hitmontop",
+"item": "Leftovers",
+"golpes": [
+"Close Combat",
+"Thief",
+"Toxic",
+"Rapid Spin"
+],
+"hab": "Intimidate",
+"evs": "252 HP / 6 Def / 252 SpD or 252 HP / 252 Def / 6 SpD",
+"nat": "Careful / Impish"
+},
+{
+"nome": "Miltank",
+"item": "Leftovers",
+"golpes": [
+"Body Slam / Seismic Toss",
+"Milk Drink",
+"Heal Bell / Toxic / Fire Punch",
+"Stealth Rock"
+],
+"hab": "Thick Fat",
+"evs": "252 HP / 6 Def / 252 SpD",
+"nat": "Careful"
+},
+{
+"nome": "Miltank",
+"item": "Leftovers",
+"golpes": [
+"Body Slam",
+"Milk Drink",
+"Heal Bell",
+"Curse"
+],
+"hab": "Scrappy",
+"evs": "252 HP / 6 Def / 252 SpD",
+"nat": "Careful"
+},
+{
+"nome": "Sceptile",
+"item": "Life Orb",
+"golpes": [
+"Giga Drain",
+"Leaf Storm / Substitute",
+"Focus Blast",
+"Hidden Power Ice / Fire"
+],
+"hab": "Overgrow",
+"evs": "6 HP / 252 SpA / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Sceptile",
+"item": "Flying Gem",
+"golpes": [
+"Leaf Blade",
+"Acrobatics",
+"Earthquake / Rock Slide / Drain Punch",
+"Swords Dance"
+],
+"hab": "Unburden",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Blaziken",
+"item": "Choice Scarf / Choice Band",
+"golpes": [
+"Close Combat",
+"Flare Blitz",
+"Stone Edge / Thunder Punch",
+"U-turn"
+],
+"hab": "Blaze",
+"evs": "252 Atk / 6 SpD / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Blaziken",
+"item": "Life Orb",
+"golpes": [
+"Close Combat",
+"Overheat / Fire Blast",
+"Vacuum Wave",
+"Hidden Power Grass / Ice / Electric"
+],
+"hab": "Blaze",
+"evs": "6 Atk / 252 SpA / 252 Spe",
+"nat": "Naive"
+},
+{
+"nome": "Blaziken",
+"item": "Choice Specs",
+"golpes": [
+"Aura Sphere",
+"Overheat / Fire Blast",
+"Vacuum Wave",
+"Hidden Power Grass / Ice / Electric"
+],
+"hab": "Blaze",
+"evs": "252 SpA / 4 SpD / 252 Spe",
+"nat": "Timid / Modest"
+},
+{
+"nome": "Swampert",
+"item": "Leftovers",
+"golpes": [
+"Earthquake",
+"Scald",
+"Ice Beam / Toxic",
+"Stealth Rock"
+],
+"hab": "Torrent",
+"evs": "252 HP / 6 Def / 252 SpD",
+"nat": "Sassy"
+},
+{
+"nome": "Swampert",
+"item": "Custap Berry / Rindo Berry",
+"golpes": [
+"Earthquake",
+"Waterfall",
+"Ice Punch",
+"Stealth Rock"
+],
+"hab": "Torrent",
+"evs": "252 HP / 252 Atk / 6 Spe or 6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Swampert",
+"item": "Leftovers",
+"golpes": [
+"Earthquake",
+"Waterfall",
+"Substitute",
+"Bulk Up"
+],
+"hab": "Torrent",
+"evs": "252 HP / 204 SpD/ 52 Spe",
+"nat": "Careful"
+},
+{
+"nome": "Ludicolo",
+"item": "Life Orb / Damp Rock",
+"golpes": [
+"Weather Ball / Surf",
+"Giga Drain",
+"Ice Beam",
+"Focus Blast / Rain Dance"
+],
+"hab": "Swift Swim",
+"evs": "6 HP / 252 SpA / 252 Spe",
+"nat": "Modest"
+},
+{
+"nome": "Ninjask",
+"item": "Flying Gem",
+"golpes": [
+"Acrobatics",
+"Leech Life / U-turn",
+"Protect / Substitute",
+"Swords Dance"
+],
+"hab": "Speed Boost",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Hariyama",
+"item": "Flame Orb",
+"golpes": [
+"Close Combat / Drain Punch",
+"Fake Out / Bullet Punch",
+"Ice Punch / Thunder Punch",
+"Earthquake / Payback"
+],
+"hab": "Guts",
+"evs": "6 HP / 252 Atk / 252 Spe or 252 HP / 252 Atk / 6 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Hariyama",
+"item": "Assault Vest / Leftovers",
+"golpes": [
+"Drain Punch",
+"Fake Out / Bullet Punch",
+"Ice Punch / Thunder Punch",
+"Earthquake / Payback / Knock Off"
+],
+"hab": "Thick Fat",
+"evs": "252 Atk / 252 SpD / 6 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Sharpedo",
+"item": "Life Orb",
+"golpes": [
+"Hydro Pump",
+"Dark Pulse",
+"Close Combat",
+"Protect / Aqua Jet"
+],
+"hab": "Speed Boost",
+"evs": "6 Atk / 252 SpA / 252 Spe",
+"nat": "Rash"
+},
+{
+"nome": "Sharpedo",
+"item": "Life Orb",
+"golpes": [
+"Waterfall",
+"Crunch",
+"Close Combat",
+"Protect / Aqua Jet"
+],
+"hab": "Speed Boost",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Sharpedo",
+"item": "Life Orb",
+"golpes": [
+"Hydro Pump / Surf",
+"Dark Pulse",
+"Ice Beam / Hidden Power Grass",
+"Protect"
+],
+"hab": "Speed Boost",
+"evs": "6 HP / 252 SpA / 252 Spe",
+"nat": "Modest"
+},
+{
+"nome": "Altaria",
+"item": "Rocky Helmet / Leftovers",
+"golpes": [
+"Dragon Pulse",
+"Flamethrower / Toxic",
+"Roost",
+"Defog"
+],
+"hab": "Natural Cure",
+"evs": "252 HP / 236 Def / 20 Spe",
+"nat": "Bold"
+},
+{
+"nome": "Altaria",
+"item": "Leftovers",
+"golpes": [
+"Dragon Pulse",
+"Flamethrower / Toxic",
+"Roost",
+"Defog"
+],
+"hab": "Natural Cure",
+"evs": "252 HP / 236 SpD / 20 Spe",
+"nat": "Calm"
+},
+{
+"nome": "Altaria",
+"item": "Leftovers",
+"golpes": [
+"Brave Bird / Dragon Claw",
+"Substitute / Earthquake",
+"Roost",
+"Dragon Dance"
+],
+"hab": "Natural Cure",
+"evs": "252 HP / 236 SpD / 20 Spe",
+"nat": "Careful"
+},
+{
+"nome": "Milotic",
+"item": "Flame Orb / Leftovers",
+"golpes": [
+"Scald",
+"Ice Beam",
+"Haze / Toxic",
+"Recover"
+],
+"hab": "Marvel Scale",
+"evs": "252 HP / 244 Def / 12 Spe",
+"nat": "Bold"
+},
+{
+"nome": "Milotic",
+"item": "Leftovers",
+"golpes": [
+"Scald",
+"Ice Beam",
+"Haze / Toxic / Refresh / Mirror Coat",
+"Recover"
+],
+"hab": "Marvel Scale",
+"evs": "252 HP / 244 SpD / 12 Spe",
+"nat": "Calm"
+},
+{
+"nome": "Milotic",
+"item": "Leftovers / Life Orb",
+"golpes": [
+"Scald",
+"Ice Beam",
+"Hidden Power Electric",
+"Recover"
+],
+"hab": "Competitive",
+"evs": "6 HP / 252 SpA / 252 Spe or 252 HP / 252 SpA / 6 Spe",
+"nat": "Modest"
+},
+{
+"nome": "Absol",
+"item": "Scope Lens",
+"golpes": [
+"Night Slash",
+"Sucker Punch",
+"Close Combat",
+"Swords Dance"
+],
+"hab": "Super Luck",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Absol",
+"item": "Choice Band",
+"golpes": [
+"Night Slash",
+"Sucker Punch",
+"Close Combat",
+"Pursuit"
+],
+"hab": "Super Luck",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Absol",
+"item": "Choice Scarf",
+"golpes": [
+"Night Slash",
+"Psycho Cut",
+"Close Combat",
+"Pursuit"
+],
+"hab": "Super Luck",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Torterra",
+"item": "White Herb / Yache Berry / Focus Sash",
+"golpes": [
+"Earthquake",
+"Leaf Blade / Wood Hammer",
+"Stone Edge / Rock Blast / Smack Down",
+"Shell Smash"
+],
+"hab": "Overgrow",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Torterra",
+"item": "Rocky Helmet",
+"golpes": [
+"Earthquake",
+"Bullet Seed",
+"Synthesis / Leech Seed",
+"Stealth Rock"
+],
+"hab": "Shell Armor",
+"evs": "252 HP / 252 Def / 6 SpD",
+"nat": "Impish"
+},
+{
+"nome": "Mismagius",
+"item": "Leftovers",
+"golpes": [
+"Shadow Ball",
+"Hidden Power Fighting",
+"Substitute",
+"Nasty Plot"
+],
+"hab": "Levitate",
+"evs": "252 SpA / 6 SpD / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Mismagius",
+"item": "Ghost Gem / Life Orb",
+"golpes": [
+"Shadow Ball",
+"Hidden Power Fighting",
+"Destiny Bond",
+"Nasty Plot"
+],
+"hab": "Levitate",
+"evs": "252 SpA / 6 SpD / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Mismagius",
+"item": "Choice Scarf / Choice Specs",
+"golpes": [
+"Shadow Ball",
+"Thunderbolt",
+"Energy Ball",
+"Trick"
+],
+"hab": "Levitate",
+"evs": "252 SpA / 6 SpD / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Honchkrow",
+"item": "Scope Lens",
+"golpes": [
+"Night Slash",
+"Brave Bird",
+"Sucker Punch",
+"Superpower"
+],
+"hab": "Super Luck",
+"evs": "252 Atk / 6 SpD / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Honchkrow",
+"item": "Choice Band",
+"golpes": [
+"Night Slash",
+"Brave Bird",
+"Sucker Punch",
+"Pursuit / U-turn"
+],
+"hab": "Moxie",
+"evs": "252 Atk / 6 SpD / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Honchkrow",
+"item": "Choice Scarf",
+"golpes": [
+"Night Slash",
+"Brave Bird",
+"Pursuit / Superpower",
+"U-turn"
+],
+"hab": "Moxie",
+"evs": "252 Atk / 6 SpD / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Skuntank",
+"item": "Black Sludge",
+"golpes": [
+"Crunch / Toxic",
+"Sucker Punch",
+"Flamethrower / Fire Blast",
+"Pursuit / Defog"
+],
+"hab": "Aftermath",
+"evs": "252 HP / 6 Def / 252 SpD",
+"nat": "Sassy"
+},
+{
+"nome": "Skuntank",
+"item": "Rocky Helmet / Black Sludge",
+"golpes": [
+"Foul Play",
+"Sucker Punch",
+"Defog / Toxic / Knock Off",
+"Flamethrower / Fire Blast"
+],
+"hab": "Aftermath",
+"evs": "252 HP / 252 Def / 6 SpD",
+"nat": "Relaxed"
+},
+{
+"nome": "Bronzor",
+"item": "Eviolite",
+"golpes": [
+"Psywave",
+"Toxic",
+"Rest",
+"Stealth Rock / Sleep Talk"
+],
+"hab": "Levitate",
+"evs": "252 HP / 6 Def / 252 SpD",
+"nat": "Calm"
+},
+{
+"nome": "Bronzor",
+"item": "Eviolite",
+"golpes": [
+"Psywave",
+"Toxic",
+"Rest",
+"Stealth Rock / Sleep Talk"
+],
+"hab": "Levitate",
+"evs": "252 HP / 252 Def / 6 SpD",
+"nat": "Bold"
+},
+{
+"nome": "Drapion",
+"item": "Scope Lens",
+"golpes": [
+"Night Slash",
+"Cross Poison",
+"Earthquake",
+"Swords Dance"
+],
+"hab": "Sniper",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Drapion",
+"item": "Choice Scarf / Choice Band",
+"golpes": [
+"Crunch",
+"Poison Jab",
+"Pursuit",
+"Earthquake"
+],
+"hab": "Battle Armor",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Drapion",
+"item": "Life Orb",
+"golpes": [
+"Crunch",
+"Earthquake",
+"Ice Fang",
+"Swords Dance"
+],
+"hab": "Battle Armor",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Toxicroak",
+"item": "Life Orb",
+"golpes": [
+"Close Combat",
+"Sucker Punch",
+"Ice Punch / Thunder Punch",
+"Swords Dance"
+],
+"hab": "Dry Skin",
+"evs": "252 Atk / 6 SpD / 252 Spe",
+"nat": "Jolly / Adamant"
+},
+{
+"nome": "Toxicroak",
+"item": "Life Orb",
+"golpes": [
+"Focus Blast",
+"Vacuum Wave",
+"Dark Pulse",
+"Nasty Plot"
+],
+"hab": "Dry Skin",
+"evs": "252 SpA / 6 SpD / 252 Spe",
+"nat": "Timid / Modest"
+},
+{
+"nome": "Froslass",
+"item": "Focus Sash",
+"golpes": [
+"Ice Beam / Shadow Ball",
+"Destiny Bond / Will-O-Wisp",
+"Spikes",
+"Taunt"
+],
+"hab": "Cursed Body",
+"evs": "6 HP / 252 SpA / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Froslass",
+"item": "Light Clay",
+"golpes": [
+"Ice Beam / Spikes",
+"Taunt",
+"Reflect",
+"Light Screen"
+],
+"hab": "Cursed Body",
+"evs": "252 HP / 6 SpA / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Froslass",
+"item": "Focus Sash",
+"golpes": [
+"Avalanche",
+"Destiny Bond",
+"Spikes",
+"Taunt"
+],
+"hab": "Cursed Body",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Rotom",
+"item": "Leftovers / Colbur Berry",
+"golpes": [
+"Volt Switch",
+"Will-O-Wisp",
+"Hex",
+"Defog"
+],
+"hab": "Levitate",
+"evs": "252 HP / 6 Def / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Rotom",
+"item": "Leftovers",
+"golpes": [
+"Thunderbolt",
+"Shadow Ball",
+"Substitute",
+"Nasty Plot"
+],
+"hab": "Levitate",
+"evs": "6 HP / 252 SpA / 252 Spe or 252 HP / 6 SpA / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Rotom",
+"item": "Choice Scarf",
+"golpes": [
+"Volt Switch",
+"Shadow Ball",
+"Thunderbolt / Defog",
+"Trick"
+],
+"hab": "Levitate",
+"evs": "6 HP / 252 SpA / 252 Spe or 252 HP / 6 SpA / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Rotom-Fan",
+"item": "Leftovers",
+"golpes": [
+"Thunderbolt",
+"Air Slash",
+"Substitute / Hidden Power Grass",
+"Nasty Plot"
+],
+"hab": "Levitate",
+"evs": "6 HP / 252 SpA / 252 Spe or 252 HP / 6 SpA / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Rotom-Fan",
+"item": "Leftovers",
+"golpes": [
+"Volt Switch",
+"Air Slash",
+"Will-O-Wisp",
+"Pain Split / Defog"
+],
+"hab": "Levitate",
+"evs": "252 HP / 6 Def / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Rotom-Fan",
+"item": "Choice Scarf / Choice Specs",
+"golpes": [
+"Volt Switch",
+"Thunderbolt / Hidden Power Grass",
+"Air Slash",
+"Trick"
+],
+"hab": "Levitate",
+"evs": "6 HP / 252 SpA / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Stoutland",
+"item": "Choice Band / Life Orb",
+"golpes": [
+"Return",
+"Crunch / Pursuit",
+"Ice Fang / Wild Charge",
+"Superpower"
+],
+"hab": "Sand Rush",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Stoutland",
+"item": "Choice Band",
+"golpes": [
+"Return",
+"Ice Fang",
+"Superpower",
+"Wild Charge / Facade"
+],
+"hab": "Scrappy",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Jolly / Adamant"
+},
+{
+"nome": "Gigalith",
+"item": "Leftovers",
+"golpes": [
+"Rock Blast",
+"Earthquake",
+"Rest / Toxic",
+"Stealth Rock"
+],
+"hab": "Sand Stream",
+"evs": "252 HP / 252 SpD / 6 Spe",
+"nat": "Careful"
+},
+{
+"nome": "Gigalith",
+"item": "Choice Band / Assault Vest",
+"golpes": [
+"Stone Edge",
+"Earthquake",
+"Superpower",
+"Explosion"
+],
+"hab": "Sand Stream",
+"evs": "252 HP / 252 Atk / 6 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Audino",
+"item": "Leftovers",
+"golpes": [
+"Flamethrower / Hyper Voice / Toxic / Knock Off",
+"Heal Bell",
+"Wish",
+"Protect"
+],
+"hab": "Regenerator",
+"evs": "252 HP / 6 Def / 252 SpD",
+"nat": "Calm"
+},
+{
+"nome": "Scrafty",
+"item": "Leftovers/ Chople Berry",
+"golpes": [
+"Drain Punch / Close Combat",
+"Crunch",
+"Ice Punch / Zen Headbutt / Head Smash",
+"Dragon Dance"
+],
+"hab": "Moxie",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant / Jolly"
+},
+{
+"nome": "Scrafty",
+"item": "Leftovers",
+"golpes": [
+"Drain Punch",
+"Crunch",
+"Bulk Up",
+"Rest"
+],
+"hab": "Shed Skin",
+"evs": "252 HP / 252 SpD / 6 Spe",
+"nat": "Careful"
+},
+{
+"nome": "Zoroark",
+"item": "Focus Sash / Black Glasses",
+"golpes": [
+"Dark Pulse",
+"Focus Blast",
+"Psychic / Flamethrower",
+"Nasty Plot"
+],
+"hab": "Illusion",
+"evs": "252 SpA / 6 SpD / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Zoroark",
+"item": "Choice Scarf / Choice Specs",
+"golpes": [
+"Dark Pulse",
+"Focus Blast",
+"Psychic / Flamethrower",
+"Trick"
+],
+"hab": "Illusion",
+"evs": "252 SpA / 6 SpD / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Cinccino",
+"item": "Choice Band / Life Orb / Silk Scarf",
+"golpes": [
+"Tail Slap",
+"Rock Blast",
+"Bullet Seed",
+"U-turn"
+],
+"hab": "Skill Link",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Escavalier",
+"item": "Choice Band",
+"golpes": [
+"Megahorn",
+"Iron Head",
+"Close Combat",
+"Pursuit"
+],
+"hab": "Shell Armor",
+"evs": "124 HP / 252 Atk / 132 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Escavalier",
+"item": "Leftovers / Custap Berry",
+"golpes": [
+"Megahorn",
+"Iron Head",
+"Close Combat",
+"Swords Dance"
+],
+"hab": "Shell Armor",
+"evs": "124 HP / 252 Atk / 132 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Escavalier",
+"item": "Assault Vest",
+"golpes": [
+"Megahorn",
+"Iron Head",
+"Drill Run",
+"Pursuit"
+],
+"hab": "Shell Armor",
+"evs": "252 HP / 252 Atk / 6 SpD",
+"nat": "Adamant"
+},
+{
+"nome": "Alomomola",
+"item": "Rocky Helmet / Leftovers",
+"golpes": [
+"Scald / Whirlpool / Waterfall",
+"Toxic / Baton Pass",
+"Wish",
+"Protect"
+],
+"hab": "Hydration",
+"evs": "252 HP / 252 Def / 6 SpD",
+"nat": "Bold / Impish"
+},
+{
+"nome": "Alomomola",
+"item": "Leftovers",
+"golpes": [
+"Scald / Whirlpool / Waterfall",
+"Toxic / Baton Pass",
+"Wish",
+"Protect"
+],
+"hab": "Hydration",
+"evs": "252 HP / 6 Def / 252 SpD",
+"nat": "Calm / Careful"
+},
+{
+"nome": "Eelektross",
+"item": "Assault Vest / Leftovers",
+"golpes": [
+"Volt Switch / U-turn",
+"Thunderbolt",
+"Giga Drain",
+"Flamethrower"
+],
+"hab": "Levitate",
+"evs": "252 HP / 252 SpA / 6 SpD"
+},
+{
+"nome": "Eelektross",
+"item": "Assault Vest / Leftovers",
+"golpes": [
+"Volt Switch",
+"Flamethrower",
+"Giga Drain",
+"Close Combat"
+],
+"hab": "Levitate",
+"evs": "252 HP / 6 Atk / 252 SpA",
+"nat": "Quiet"
+},
+{
+"nome": "Eelektross",
+"item": "Leftovers",
+"golpes": [
+"Thunder Punch",
+"Drain Punch",
+"Substitute",
+"Coil"
+],
+"hab": "Levitate",
+"evs": "252 HP / 6 Atk / 252 SpD",
+"nat": "Careful"
+},
+{
+"nome": "Eelektross",
+"item": "Choice Band",
+"golpes": [
+"Wild Charge / Thunder Punch",
+"Close Combat",
+"Aqua Tail / Crunch",
+"U-turn"
+],
+"hab": "Levitate",
+"evs": "6 HP / 252 Atk / 252 Spe or 252 HP / 252 Atk / 6 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Druddigon",
+"item": "Rocky Helmet / Leftovers",
+"golpes": [
+"Dragon Tail",
+"Glare",
+"Earthquake / Taunt / Sucker Punch",
+"Stealth Rock"
+],
+"hab": "Rough Skin / Mold Breaker",
+"evs": "252 HP / 252 Def / 6 Spe",
+"nat": "Impish"
+},
+{
+"nome": "Druddigon",
+"item": "Life Orb",
+"golpes": [
+"Dragon Claw",
+"Sucker Punch",
+"Fire Punch",
+"Thunder Punch"
+],
+"hab": "Sheer Force",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Druddigon",
+"item": "Assault Vest",
+"golpes": [
+"Dragon Claw",
+"Sucker Punch",
+"Fire Punch / Earthquake",
+"Thunder Punch"
+],
+"hab": "Sheer Force / Mold Breaker",
+"evs": "252 HP / 252 Atk / 6 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Golurk",
+"item": "Focus Sash / Custap Berry",
+"golpes": [
+"Earthquake",
+"Shadow Punch / Thunder Punch",
+"Ice Punch",
+"Stealth Rock"
+],
+"hab": "Iron Fist",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Jolly / Adamant"
+},
+{
+"nome": "Golurk",
+"item": "Choice Band / Choice Scarf",
+"golpes": [
+"Earthquake",
+"Shadow Punch",
+"Ice Punch",
+"Close Combat / Drain Punch"
+],
+"hab": "Iron Fist",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant / Jolly"
+},
+{
+"nome": "Braviary",
+"item": "Choice Scarf / Choice Band",
+"golpes": [
+"Brave Bird",
+"Return / Quick Attack",
+"Close Combat",
+"U-turn"
+],
+"hab": "Defiant",
+"evs": "252 Atk / 6 SpD / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Braviary",
+"item": "Leftovers",
+"golpes": [
+"Brave Bird",
+"Roost",
+"Substitute",
+"Bulk Up"
+],
+"hab": "Defiant",
+"evs": "252 HP / 252 SpD / 6 Spe",
+"nat": "Careful"
+},
+{
+"nome": "Braviary",
+"item": "Choice Band / Choice Scarf",
+"golpes": [
+"Brave Bird",
+"Body Slam",
+"Close Combat",
+"U-turn"
+],
+"hab": "Sheer Force",
+"evs": "252 Atk / 6 SpD / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Charizard",
+"item": "Choice Specs / Choice Scarf",
+"golpes": [
+"Flamethrower",
+"Overheat / Hidden Power Electric / Grass",
+"Air Slash",
+"Focus Blast"
+],
+"hab": "Blaze / Solar Power",
+"evs": "252 SpA / 6 SpD / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Charizard",
+"item": "Flying Gem",
+"golpes": [
+"Acrobatics",
+"Flame Charge / Flare Blitz",
+"Earthquake / Thunder Punch",
+"Belly Drum / Dragon Dance"
+],
+"hab": "Blaze",
+"evs": "252 Atk / 6 SpD / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Charizard",
+"item": "Flying Gem",
+"golpes": [
+"Acrobatics",
+"Will-O-Wisp",
+"Roost",
+"Swords Dance"
+],
+"hab": "Blaze",
+"evs": "252 HP / 6 Atk / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Butterfree",
+"item": "Leftovers",
+"golpes": [
+"Hurricane",
+"Sleep Powder",
+"Substitute",
+"Quiver Dance"
+],
+"hab": "Compound Eyes",
+"evs": "252 SpA / 6 SpD / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Electrode",
+"item": "Light Clay",
+"golpes": [
+"Volt Switch / Teleport / Explosion",
+"Taunt",
+"Reflect",
+"Light Screen"
+],
+"hab": "Static",
+"evs": "252 HP / 6 Def / 252 Spe",
+"nat": "Timid / Jolly"
+},
+{
+"nome": "Kangaskhan",
+"item": "Silk Scarf",
+"golpes": [
+"Fake Out",
+"Sucker Punch",
+"Drain Punch / Fire Punch",
+"Return / Double-Edge"
+],
+"hab": "Scrappy",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Kangaskhan",
+"item": "Leftovers",
+"golpes": [
+"Body Slam",
+"Fire Punch",
+"Rest",
+"Curse"
+],
+"hab": "Early Bird",
+"evs": "252 HP / 6 Atk / 252 SpD",
+"nat": "Careful"
+},
+{
+"nome": "Scyther",
+"item": "Choice Band / Choice Scarf",
+"golpes": [
+"U-turn",
+"Aerial Ace",
+"Close Combat",
+"Pursuit / Quick Attack"
+],
+"hab": "Technician",
+"evs": "252 Atk / 6 SpD / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Scyther",
+"item": "Flying Gem",
+"golpes": [
+"Acrobatics",
+"Bug Bite / Quick Attack",
+"Close Combat",
+"Swords Dance"
+],
+"hab": "Technician",
+"evs": "252 Atk / 6 SpD / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Scyther",
+"item": "Eviolite",
+"golpes": [
+"Aerial Ace",
+"Bug Bite",
+"Roost",
+"Swords Dance"
+],
+"hab": "Technician",
+"evs": "252 HP / 6 Atk / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Tauros",
+"item": "Life Orb / Choice Band",
+"golpes": [
+"Body Slam",
+"Close Combat",
+"Rock Slide / Zen Headbutt",
+"Quick Attack / Earthquake"
+],
+"hab": "Sheer Force",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Ursaring",
+"item": "Flame Orb",
+"golpes": [
+"Facade",
+"Close Combat",
+"Crunch",
+"Swords Dance"
+],
+"hab": "Guts",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Linoone",
+"item": "Sitrus Berry",
+"golpes": [
+"Extreme Speed",
+"Shadow Claw / Thief",
+"Seed Bomb",
+"Belly Drum"
+],
+"hab": "Gluttony",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Linoone",
+"item": "Choice Band",
+"golpes": [
+"Extreme Speed",
+"Shadow Claw",
+"Seed Bomb",
+"Switcheroo"
+],
+"hab": "Quick Feet",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Swellow",
+"item": "Flame Orb",
+"golpes": [
+"Brave Bird",
+"Facade",
+"U-turn",
+"Protect / Quick Attack"
+],
+"hab": "Guts",
+"evs": "252 Atk / 6 SpD / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Gardevoir",
+"item": "Choice Scarf / Choice Specs",
+"golpes": [
+"Psychic / Psyshock",
+"Aura Sphere / Focus Blast",
+"Ice Beam",
+"Trick / Thunderbolt"
+],
+"hab": "Trace",
+"evs": "6 HP / 252 SpA / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Gardevoir",
+"item": "Leftovers / Colbur Berry",
+"golpes": [
+"Psychic",
+"Aura Sphere",
+"Calm Mind",
+"Recover"
+],
+"hab": "Trace",
+"evs": "252 HP / 236 Def / 20 Spe",
+"nat": "Bold"
+},
+{
+"nome": "Gardevoir",
+"item": "Leftovers / Colbur Berry",
+"golpes": [
+"Psychic / Future Sight",
+"Will-O-Wisp / Teleport",
+"Wish",
+"Protect"
+],
+"hab": "Trace",
+"evs": "252 HP / 236 Def / 20 Spe",
+"nat": "Bold"
+},
+{
+"nome": "Manectric",
+"item": "Choice Specs / Choice Scarf",
+"golpes": [
+"Volt Switch",
+"Thunderbolt",
+"Flamethrower / Overheat",
+"Switcheroo / Hidden Power Grass / Ice"
+],
+"hab": "Lightning Rod",
+"evs": "6 HP / 252 SpA / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Claydol",
+"item": "Rocky Helmet / Leftovers",
+"golpes": [
+"Psychic",
+"Earth Power / Ice Beam / Toxic",
+"Rapid Spin",
+"Stealth Rock"
+],
+"hab": "Levitate",
+"evs": "252 HP / 252 Def / 6 SpD",
+"nat": "Bold"
+},
+{
+"nome": "Claydol",
+"item": "Custap Berry",
+"golpes": [
+"Earthquake",
+"Explosion",
+"Rapid Spin",
+"Stealth Rock"
+],
+"hab": "Levitate",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Torterra",
+"item": "White Herb / Yache Berry / Focus Sash",
+"golpes": [
+"Earthquake",
+"Leaf Blade / Wood Hammer",
+"Stone Edge / Rock Blast / Smack Down",
+"Shell Smash"
+],
+"hab": "Overgrow",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Torterra",
+"item": "Rocky Helmet",
+"golpes": [
+"Earthquake",
+"Bullet Seed",
+"Synthesis / Leech Seed",
+"Stealth Rock"
+],
+"hab": "Shell Armor",
+"evs": "252 HP / 252 Def / 6 SpD",
+"nat": "Impish"
+},
+{
+"nome": "Bibarel",
+"item": "Mystic Water / Silk Scarf",
+"golpes": [
+"Waterfall",
+"Return",
+"Aqua Jet / Quick Attack",
+"Swords Dance"
+],
+"hab": "Simple",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Abomasnow",
+"item": "Choice Scarf",
+"golpes": [
+"Blizzard",
+"Leaf Storm",
+"Hidden Power Fire / Giga Drain",
+"Focus Blast"
+],
+"hab": "Snow Warning",
+"evs": "252 SpA / 6 SpD / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Abomasnow",
+"item": "Life Orb",
+"golpes": [
+"Giga Drain",
+"Blizzard",
+"Earthquake",
+"Ice Shard"
+],
+"hab": "Snow Warning",
+"evs": "6 Atk / 252 SpA / 252 Spe",
+"nat": "Rash"
+},
+{
+"nome": "Abomasnow",
+"item": "Leftovers",
+"golpes": [
+"Wood Hammer",
+"Icicle Crash / Earthquake",
+"Ice Shard",
+"Swords Dance"
+],
+"hab": "Snow Warning",
+"evs": "252 Atk / 6 SpD / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Magmortar",
+"item": "Expert Belt / Choice Specs",
+"golpes": [
+"Flamethrower / Fire Blast",
+"Focus Blast",
+"Thunderbolt",
+"Hidden Power Grass / Ice / Psychic"
+],
+"hab": "Flame Body",
+"evs": "6 HP / 252 SpA / 252 Spe",
+"nat": "Timid / Modest"
+},
+{
+"nome": "Dusknoir",
+"item": "Assault Vest",
+"golpes": [
+"Shadow Punch",
+"Ice Punch",
+"Earthquake",
+"Shadow Sneak"
+],
+"hab": "Pressure",
+"evs": "252 HP / 252 Atk / 6 SpD",
+"nat": "Adamant"
+},
+{
+"nome": "Rotom-Fan",
+"item": "Leftovers",
+"golpes": [
+"Thunderbolt",
+"Air Slash",
+"Substitute / Hidden Power Grass",
+"Nasty Plot"
+],
+"hab": "Levitate",
+"evs": "6 HP / 252 SpA / 252 Spe or 252 HP / 6 SpA / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Rotom-Fan",
+"item": "Leftovers",
+"golpes": [
+"Volt Switch",
+"Air Slash",
+"Will-O-Wisp",
+"Pain Split / Defog"
+],
+"hab": "Levitate",
+"evs": "252 HP / 6 Def / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Rotom-Fan",
+"item": "Choice Scarf / Choice Specs",
+"golpes": [
+"Volt Switch",
+"Thunderbolt / Hidden Power Grass",
+"Air Slash",
+"Trick"
+],
+"hab": "Levitate",
+"evs": "6 HP / 252 SpA / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Emboar",
+"item": "Choice Band",
+"golpes": [
+"Flare Blitz",
+"Superpower",
+"Wild Charge",
+"Sucker Punch"
+],
+"hab": "Reckless",
+"evs": "252 Atk / 6 SpD / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Emboar",
+"item": "Choice Scarf",
+"golpes": [
+"Flare Blitz",
+"Superpower",
+"Wild Charge",
+"Head Smash"
+],
+"hab": "Reckless",
+"evs": "252 Atk / 6 SpD / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Samurott",
+"item": "Choice Specs",
+"golpes": [
+"Surf / Hydro Pump",
+"Ice Beam",
+"Grass Knot",
+"Hidden Power Electric"
+],
+"hab": "Torrent",
+"evs": "6 HP / 252 SpA / 252 Spe",
+"nat": "Modest"
+},
+{
+"nome": "Samurott",
+"item": "Mystic Water",
+"golpes": [
+"Waterfall",
+"Megahorn / Sacred Sword / Return",
+"Aqua Jet",
+"Swords Dance"
+],
+"hab": "Torrent",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Musharna",
+"item": "Rocky Helmet / Leftovers",
+"golpes": [
+"Psychic",
+"Signal Beam",
+"Calm Mind",
+"Moonlight"
+],
+"hab": "Synchronize",
+"evs": "252 HP / 252 Def / 6 SpD",
+"nat": "Bold"
+},
+{
+"nome": "Audino",
+"item": "Leftovers",
+"golpes": [
+"Flamethrower / Hyper Voice / Toxic / Knock Off",
+"Heal Bell / Baton Pass",
+"Wish",
+"Protect"
+],
+"hab": "Regenerator",
+"evs": "252 HP / 6 Def / 252 SpD",
+"nat": "Calm"
+},
+{
+"nome": "Lilligant",
+"item": "Life Orb",
+"golpes": [
+"Giga Drain",
+"Hidden Power Fire",
+"Sleep Powder",
+"Quiver Dance"
+],
+"hab": "Own Tempo",
+"evs": "252 SpA / 6 SpD / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Archeops",
+"item": "Focus Sash",
+"golpes": [
+"Stone Edge",
+"Endeavor",
+"Taunt",
+"Stealth Rock"
+],
+"hab": "Defeatist",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Archeops",
+"item": "Choice Band",
+"golpes": [
+"Stone Edge",
+"Earthquake",
+"Switcheroo",
+"U-turn"
+],
+"hab": "Defeatist",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Vanilluxe",
+"item": "Choice Specs",
+"golpes": [
+"Blizzard",
+"Ice Beam",
+"Signal Beam",
+"Hidden Power Fire / Flash Cannon"
+],
+"hab": "Snow Warning",
+"evs": "6 HP / 252 SpA / 252 Spe",
+"nat": "Modest"
+},
+{
+"nome": "Vanilluxe",
+"item": "Choice Scarf",
+"golpes": [
+"Blizzard",
+"Ice Beam",
+"Signal Beam",
+"Hidden Power Fire / Flash Cannon"
+],
+"hab": "Snow Warning",
+"evs": "6 HP / 252 SpA / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Galvantula",
+"item": "Choice Specs / Life Orb",
+"golpes": [
+"Volt Switch",
+"Thunder",
+"Bug Buzz",
+"Giga Drain / Hidden Power Ice"
+],
+"hab": "Compound Eyes",
+"evs": "252 SpA / 6 SpD / 252 Spe",
+"nat": "Timid"
+},
+{
+"nome": "Ferroseed",
+"item": "Eviolite",
+"golpes": [
+"Gyro Ball",
+"Leech Seed",
+"Protect",
+"Stealth Rock / Spikes"
+],
+"hab": "Iron Barbs",
+"evs": "252 HP / 252 Def / 6 SpD",
+"nat": "Relaxed"
+},
+{
+"nome": "Beartic",
+"item": "Choice Band",
+"golpes": [
+"Icicle Crash",
+"Close Combat",
+"Earthquake",
+"Aqua Jet"
+],
+"hab": "Slush Rush",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Beartic",
+"item": "Life Orb",
+"golpes": [
+"Icicle Crash",
+"Close Combat",
+"Aqua Jet",
+"Swords Dance"
+],
+"hab": "Slush Rush",
+"evs": "6 HP / 252 Atk / 252 Spe",
+"nat": "Adamant"
+},
+{
+"nome": "Cryogonal",
+"item": "Leftovers",
+"golpes": [
+"Ice Beam",
+"Toxic",
+"Rapid Spin / Defog",
+"Recover"
+],
+"hab": "Levitate",
+"evs": "252 HP / 252 SpD / 6 Spe or 252 HP / 6 SpD / 252 Spe",
+"nat": "Calm / Timid"
+},
+{
+"nome": "Braviary",
+"item": "Choice Band",
+"golpes": [
+"Brave Bird",
+"Quick Attack",
+"Close Combat",
+"U-turn"
+],
+"hab": "Defiant",
+"evs": "252 Atk / 6 SpD / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Braviary",
+"item": "Choice Scarf",
+"golpes": [
+"Brave Bird",
+"Return",
+"Close Combat",
+"U-turn"
+],
+"hab": "Defiant",
+"evs": "252 Atk / 6 SpD / 252 Spe",
+"nat": "Jolly"
+},
+{
+"nome": "Braviary",
+"item": "Choice Band / Choice Scarf",
+"golpes": [
+"Brave Bird",
+"Body Slam",
+"Close Combat",
+"U-turn"
+],
+"hab": "Sheer Force",
+"evs": "252 Atk / 6 SpD / 252 Spe",
+"nat": "Jolly"
+}
+]
+}
+}
