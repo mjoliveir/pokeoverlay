@@ -84,7 +84,7 @@ pyinstaller empacotar/PokeMMO-Helper.spec
 
 Para o Android, com o JDK 21 e o Android SDK: `cd android && ./gradlew :app:assembleDebug`. A pasta `android/` só tem as janelas e a captura; a leitura e os dados são os mesmos arquivos de `pokeoverlay/`.
 
-As notas e os movesets ficam em `pokeoverlay/seed/meta.json` e `duelos.bin`. Para refazê-los: `python ferramentas/gerar_meta.py`.
+As notas e os movesets ficam em `pokeoverlay/seed/meta.json` e `duelos.bin`. Para refazê-los: `python ferramentas/gerar_meta.py pokemon_species.csv pokemon.csv`, com as duas tabelas do PokéAPI.
 
 Os testes baixam capturas do projeto [ShakeChecker](https://github.com/ghostpixxel/ShakeChecker) na primeira execução.
 
