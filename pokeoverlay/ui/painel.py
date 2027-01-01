@@ -1,18 +1,22 @@
 """Painel do overlay: topo com os Pokémon da batalha, abas e o conteúdo de cada uma."""
+import re
+
 from PySide6.QtCore import QEvent, QRectF, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QPainter, QPen
-from PySide6.QtWidgets import QGridLayout, QHBoxLayout, QLineEdit, QScrollArea, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QBoxLayout, QGridLayout, QHBoxLayout, QLineEdit, QScrollArea, QVBoxLayout, QWidget
 
 from .. import texto
 from ..batalha import Batalha
 from ..guia import FILTROS, Guia
 from ..pokedb import confrontos, effectiveness
 from . import tema
+from .competitivo import Competitivo, Vagas
 from .pecas import (Barras, BotaoIcone, Elo, Fluxo, Foto, Golpes, Grade, Item, Lutador, Opcao, Selo, coluna, etiquetas, linha, rotulo)
 
-TIERS = "Tiers"
-ABAS = ["Resumo", "Golpes", "Evolução", "Locais", "Dados", TIERS]
-SEMPRE = ("Resumo", TIERS)      # as que existem mesmo sem um Pokémon aberto
+TIME, TIERS = "Time", "Tiers"
+GERAIS = (TIME, TIERS)          # as que não são de um Pokémon só
+ABAS = ["Resumo", "Meta", "Golpes", "Evolução", "Locais", "Dados", TIME, TIERS]
+SEMPRE = ("Resumo", *GERAIS)    # as que existem mesmo sem um Pokémon aberto
 CORES = {"bom": tema.BOM, "certo": tema.CERTO, "medio": tema.MEDIO, "ruim": tema.RUIM}
 JANELA = Qt.Tool | Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.WindowDoesNotAcceptFocus | Qt.NoDropShadowWindowHint
 MIN_W, MIN_H = 312, 270
@@ -53,7 +57,7 @@ class Canto(QWidget):
             self.painel.movido.emit()
 
 
-class Painel(QWidget):
+class Painel(Competitivo, QWidget):
     fechar = Signal()
     maximizar = Signal(bool)            # ocupar a janela do jogo inteira, ou voltar ao tamanho de antes
     pedir = Signal(object)              # precisa dos dados completos deste Pokémon (ou "local:...")
@@ -82,6 +86,7 @@ class Painel(QWidget):
         self._assinatura = None
         self._arraste = None
         self.maximizado, self._corpo = False, None
+        self._iniciar_competitivo()
 
         self.canto = Canto(self)
         self.raiz = QVBoxLayout(self)
@@ -119,15 +124,24 @@ class Painel(QWidget):
         self.raiz.addWidget(self.campo)
 
         self.linha_abas = QWidget()
-        a = QHBoxLayout(self.linha_abas)
-        a.setContentsMargins(0, 0, 0, 0)
-        a.setSpacing(4)
+        # As abas do Pokémon e as gerais ficam lado a lado, ou em duas linhas quando o painel é estreito.
+        fora = QBoxLayout(QBoxLayout.LeftToRight, self.linha_abas)
+        fora.setContentsMargins(0, 0, 0, 0)
+        fora.setSpacing(4)
+        partes = []
+        for _ in range(2):
+            w = QWidget()
+            a = QHBoxLayout(w)
+            a.setContentsMargins(0, 0, 0, 0)
+            a.setSpacing(4)
+            partes.append(a)
+            fora.addWidget(w, 1)
         self.abas = {}
         for n in ABAS:
             b = Opcao(n)
             b.clicked.connect(lambda _=0, n=n: self.trocar_aba(n))
             self.abas[n] = b
-            a.addWidget(b, 1)
+            partes[n in GERAIS].addWidget(b, 1)
         self.raiz.addWidget(self.linha_abas)
 
         self.rolagem = QScrollArea()
@@ -157,6 +171,7 @@ class Painel(QWidget):
     def resizeEvent(self, _):
         self.canto.move(self.width() - 20, self.height() - 20)
         self.canto.raise_()
+        self._arrumar_abas()
         if self._corpo:
             if self._corpo[1] != self.largo:
                 self.montar_corpo()
@@ -165,6 +180,16 @@ class Painel(QWidget):
 
     @property
     def largo(self): return self.width() >= LARGO
+
+    def _arrumar_abas(self):
+        """Com um Pokémon aberto são oito abas: no painel estreito, as gerais descem para uma segunda linha."""
+        tem = self.abas["Meta"].isVisibleTo(self.linha_abas)
+        fora = self.linha_abas.layout()
+        duas = tem and self.width() < 480
+        fora.setDirection(QBoxLayout.TopToBottom if duas else QBoxLayout.LeftToRight)
+        fora.setSpacing(0 if duas else 4)
+        fora.setStretch(0, 6 if tem else 1)
+        fora.setStretch(1, 2)
 
     def _margens(self):
         v, _, inteiro = self._corpo
@@ -262,7 +287,7 @@ class Painel(QWidget):
         self.redesenhar()
 
     def _sair_dos_tiers(self):
-        if self.aba == TIERS:
+        if self.aba in GERAIS:
             self.aba = self._aba_antes
 
     def _grupos(self, lado):
@@ -308,9 +333,10 @@ class Painel(QWidget):
         self.redesenhar()
 
     def chegou_desenho(self, pid):
-        """Na lista de tiers chegam muitos desenhos seguidos: basta repintar, sem montar tudo de novo."""
+        """Na lista de tiers e nos times chegam muitos desenhos seguidos: basta repintar, sem montar tudo de novo."""
         no_topo = {g["id"] for g in self._grupos("adv") + self._grupos("meu")} | {self.consulta}
-        grades = self.rolagem.widget().findChildren(Grade) if self.aba == TIERS and not self.buscando else []
+        grades = [w for c in (Grade, Vagas) for w in self.rolagem.widget().findChildren(c)] if (
+            self.aba in GERAIS and not self.buscando) else []
         for w in grades:
             w.chegou(pid)
         if not grades or pid in no_topo:
@@ -321,10 +347,10 @@ class Painel(QWidget):
         """Abre um Pokémon (número) ou uma página do guia ("golpe:flamethrower")."""
         chave = int(chave) if str(chave).isdigit() else chave
         lado, _ = self._atual()
-        if self.aba == TIERS or lado and not (lado == "busca" and self.consulta == chave):
+        if self.aba in GERAIS or lado and not (lado == "busca" and self.consulta == chave):
             rolado = 0 if self.buscando else self.rolagem.verticalScrollBar().value()
             self.pilha = self.pilha[-30:] + [(self.escolha, self.consulta, self.aba, self.grupo, self.tudo, rolado)]
-        if self.aba == TIERS:
+        if self.aba in GERAIS:
             self.aba = "Resumo"
         self.consulta, self.escolha = chave, ("busca", 0)
         if isinstance(chave, int) or chave.startswith("local:"):
@@ -339,6 +365,7 @@ class Painel(QWidget):
 
     def abrir_busca(self, sim, nomear=None):
         self.buscando, self.nomear, self.filtro = sim, nomear, "tudo"
+        self.para_time = self.para_time and sim
         self.b_busca.setChecked(sim)
         self.campo.blockSignals(True)
         self.campo.clear()
@@ -348,7 +375,7 @@ class Painel(QWidget):
         self._foco(sim)
 
     def trocar_aba(self, n):
-        if n == TIERS and self.aba != TIERS:
+        if n in GERAIS and self.aba not in GERAIS:
             self._aba_antes = self.aba
         self.aba = n
         self.regiao_vista = None
@@ -365,12 +392,16 @@ class Painel(QWidget):
             nome = self.nomear
             self.abrir_busca(False)
             self.apelido.emit(nome, int(chave))
+        elif self.para_time:
+            self.abrir_busca(False)
+            self.por_no_time(int(chave))
         else:
             self.abrir_pagina(chave)
 
     def _resultados(self):
-        if self.nomear:
-            return self.guia.buscar(self.campo.text(), "pokemon", limite=30) if self.campo.text().strip() else []
+        if self.nomear or self.para_time:
+            achou = self.guia.buscar(self.campo.text(), "pokemon", limite=30) if self.campo.text().strip() else []
+            return [b for b in achou if not self.para_time or b["v"] in self.motor.quem and b["v"] not in self.time]
         return self.guia.buscar_ou_tudo(self.campo.text(), self.filtro, self.regiao)
 
     # ------------------------------------------------------------ montagem
@@ -378,20 +409,21 @@ class Painel(QWidget):
         lado, g = self._atual()
         chave = lambda l: [(x["id"], x["raw"], tuple(x["niveis"]), x["sexo"], x["qtd"]) for x in self._grupos(l)]
         outro = self._outro(lado) if g else None
-        sinal = (self.tier, chave("adv"), chave("meu"), self.escolha, self.consulta, self.aba, self.grupo, self.buscando,
+        sinal = (self.tier, self.para_time, chave("adv"), chave("meu"), self.escolha, self.consulta, self.aba, self.grupo, self.buscando,
                  self.nomear, self.filtro, self.tudo, len(self.pilha), self.regiao, self.local_atual, self.regiao_vista, self.batalha.ativa,
                  bool(g and g["id"] and self.db.cached(g["id"])), outro and outro["id"])
         if sinal == self._assinatura:
             return
         self._assinatura = sinal
-        self._montar_topo(*(None, None) if self.aba == TIERS and not self.buscando else (lado, g))
+        self._montar_topo(*(None, None) if self.aba in GERAIS and not self.buscando else (lado, g))
         self.campo.setVisible(self.buscando)
         tem = bool(g and g["id"])
         self.linha_abas.setVisible(not self.buscando)
         for n, b in self.abas.items():
             b.setVisible(tem or n in SEMPRE)
-            b.setChecked(n == (self.aba if tem or self.aba == TIERS else "Resumo"))
+            b.setChecked(n == (self.aba if tem or self.aba in GERAIS else "Resumo"))
             b.update()
+        self._arrumar_abas()
         self.montar_corpo()
 
     def _montar_topo(self, lado, g):
@@ -446,8 +478,9 @@ class Painel(QWidget):
 
     def montar_corpo(self):
         lado, g = self._atual()
-        tiers = self.aba == TIERS and not self.buscando
-        if tiers:
+        geral = self.aba in GERAIS and not self.buscando
+        tiers = geral and self.aba == TIERS
+        if geral:
             lado = g = None
         marca = (self.buscando, self.aba, self.tier if tiers else self.grupo, g and (g["id"] or g.get("guia")), lado,
                  (self.campo.text(), self.filtro) if self.buscando else None)
@@ -467,6 +500,8 @@ class Painel(QWidget):
             self._busca(v)
         elif tiers:
             self._blocos(v, self.guia.tier_list(self.tier))
+        elif geral:
+            self._time(v)
         elif not g:
             self._vazio(v)
         elif g.get("guia"):
@@ -478,7 +513,7 @@ class Painel(QWidget):
             self._desconhecido(v, g)
         else:
             d = self.db.cached(g["id"])
-            {"Resumo": self._resumo, "Golpes": self._golpes, "Evolução": self._evolucao, "Locais": self._locais,
+            {"Resumo": self._resumo, "Meta": self._meta, "Golpes": self._golpes, "Evolução": self._evolucao, "Locais": self._locais,
              "Dados": self._dados}[self.aba](v, lado, g, d)
         v.addStretch(1)
         self.rolagem.setWidget(w)
@@ -557,7 +592,7 @@ class Painel(QWidget):
 
     def _tabela(self, linhas, contra=None, proprios=()):
         w = Golpes(linhas, contra, proprios)
-        w.clicado.connect(lambda n: (c := self.guia.golpe_por_nome(n)) and self.abrir_pagina(c))
+        w.clicado.connect(lambda n: (c := self.guia.golpe_por_nome(re.sub(r"^Hidden Power .*", "Hidden Power", n))) and self.abrir_pagina(c))
         return w
 
     def _esperando(self, v, g):
@@ -599,12 +634,14 @@ class Painel(QWidget):
     def _busca(self, v):
         if self.nomear:
             v.addWidget(rotulo(f"Qual é a espécie de “{self.nomear}”?", 12, tema.FRACO))
+        elif self.para_time:
+            v.addWidget(rotulo("Qual Pokémon entra no time? Digite o nome.", 12, tema.FRACO))
         else:
             self._blocos(v, [{"t": "opcoes", "a": "filtro", "v": [[k, n, k == self.filtro, False] for k, n in FILTROS]}])
         res = self._resultados()
         if self.campo.text().strip() and not res:
             v.addWidget(rotulo("Nada com esse nome até a 5ª geração.", 12, tema.FRACO))
-        if not self.nomear and not self.campo.text().strip() and self.filtro == "tudo":
+        if not (self.nomear or self.para_time) and not self.campo.text().strip() and self.filtro == "tudo":
             v.addWidget(rotulo("Digite o nome em inglês, como aparece no jogo, ou escolha um filtro para ver a lista.", 12, tema.FRACO))
         self._blocos(v, res)
 
