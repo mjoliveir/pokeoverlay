@@ -52,7 +52,7 @@ O Android pede essa última permissão de novo sempre que a captura para, por ex
 
 **Aba Meta:** aparece com um Pokémon aberto. Se ele ainda evolui, ela mostra a nota da forma final e leva até ela.
 
-**Aba Time:** começa com a equipe que está na tela do jogo. Use o X para tirar um Pokémon e uma vaga vazia para colocar outro. Ela mostra o que falta ao time, do que ele sofre, os times recomendados com os seus Pokémon e as trocas que mais ajudam. Cada time vem com a estratégia (como começar, o que fazer no meio e como terminar), a vantagem sobre o seu, o que ainda é perigoso e o motivo de cada Pokémon. "Usar este time" copia um recomendado para você continuar mexendo, e "Usar o time do jogo" desfaz tudo. Dá para montar para o OU, o UU ou o NU.
+**Aba Time:** começa com a equipe que está na tela do jogo. Use o X para tirar um Pokémon e uma vaga vazia para colocar outro. Ela mostra o que falta ao time, do que ele sofre, os times recomendados com os seus Pokémon e as trocas que mais ajudam. Cada time vem com a estratégia (como começar, o que fazer no meio e como terminar), a vantagem sobre o seu, o que ainda é perigoso e o motivo de cada Pokémon. Você escolhe de que regiões ela pode completar o time: começa com a que você está jogando, cada região nova em que você jogar entra sozinha, e "Jogo inteiro" libera todas. Cada Pokémon sugerido diz onde pegar: lugar, nível e chance. "Usar este time" copia um recomendado para você continuar mexendo, e "Usar o time do jogo" desfaz tudo. Dá para montar para o OU, o UU ou o NU.
 
 No celular é igual: toque na Poké Bola, arraste o painel pela faixa de cima e mude o tamanho pelo canto de baixo. Ele guarda um lugar para o celular em pé e outro para deitado.
 
@@ -63,7 +63,7 @@ Se o seu Pokémon tem apelido, o painel pergunta uma vez qual é a espécie e gu
 - As placas da batalha somem durante as animações de golpe. O painel mantém a última leitura nesse tempo.
 - No celular, um nome que esteja embaixo do painel aberto não pode ser lido. Com o painel recolhido ele lê a tela toda, então vale arrastá-lo para um canto livre.
 - Kanto e Unova têm rotas com o mesmo número. Nesses casos ele continua na região em que você já estava.
-- Os golpes são os de Black 2 e White 2, e os locais são os dos jogos originais. O PokeMMO muda alguns.
+- Os golpes são os de Black 2 e White 2, e a lista completa de locais é a dos jogos originais. O PokeMMO muda alguns. O "Onde pegar" e o "No PokeMMO" usam dados do próprio jogo, de agosto de 2026, e mostram só o melhor lugar de cada região.
 - O tier é o de dezembro de 2026, montado a partir das mudanças publicadas no fórum oficial. Ele muda todo mês; o do jogo é sempre o que vale.
 - As notas dos movesets e dos times são estimativas. Elas juntam o tier, os movesets e 55 times de exemplo do fórum oficial e um simulador de duelos no nível 50, que não prevê trocas nem sorte. As listas de movesets do fórum são de outubro de 2023. Quem não está nelas recebe movesets calculados.
 - A equipe é lida na barra de ícones do tema padrão do jogo, com a interface em 100%. Em outro tema ou tamanho, coloque os Pokémon na aba Time. Um Pokémon desmaiado só é reconhecido se o programa já o viu em pé.
@@ -84,12 +84,12 @@ pyinstaller empacotar/PokeMMO-Helper.spec
 
 Para o Android, com o JDK 21 e o Android SDK: `cd android && ./gradlew :app:assembleDebug`. A pasta `android/` só tem as janelas e a captura; a leitura e os dados são os mesmos arquivos de `pokeoverlay/`.
 
-As notas e os movesets ficam em `pokeoverlay/seed/meta.json` e `duelos.bin`. Para refazê-los: `python ferramentas/gerar_meta.py pokemon_species.csv pokemon.csv`, com as duas tabelas do PokéAPI.
+As notas e os movesets ficam em `pokeoverlay/seed/meta.json` e `duelos.bin`. Para refazê-los: `python ferramentas/gerar_meta.py pokemon_species.csv pokemon.csv`, com as duas tabelas do PokéAPI. Os locais de captura: `python ferramentas/gerar_onde.py monsters.json`.
 
 Os testes baixam capturas do projeto [ShakeChecker](https://github.com/ghostpixxel/ShakeChecker) na primeira execução.
 
 ## Créditos
 
-Valores da 5ª geração e quem aprende cada golpe: [PokéAPI](https://github.com/PokeAPI/pokeapi) (BSD). Tiers de PvP: [fórum do PokeMMO](https://forums.pokemmo.com/index.php?/forum/23-competition-alley/). Dados e desenhos: [Pokémon Database](https://pokemondb.net), consultado aos poucos e guardado no seu aparelho. OCR no Linux: [Tesseract](https://github.com/tesseract-ocr/tesseract) (Apache 2.0). OCR no Android: ML Kit, no próprio aparelho. Pokémon é marca da Nintendo, Creatures e GAME FREAK. Este projeto não tem ligação com elas nem com o PokeMMO.
+Valores da 5ª geração e quem aprende cada golpe: [PokéAPI](https://github.com/PokeAPI/pokeapi) (BSD). Tiers de PvP: [fórum do PokeMMO](https://forums.pokemmo.com/index.php?/forum/23-competition-alley/). Dados e desenhos: [Pokémon Database](https://pokemondb.net), consultado aos poucos e guardado no seu aparelho. Locais de captura: lista exportada pelo cliente do PokeMMO, copiada de [PokeMMO-Data](https://github.com/Team-Porygon-PokeMMO/PokeMMO-Data). OCR no Linux: [Tesseract](https://github.com/tesseract-ocr/tesseract) (Apache 2.0). OCR no Android: ML Kit, no próprio aparelho. Pokémon é marca da Nintendo, Creatures e GAME FREAK. Este projeto não tem ligação com elas nem com o PokeMMO.
 
 Licença [MIT](LICENSE).
