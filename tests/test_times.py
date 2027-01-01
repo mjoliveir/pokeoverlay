@@ -101,6 +101,21 @@ def test_regras_dos_tiers(m):
     assert not m.entra("130", "UU") and m.entra("254", "OU") and not m.entra("150", "OU")      # Mewtwo fica fora
 
 
+def test_proibido_no_tier_nao_e_recomendado(m):
+    meus = ["253", "263", "109"]                # Koffing vira Weezing, que é do OU
+    r = calcular(m, meus, "NU")
+    for g in r["grupos"]:
+        for t in g["times"]:
+            assert all(m.entra(m.sets[i]["k"], "NU") for i in t["time"]), nomes(m, t["time"])
+            assert "Sceptile" in nomes(m, t["time"])
+    assert r["grupos"][0]["titulo"] == "Times com os seus que entram no NU"
+    sai, entra, _, onde = r["trocas"][0]
+    assert onde == 2 and m.nome(m.sets[sai]["k"]) == "Weezing" and m.entra(m.sets[entra]["k"], "NU")
+    cheio = calcular(m, ["130", "212", "445", "113", "145", "448"], "UU")
+    assert cheio["grupos"] and all(m.entra(m.sets[t[1]]["k"], "UU") for t in cheio["trocas"])
+    assert calcular(m, ["130"], "NU")["trocas"]
+
+
 def test_quem_compete_sem_evoluir(m):
     assert {m.sets[i]["k"] for i in m.opcoes("113", "OU")} == {"113", "242"}        # Chansey e Blissey
     assert {m.sets[i]["k"] for i in m.opcoes("233", "UU")} == {"233"}               # Porygon2: Porygon-Z é do OU

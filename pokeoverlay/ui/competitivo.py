@@ -480,14 +480,18 @@ def calcular(motor, meu, tier):
     t = motor.ajustar(meu, tier)
     nota = motor.nota_time(t, tier)
     grupos = []
-    if len(t) < TAMANHO:
-        times = motor.recomendar(meu, tier)
+    # Os recomendados só levam quem as regras do tier deixam entrar.
+    podem = [i for i in range(len(t)) if motor.entra(motor.sets[t[i]]["k"], tier)]
+    if len(podem) < TAMANHO:
+        times = motor.recomendar([meu[i] for i in podem], tier)
         if times:
-            grupos.append({"titulo": "Times recomendados" if not meu else "Times com todos os seus", "times": times[:4 if len(meu) < 3 else 3]})
+            titulo = ("Times recomendados" if not podem else "Times com todos os seus" if len(podem) == len(t) else
+                      f"Times com os seus que entram no {tier}")
+            grupos.append({"titulo": titulo, "times": times[:4 if len(podem) < 3 else 3]})
     # Com um time já fraco, completar não resolve: mostra também o que dá para montar só com os melhores dele.
-    bons = sorted(range(len(t)), key=lambda i: -motor.nota[t[i]])[:3 if len(t) == TAMANHO else 2]
+    bons = sorted(podem, key=lambda i: -motor.nota[t[i]])[:3 if len(t) == TAMANHO else 2]
     teto = grupos[0]["times"][0]["nota"] if grupos else nota
-    if len(t) >= 3 and teto < 88:
+    if len(podem) >= 3 and teto < 88:
         ficam = [meu[i] for i in sorted(bons)]
         times = motor.recomendar(ficam, tier, 3)
         if times and times[0]["nota"] > teto + 1:

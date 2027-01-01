@@ -208,13 +208,18 @@ class Motor:
         return sorted(out, key=lambda o: -o["nota"])
 
     def trocas(self, escolhidos, tier, quantas=3):
-        """Trocas em sequência, cada uma a que mais aumenta a nota: [(sai, entra, nota depois, posição)]."""
+        """Trocas em sequência, cada uma a que mais aumenta a nota: [(sai, entra, nota depois, posição)].
+
+        Quem não pode entrar no tier sai primeiro, mesmo que a nota caia."""
         chaves = [k for k in escolhidos[:TAMANHO] if self.opcoes(k, tier)]
         t, out = self.ajustar(chaves, tier), []
         cand, intocaveis = self._candidatos(tier), set()
-        while len(out) < quantas and len(t) > 1:
+        while len(out) < quantas:
             atual, melhor = self.nota_time(t, tier), None
-            for i in range(len(t)):
+            proibidos = [i for i, m in enumerate(t) if not self.entra(self.sets[m]["k"], tier)]
+            if len(t) < 2 and not proibidos:
+                break
+            for i in proibidos or range(len(t)):
                 if i in intocaveis:
                     continue
                 livres = cand[~np.isin(self.num[cand], self.num[t])]
@@ -224,7 +229,7 @@ class Motor:
                 j = int(v.argmax())
                 if melhor is None or v[j] > melhor[0]:
                     melhor = (float(v[j]), i, int(livres[j]))
-            if melhor is None or round(melhor[0]) < atual + 2:
+            if melhor is None or not proibidos and round(melhor[0]) < atual + 2:
                 break
             _, i, novo = melhor
             sai = t[i]
