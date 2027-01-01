@@ -79,6 +79,12 @@ def simbolo(p, r, nome, cor):
     elif nome == "fechar":
         p.drawLine(P(.26, .26), P(.74, .74))
         p.drawLine(P(.74, .26), P(.26, .74))
+    elif nome == "maximizar":
+        p.drawRoundedRect(QRectF(P(.24, .24), P(.76, .76)), 1.5, 1.5)
+        p.drawLine(P(.24, .33), P(.76, .33))
+    elif nome == "restaurar":
+        p.drawRoundedRect(QRectF(P(.2, .38), P(.62, .8)), 1.5, 1.5)
+        p.drawPolyline([P(.38, .36), P(.38, .2), P(.8, .2), P(.8, .62), P(.64, .62)])
     elif nome == "seta":
         p.drawPolyline([P(.2, .5), P(.8, .5)])
         p.drawPolyline([P(.58, .28), P(.8, .5), P(.58, .72)])

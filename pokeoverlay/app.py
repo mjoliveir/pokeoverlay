@@ -20,12 +20,13 @@ from .ui.painel import JANELA, MIN_H, MIN_W, Painel
 from .vision import Reader
 
 log = logging.getLogger("pokeoverlay")
+FOLGA = 6               # em volta do painel maximizado, para se ver que o jogo continua atrás
 
 
 class Preferencias:
     def __init__(self, arquivo=CACHE / "config.json"):
         self.arquivo = arquivo
-        self.d = {"ancora": None, "tamanho": None, "apelidos": {}, "regiao": "hoenn"}
+        self.d = {"ancora": None, "tamanho": None, "maximizado": False, "apelidos": {}, "regiao": "hoenn"}
         try:
             self.d.update(json.loads(arquivo.read_text("utf8")))
         except (OSError, ValueError):
@@ -168,6 +169,7 @@ class Overlay(QObject):
         self.icone.movido.connect(lambda: self._guardar(self.icone))
         self.painel.movido.connect(lambda: self._guardar(self.painel))
         self.painel.fechar.connect(lambda: self.abrir(False))
+        self.painel.maximizar.connect(self.maximizar)
         self.painel.pedir.connect(self.pedir)
         self.painel.pedir_sprite.connect(self.pedir_sprite)
         self.painel.apelido.connect(self.guardar_apelido)
@@ -264,9 +266,16 @@ class Overlay(QObject):
         r = self.rect
         lado, dx, y = self._ancora()
         w, h = self._tamanho(y)
+        cheio = self.prefs["maximizado"]
+        if cheio:
+            w, h = max(MIN_W, r.width() - 2 * FOLGA), max(MIN_H, r.height() - 2 * FOLGA)
+        if cheio != self.painel.maximizado:
+            self.painel.marcar_maximizado(cheio)
         if (self.painel.width(), self.painel.height()) != (w, h):
             self.painel.resize(w, h)
-        for j, jw, jh in ((self.painel, w, h), (self.icone, Icone.LADO, Icone.LADO)):
+        if cheio:
+            self.painel.move(r.x() + FOLGA, r.y() + FOLGA)
+        for j, jw, jh in ((self.painel, w, h), (self.icone, Icone.LADO, Icone.LADO))[cheio:]:
             x = dx if lado == "e" else r.width() - dx - jw
             j.move(r.x() + max(2, min(x, r.width() - jw - 2)), r.y() + max(2, min(y, r.height() - jh - 2)))
 
@@ -282,10 +291,15 @@ class Overlay(QObject):
         self._posicionar()
 
     def posicao_original(self):
-        self.prefs.d.update(ancora=None, tamanho=None)
+        self.prefs.d.update(ancora=None, tamanho=None, maximizado=False)
         self.prefs.salvar()
         if self.rect:
             self._posicionar()
+
+    def maximizar(self, sim):
+        """Ocupa a janela do jogo; o lugar e o tamanho de antes continuam guardados para a volta."""
+        self.prefs["maximizado"] = sim
+        self._posicionar()
 
     def abrir(self, sim):
         if not sim and self.painel.buscando:

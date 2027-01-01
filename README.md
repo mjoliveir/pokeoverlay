@@ -43,7 +43,7 @@ O Android pede essa última permissão de novo sempre que a captura para, por ex
 
 1. Abra o PokeMMO e o PokeOverlay, em qualquer ordem.
 2. Clique na Poké Bola que aparece dentro do jogo. Ela acende quando há uma batalha.
-3. Arraste o ícone ou o topo do painel para mudar de lugar, e o canto de baixo para mudar o tamanho. Ele lembra.
+3. Arraste o ícone ou o topo do painel para mudar de lugar, e o canto de baixo para mudar o tamanho. O quadradinho embaixo do X maximiza: o painel ocupa a janela do jogo, e outro clique volta ao tamanho de antes. Ele lembra.
 4. Clique na lupa para buscar. Os nomes são em inglês, como no jogo, mas "fogo", "rota 110" e "tm35" também funcionam. Clicar em um golpe, em uma habilidade ou em um Pokémon abre a página dele, e "Voltar" retorna.
 5. Clique com o botão direito no ícone para voltar à posição original ou sair.
 
