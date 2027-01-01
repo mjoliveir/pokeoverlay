@@ -1,6 +1,6 @@
 """Ponta a ponta no Linux: abre uma janela X11 com uma captura real no lugar do jogo e roda o programa empacotado.
 
-Uso: python tests/e2e_linux.py caminho/do/PokeOverlay  (com um servidor X e um gerenciador de janelas ativos)
+Uso: python tests/e2e_linux.py caminho/do/PokeMMO-Helper  (com um servidor X e um gerenciador de janelas ativos)
 """
 import json
 import os
@@ -69,7 +69,7 @@ def main(binario):
     try:
         def icone():
             "o ícone não apareceu sobre o jogo"
-            return [j for j in janelas(d, "PokeOverlay") if j[2:] == (40, 40)]
+            return [j for j in janelas(d, "PokeMMO Helper") if j[2:] == (40, 40)]
         x, y, w, h = espera(icone)[0]
         print("ícone em", (x, y))
         time.sleep(4)
@@ -77,7 +77,7 @@ def main(binario):
 
         def painel():
             "o painel não abriu"
-            return [j for j in janelas(d, "PokeOverlay") if j[2] > 300]
+            return [j for j in janelas(d, "PokeMMO Helper") if j[2] > 300]
         print("painel em", espera(painel)[0])
 
         def fichas():

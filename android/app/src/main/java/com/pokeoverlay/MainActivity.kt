@@ -44,7 +44,7 @@ class MainActivity : Activity() {
             col.addView(v, LinearLayout.LayoutParams(w, h).apply { topMargin = dp(cima); gravity = Gravity.CENTER_HORIZONTAL })
         add(ImageView(this).apply { setImageResource(R.mipmap.icone) }, 0, dp(84), dp(84))
         add(TextView(this).apply {
-            text = "PokeOverlay"; textSize = 24f; setTextColor(Color.WHITE); typeface = Typeface.DEFAULT_BOLD
+            text = "PokeMMO Helper"; textSize = 24f; setTextColor(Color.WHITE); typeface = Typeface.DEFAULT_BOLD
         }, 10)
         texto = TextView(this).apply {
             textSize = 16f; setTextColor(0xFFC4C9D0.toInt()); gravity = Gravity.CENTER; setLineSpacing(0f, 1.15f)
@@ -90,7 +90,7 @@ class MainActivity : Activity() {
         }
         texto.text = when {
             Servico.ligado -> "Ligado. Toque na Poké Bola que flutua na tela para abrir o painel."
-            !pode -> "Primeiro o Android vai pedir para o app aparecer sobre os outros. Procure o PokeOverlay na lista, ative e volte."
+            !pode -> "Primeiro o Android vai pedir para o app aparecer sobre os outros. Procure o PokeMMO Helper na lista, ative e volte."
             else -> "O Android vai pedir para capturar a tela. É assim que o app lê os nomes na batalha. As imagens não saem do celular."
         }
     }

@@ -67,7 +67,7 @@ class Painel(QWidget):
         self.db, self.prefs, self.guia = db, prefs, Guia(db)
         self.setAttribute(Qt.WA_TranslucentBackground)
         self.setAttribute(Qt.WA_ShowWithoutActivating)
-        self.setWindowTitle("PokeOverlay")
+        self.setWindowTitle("PokeMMO Helper")
         self.setMinimumSize(MIN_W, MIN_H)
         self.batalha = Batalha()
         self.regiao, self.local_atual, self.regiao_vista = "hoenn", "", None
@@ -414,7 +414,7 @@ class Painel(QWidget):
                           ("busca", 0))
             n += 1
         if not n:
-            t = rotulo("PokeOverlay", 14, None, True, False, 4)
+            t = rotulo("PokeMMO Helper", 14, None, True, False, 4)
             t.setAttribute(Qt.WA_TransparentForMouseEvents)
             self.lut.addWidget(t)
         if not n or self.maximizado:

@@ -1,18 +1,19 @@
 #!/bin/sh
-# Coloca o PokeOverlay no menu de aplicativos do seu usuário. Não precisa de sudo.
+# Coloca o PokeMMO Helper no menu de aplicativos do seu usuário. Não precisa de sudo.
 set -e
 cd "$(dirname "$0")"
 dados="${XDG_DATA_HOME:-$HOME/.local/share}"
 mkdir -p "$HOME/.local/bin" "$dados/applications" "$dados/icons/hicolor/256x256/apps"
-install -m755 PokeOverlay "$HOME/.local/bin/PokeOverlay"
+install -m755 PokeMMO-Helper "$HOME/.local/bin/PokeMMO-Helper"
+rm -f "$HOME/.local/bin/PokeOverlay"      # o nome do programa até a versão 1.2.0
 install -m644 pokeoverlay.png "$dados/icons/hicolor/256x256/apps/pokeoverlay.png"
 cat > "$dados/applications/pokeoverlay.desktop" <<FIM
 [Desktop Entry]
 Type=Application
-Name=PokeOverlay
+Name=PokeMMO Helper
 Comment=Informações dos Pokémon da batalha, dentro do PokeMMO
-Exec="$HOME/.local/bin/PokeOverlay"
+Exec="$HOME/.local/bin/PokeMMO-Helper"
 Icon=pokeoverlay
 Categories=Game;Utility;
 FIM
-echo "Pronto. Procure por PokeOverlay no menu de aplicativos."
+echo "Pronto. Procure por PokeMMO Helper no menu de aplicativos."
