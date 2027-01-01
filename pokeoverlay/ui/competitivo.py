@@ -165,6 +165,7 @@ class Competitivo:
         self.meu_time = self._pref("time", None)            # None: segue o time do jogo
         self.tier_time = self._pref("time_tier", "OU")
         self.para_time, self.aberto_time = False, PRIMEIRO  # escolhendo na busca; time com os detalhes à mostra
+        self._regioes = self._pref("regioes", None)         # de onde completar o time; None: só a atual; []: o jogo inteiro
         self._contas, self._contando = {}, None
         self._fila = ThreadPoolExecutor(1)
         self._pronto = Pronto()
@@ -195,6 +196,48 @@ class Competitivo:
         self.sem_nome = sum(p == 0 for p in pids)
         if self.meu_time is None and self.aba == "Time":
             self._refazer()
+
+    # ------------------------------------------------------------ regiões
+    @property
+    def regioes(self):
+        """Regiões de onde completar o time, a atual primeiro. Vazia: o jogo inteiro."""
+        r = [self.regiao] if self._regioes is None else self._regioes
+        return sorted((x for x in texto.REGIOES if x in r), key=lambda x: x != self.regiao)
+
+    def mudar_regiao(self, nova):
+        """O jogador chegou a outra região: ela entra na lista das que ele já abriu."""
+        if nova != self.regiao and self._regioes != [] and nova not in self.regioes:
+            self._guardar_regioes(self.regioes + [nova])
+        self.regiao = nova
+
+    def _guardar_regioes(self, r):
+        self._regioes = self.prefs["regioes"] = [x for x in texto.REGIOES if x in r]
+        self.aberto_time = PRIMEIRO
+
+    def _marcar_regiao(self, r):
+        atuais = self.regioes
+        self._guardar_regioes([] if not r else [x for x in atuais if x != r] if r in atuais else atuais + [r])
+        self._refazer()
+
+    def _nomes_regioes(self, r):
+        nomes = [texto.REGIOES[x][0] for x in r]
+        return " ou ".join([", ".join(nomes[:-1]), nomes[-1]] if len(nomes) > 1 else nomes)
+
+    def _onde(self, c):
+        """Uma linha com o lugar de captura; `c` vem de Motor.captura."""
+        if not c:
+            return "não aparece na natureza. Vem de evento, fóssil, presente ou troca."
+        pid, r, (lugar, jeito, de, ate, chance) = c
+        return (f"{self.db.by_id[pid]['name']} em {lugar}, {texto.REGIOES[r][0]}, {jeito}, nível {de if de == ate else f'{de} a {ate}'}" +
+                (f", chance de {chance}." if chance else "."))
+
+    def _captura(self, i):
+        """O melhor lugar para pegar o Pokémon do moveset `i`, de preferência onde o jogador está."""
+        pid = self.motor.quem[self.motor.sets[i]["k"]][0]
+        return self.motor.captura(pid, [self.regiao]) or self.motor.captura(pid, self.regioes) or self.motor.captura(pid)
+
+    def _chave(self):
+        return tuple(self.time), self.tier_time, tuple(self.regioes)
 
     def _refazer(self):
         self._assinatura = None
@@ -232,7 +275,7 @@ class Competitivo:
     # ------------------------------------------------------------ contas em segundo plano
     def _contas_do_time(self):
         """O resultado para o time de agora, ou None enquanto calcula."""
-        chave = (tuple(self.time), self.tier_time)
+        chave = self._chave()
         if chave in self._contas:
             return self._contas[chave]
         if self._contando != chave:
@@ -241,7 +284,7 @@ class Competitivo:
 
             def conta():
                 try:
-                    r = calcular(motor, list(chave[0]), chave[1])
+                    r = calcular(motor, list(chave[0]), chave[1], chave[2])
                 except Exception:
                     log.exception("conta do time %s", chave)
                     r = {"erro": True}
@@ -255,7 +298,7 @@ class Competitivo:
         self._contas[chave] = r
         if self._contando == chave:
             self._contando = None
-        if self.aba == "Time" and not self.buscando and chave == (tuple(self.time), self.tier_time):
+        if self.aba == "Time" and not self.buscando and chave == self._chave():
             self.montar_corpo()
 
     # ------------------------------------------------------------ aba Time
@@ -264,7 +307,7 @@ class Competitivo:
         w.setLayout(fl)
         for k, nome in opcoes:
             b = Opcao(nome, True)
-            b.setChecked(k == atual)
+            b.setChecked(k in atual if isinstance(atual, list) else k == atual)
             b.clicked.connect(lambda _=0, k=k: ao_clicar(k))
             fl.addWidget(b)
         v.addWidget(w)
@@ -340,6 +383,7 @@ class Competitivo:
         if acoes:
             self._botoes(v, acoes)
         if r is None:
+            self._escolha_regioes(direita)
             direita.addWidget(rotulo("Calculando as melhores combinações…", 12, tema.FRACO))
         elif r.get("erro"):
             direita.addWidget(rotulo("Não consegui calcular este time. O erro ficou anotado no log.", 12, tema.RUIM))
@@ -348,6 +392,7 @@ class Competitivo:
                 self._explicacao(v, r["explica"], True)
             if meus:
                 self._analise(v, r, meus)
+            self._escolha_regioes(direita)
             self._recomendados(direita, r, meus)
             if self.aberto_time == PRIMEIRO and direita is not esquerda and r["grupos"]:
                 self._titulo(v, "Por que cada um do primeiro time")
@@ -355,10 +400,19 @@ class Competitivo:
         fim = direita if direita is not esquerda else v
         fim.addWidget(rotulo(f"As notas juntam o tier e os movesets do fórum oficial ({m.mes}), {m.n_times} times de exemplo e um simulador de "
                              f"duelos no nível 50 contra os {len(m.col[tier])} Pokémon do {tier}. São uma estimativa: o simulador não prevê "
-                             "trocas nem sorte.", 11, tema.FRACO, topo=6))
+                             "trocas nem sorte. Os textos da estratégia são montados pelo programa a partir dos golpes, itens e duelos de cada time; "
+                             "não foram escritos por um jogador. Locais de captura: dados do próprio jogo, de agosto de 2026.",
+                             11, tema.FRACO, topo=6))
         if direita is not esquerda:
             esquerda.addStretch(1)
             direita.addStretch(1)
+
+    def _escolha_regioes(self, v):
+        atuais = self.regioes
+        self._titulo(v, "Completar com Pokémon de")
+        self._pilulas(v, [("", "Jogo inteiro")] + [(r, n) for r, (n, _) in texto.REGIOES.items()], atuais or [""], self._marcar_regiao)
+        v.addWidget(rotulo(f"Só entram os que dá para capturar em {self._nomes_regioes(atuais)}, e os seus continuam. Região nova em que você "
+                           "jogar entra sozinha." if atuais else "Entram todos, mesmo os que você ainda não consegue capturar.", 12, tema.FRACO))
 
     def _analise(self, v, r, meus):
         a, m = r["analise"], self.motor
@@ -377,6 +431,8 @@ class Competitivo:
 
     def _recomendados(self, v, r, meus):
         m = self.motor
+        if not r["grupos"] and len(meus) < TAMANHO:
+            v.addWidget(rotulo(f"Não há Pokémon suficientes do {self.tier_time} nessas regiões para completar o time. Marque outra.", 12, tema.MEDIO))
         for g, grupo in enumerate(r["grupos"]):
             self._titulo(v, grupo["titulo"])
             if grupo.get("porque"):
@@ -400,7 +456,7 @@ class Competitivo:
                 w = Item(f"{antes}  →  {m.nome(k)}", (), None, f"O time vai a {letra(n)} ({n} de 99)")
                 w.clicked.connect(lambda _=0, novo=list(meus): self._mudar_time(novo))
                 v.addWidget(w)
-                v.addWidget(rotulo(porque, 12, tema.FRACO))
+                v.addWidget(rotulo(f"{porque} Onde pegar: {self._onde(self._captura(entra))}", 12, tema.FRACO))
         elif not r["grupos"]:
             self._titulo(v, "Nada a melhorar")
             v.addWidget(rotulo("Não achei nenhuma troca que aumente a nota deste time.", 12, tema.FRACO))
@@ -416,6 +472,13 @@ class Competitivo:
         v.addWidget(linha("Vantagem", rotulo(e["vantagem"], 12, tema.BOM)))
         if e["cuidado"]:
             v.addWidget(linha("Cuidado", rotulo(e["cuidado"], 12, tema.MEDIO)))
+        pegar = []
+        for i in e["novos"]:
+            c = self._captura(i)
+            pegar.append(f"{self.db.by_id[c[0]]['name']} em {c[2][0]} ({texto.REGIOES[c[1]][0]})" if c else
+                         f"{self.motor.nome(self.motor.sets[i]['k'])} não aparece na natureza")
+        if pegar:
+            v.addWidget(linha("Onde pegar", rotulo("; ".join(pegar) + ".", 12)))
         if detalhes:
             self._cada_um(v, e)
 
@@ -425,6 +488,8 @@ class Competitivo:
             s = m.sets[i]
             v.addWidget(rotulo(f"{m.nome(s['k'])}: {s['e']}", 12, None, True, topo=6))
             v.addWidget(rotulo(porque, 12))
+            if i in e["novos"]:
+                v.addWidget(rotulo("Onde pegar: " + self._onde(self._captura(i)), 12, tema.CERTO))
             v.addWidget(rotulo("Golpes: " + ", ".join(n for n, _ in m.golpes(i)) + f". Item: {' ou '.join(s['i'])}.", 12, tema.FRACO))
 
     # ------------------------------------------------------------ aba Meta
@@ -494,7 +559,7 @@ class Competitivo:
             v.addWidget(linha("EVs", ", ".join(evs)))
 
 
-def calcular(motor, meu, tier):
+def calcular(motor, meu, tier, regioes=()):
     """Tudo que a aba Time mostra sobre um time. Roda fora da interface."""
     meu = [k for k in meu if k in motor.quem and motor.opcoes(k, tier)]
     t = motor.ajustar(meu, tier)
@@ -503,7 +568,7 @@ def calcular(motor, meu, tier):
     # Os recomendados só levam quem as regras do tier deixam entrar.
     podem = [i for i in range(len(t)) if motor.entra(motor.sets[t[i]]["k"], tier)]
     if len(podem) < TAMANHO:
-        times = motor.recomendar([meu[i] for i in podem], tier)
+        times = motor.recomendar([meu[i] for i in podem], tier, regioes=regioes)
         if times:
             titulo = ("Times recomendados" if not podem else "Times com todos os seus" if len(podem) == len(t) else
                       f"Times com os seus que entram no {tier}")
@@ -513,7 +578,7 @@ def calcular(motor, meu, tier):
     teto = grupos[0]["times"][0]["nota"] if grupos else nota
     if len(podem) >= 3 and teto < 88:
         ficam = [meu[i] for i in sorted(bons)]
-        times = motor.recomendar(ficam, tier, 3)
+        times = motor.recomendar(ficam, tier, 3, regioes)
         if times and times[0]["nota"] > teto + 1:
             nomes = [motor.nome(motor.sets[t[i]]["k"]) for i in sorted(bons)]
             for g in grupos:
@@ -526,7 +591,7 @@ def calcular(motor, meu, tier):
             seus = [i for i in x["time"] if i not in x["novos"]]
             x["explica"] = exp.time(x["time"], seus, t)
     trocas, agora = [], [motor.sets[i]["k"] for i in t]
-    for sai, entra, n, onde in motor.trocas(meu, tier):
+    for sai, entra, n, onde in motor.trocas(meu, tier, regioes=regioes):
         agora[onde] = motor.sets[entra]["k"]
         novo = motor.ajustar(agora, tier)
         trocas.append((sai, entra, n, onde, exp.porque(entra, novo, [i for i in novo if i != entra])))

@@ -116,6 +116,31 @@ def test_proibido_no_tier_nao_e_recomendado(m):
     assert calcular(m, ["130"], "NU")["trocas"]
 
 
+def test_so_das_regioes_marcadas(m):
+    for r in ("kanto", "johto", "hoenn", "sinnoh", "unova"):
+        for tier in ("OU", "UU", "NU"):
+            times = m.recomendar(["253"], tier, 2, [r])
+            assert times, (r, tier)
+            for t in times:
+                assert "Sceptile" in nomes(m, t["time"])        # o do jogador fica, venha de onde vier
+                for i in t["novos"]:
+                    c = m.captura(int(m.num[i]), [r])
+                    assert c and c[1] == r, (r, m.nome(m.sets[i]["k"]))
+    r = calcular(m, ["130", "253", "263", "109", "133", "267"], "OU", ("hoenn",))
+    assert r["trocas"] and all(m.captura(int(m.num[t[1]]), ["hoenn"]) for t in r["trocas"])
+
+
+def test_onde_capturar(m):
+    assert m.captura(376)[0] == 374                         # Metagross vem de Beldum
+    assert m.captura(445, ["hoenn"]) is None and m.captura(445, ["hoenn", "sinnoh"])[1] == "sinnoh"     # Garchomp
+    assert m.captura(145) is None                           # Zapdos não aparece na natureza
+    assert m.captura(130, ["hoenn", "kanto"])[1] == "hoenn"     # a primeira região da lista tem preferência
+    for p, regioes in m.onde.items():
+        for r, (lugar, jeito, de, ate, chance) in regioes.items():
+            assert r in ("kanto", "johto", "hoenn", "sinnoh", "unova") and lugar and jeito and 1 <= de <= ate <= 100, (p, r)
+            assert not chance or 0 < float(chance.rstrip("%")) <= 100
+
+
 def test_quem_compete_sem_evoluir(m):
     assert {m.sets[i]["k"] for i in m.opcoes("113", "OU")} == {"113", "242"}        # Chansey e Blissey
     assert {m.sets[i]["k"] for i in m.opcoes("233", "UU")} == {"233"}               # Porygon2: Porygon-Z é do OU

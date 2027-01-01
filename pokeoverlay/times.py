@@ -42,6 +42,13 @@ class Motor:
         self.alvos = d["alvos"]                         # [tier, chave, peso]
         n = len(self.sets)
         self.duelos = np.frombuffer((SEED / "duelos.bin").read_bytes(), np.uint8).reshape(n, -1).astype(np.float32) / 255
+        self.onde = json.loads((SEED / "onde.json").read_text("utf8"))         # {número: {região: [lugar, jeito, nível, nível, chance]}}
+        antes = {}
+        for p, finais in self.finais.items():
+            for f in finais:
+                antes.setdefault(f, []).append(int(p))
+        # De quais números cada um pode vir: ele mesmo ou uma forma anterior que se captura e evolui.
+        self.vem = {pid: [pid] + [p for p in antes.get(pid, []) if p != pid] for pid in {q[0] for q in self.quem.values()}}
         self.linhas = {}
         for i, s in enumerate(self.sets):
             self.linhas.setdefault(s["k"], []).append(i)
@@ -86,6 +93,16 @@ class Motor:
     def vira(self, pid):
         """Até onde ele evolui: [números]. Ele mesmo, se já está no fim."""
         return [f for f in self.finais.get(str(pid), [pid]) if self.chaves(f)] or [pid]
+
+    def captura(self, pid, regioes=()):
+        """Onde pegar: (número de quem se captura, região, [lugar, jeito, nível, nível, chance]) ou None.
+
+        Com `regioes`, só nelas, na ordem dada; sem, em qualquer uma."""
+        achados = [(r, p, d) for p in self.vem.get(pid, [pid]) for r, d in self.onde.get(str(p), {}).items() if not regioes or r in regioes]
+        if not achados:
+            return None
+        r, p, d = max(achados, key=lambda x: (-list(regioes).index(x[0]) if regioes else 0, float(x[2][4].rstrip("%") or 0)))
+        return p, r, d
 
     def entra(self, k, tier):
         """Se as regras do tier aceitam este Pokémon: cada tier só recebe os dele e os de baixo."""
@@ -156,14 +173,15 @@ class Motor:
         return t
 
     # ------------------------------------------------------------ busca dos melhores times
-    def _candidatos(self, tier):
+    def _candidatos(self, tier, regioes=()):
         n = ORDEM.index(tier)
         ok = (self.nivel >= n) & (self.nivel < min(n + 2, len(ORDEM) - 1)) & np.array([s["f"] == 1 for s in self.sets])
+        if regioes:
+            ok &= np.isin(self.num, [p for p in self.vem if self.captura(p, regioes)])
         return np.nonzero(ok)[0]
 
-    def _completar(self, fixos, tier, gosto="", largura=9):
+    def _completar(self, fixos, tier, gosto="", cand=None, largura=9):
         """Busca em feixe: a cada vaga, guarda só os times parciais mais promissores."""
-        cand = self._candidatos(tier)
         feixe = [tuple(fixos)]
         for _ in range(TAMANHO - len(fixos)):
             novos = {}
@@ -178,14 +196,18 @@ class Motor:
             feixe = [t for _, t in sorted(novos.values(), key=lambda x: -x[0])[:largura]]
         return feixe
 
-    def recomendar(self, escolhidos, tier, quantos=4):
-        """Times completos que mantêm os escolhidos: [{"nota", "estilo", "time", "novos"}], os melhores primeiro."""
+    def recomendar(self, escolhidos, tier, quantos=4, regioes=()):
+        """Times completos que mantêm os escolhidos: [{"nota", "estilo", "time", "novos"}], os melhores primeiro.
+
+        Com `regioes`, os outros são só os que dá para capturar nelas."""
         fixos = self.ajustar(escolhidos[:TAMANHO], tier)
         if len(fixos) >= TAMANHO:
             return []
-        achados = []
+        achados, cand = [], self._candidatos(tier, regioes)
+        if len(set(self.num[cand]) - set(self.num[fixos] if fixos else [])) < TAMANHO - len(fixos):
+            return []
         for estilo, gosto in ESTILOS:
-            for t in self._completar(fixos, tier, gosto):
+            for t in self._completar(fixos, tier, gosto, cand):
                 achados.append((self.nota_time(list(t), tier), estilo, t))
         prontos = {}
 
@@ -207,13 +229,13 @@ class Motor:
                 break
         return sorted(out, key=lambda o: -o["nota"])
 
-    def trocas(self, escolhidos, tier, quantas=3):
+    def trocas(self, escolhidos, tier, quantas=3, regioes=()):
         """Trocas em sequência, cada uma a que mais aumenta a nota: [(sai, entra, nota depois, posição)].
 
         Quem não pode entrar no tier sai primeiro, mesmo que a nota caia."""
         chaves = [k for k in escolhidos[:TAMANHO] if self.opcoes(k, tier)]
         t, out = self.ajustar(chaves, tier), []
-        cand, intocaveis = self._candidatos(tier), set()
+        cand, intocaveis = self._candidatos(tier, regioes), set()
         while len(out) < quantas:
             atual, melhor = self.nota_time(t, tier), None
             proibidos = [i for i, m in enumerate(t) if not self.entra(self.sets[m]["k"], tier)]
@@ -223,6 +245,8 @@ class Motor:
                 if i in intocaveis:
                     continue
                 livres = cand[~np.isin(self.num[cand], self.num[t])]
+                if not len(livres):
+                    continue
                 lote = np.repeat([t], len(livres), 0)
                 lote[:, i] = livres
                 v = self._total(lote, tier)

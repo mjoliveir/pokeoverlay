@@ -224,7 +224,7 @@ class Explicador:
 
     def time(self, t, seus=(), hoje=()):
         seus = list(seus)
-        return {"estilo": self.estilo(t), "plano": self.plano(t), "vantagem": self.vantagem(t, list(hoje)), "cuidado": self.cuidado(t),
+        return {"novos": [i for i in t if i not in seus], "estilo": self.estilo(t), "plano": self.plano(t), "vantagem": self.vantagem(t, list(hoje)), "cuidado": self.cuidado(t),
                 "cada": [(i, self.porque(i, t, seus)) for i in t]}
 
 

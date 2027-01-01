@@ -28,7 +28,7 @@ class Preferencias:
     def __init__(self, arquivo=CACHE / "config.json"):
         self.arquivo = arquivo
         self.d = {"ancora": None, "tamanho": None, "maximizado": False, "apelidos": {}, "regiao": "hoenn", "time": None,
-                  "time_tier": "OU"}
+                  "time_tier": "OU", "regioes": None}
         try:
             self.d.update(json.loads(arquivo.read_text("utf8")))
         except (OSError, ValueError):
@@ -328,7 +328,8 @@ class Overlay(QObject):
 
     def _regiao(self, regs, nome):
         if self.reg.atualizar(regs, nome):
-            self.painel.regiao, self.painel.local_atual = self.reg.atual, self.reg.local
+            self.painel.mudar_regiao(self.reg.atual)
+            self.painel.local_atual = self.reg.local
             if self.prefs["regiao"] != self.reg.atual:
                 self.prefs["regiao"] = self.reg.atual
             self.painel.redesenhar()
