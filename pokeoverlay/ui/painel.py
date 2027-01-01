@@ -1,7 +1,7 @@
 """Painel do overlay: topo com os Pokémon da batalha, abas e o conteúdo de cada uma."""
 from PySide6.QtCore import QEvent, QRectF, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QPainter, QPen
-from PySide6.QtWidgets import QHBoxLayout, QLineEdit, QScrollArea, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QGridLayout, QHBoxLayout, QLineEdit, QScrollArea, QVBoxLayout, QWidget
 
 from .. import texto
 from ..batalha import Batalha
@@ -13,6 +13,8 @@ from .pecas import (Barras, BotaoIcone, Elo, Fluxo, Foto, Golpes, Item, Lutador,
 ABAS = ["Resumo", "Golpes", "Evolução", "Locais", "Dados"]
 JANELA = Qt.Tool | Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.WindowDoesNotAcceptFocus | Qt.NoDropShadowWindowHint
 MIN_W, MIN_H = 312, 270
+LARGO = 760             # daqui para cima a ficha cabe em duas colunas
+MAX_TEXTO = 1000        # linhas mais compridas que isso cansam de ler: o conteúdo fica no meio
 
 
 def limpar(layout):
@@ -50,6 +52,7 @@ class Canto(QWidget):
 
 class Painel(QWidget):
     fechar = Signal()
+    maximizar = Signal(bool)            # ocupar a janela do jogo inteira, ou voltar ao tamanho de antes
     pedir = Signal(object)              # precisa dos dados completos deste Pokémon (ou "local:...")
     pedir_sprite = Signal(int)
     apelido = Signal(str, int)          # apelido lido na tela -> espécie escolhida
@@ -74,6 +77,7 @@ class Painel(QWidget):
         self.erros, self._inimigos = {}, set()
         self._assinatura = None
         self._arraste = None
+        self.maximizado, self._corpo = False, None
 
         self.canto = Canto(self)
         self.raiz = QVBoxLayout(self)
@@ -93,8 +97,13 @@ class Painel(QWidget):
         self.b_busca.clicked.connect(lambda: self.abrir_busca(not self.buscando))
         self.b_fechar = BotaoIcone("fechar", "Recolher")
         self.b_fechar.clicked.connect(self.fechar)
-        h.addWidget(self.b_busca, 0, Qt.AlignTop)
-        h.addWidget(self.b_fechar, 0, Qt.AlignTop)
+        self.b_max = BotaoIcone("maximizar", "Maximizar")
+        self.b_max.clicked.connect(lambda: self.maximizar.emit(not self.maximizado))
+        botoes = QWidget()
+        self.botoes = QGridLayout(botoes)
+        self.botoes.setContentsMargins(0, 0, 0, 0)
+        self.botoes.setSpacing(5)
+        h.addWidget(botoes, 0, Qt.AlignTop)
         self.raiz.addWidget(self.topo)
 
         self.campo = QLineEdit()
@@ -138,12 +147,46 @@ class Painel(QWidget):
         p.drawRoundedRect(QRectF(self.rect()).adjusted(.5, .5, -.5, -.5), 10, 10)
         p.setPen(QPen(QColor(255, 255, 255, 70), 1.3))
         w, h = self.width(), self.height()
-        for d in (5, 9):
+        for d in (5, 9) if not self.maximizado else ():
             p.drawLine(w - 4 - d, h - 5, w - 5, h - 4 - d)
 
     def resizeEvent(self, _):
         self.canto.move(self.width() - 20, self.height() - 20)
         self.canto.raise_()
+        if self._corpo:
+            if self._corpo[1] != self.largo:
+                self.montar_corpo()
+            else:
+                self._margens()
+
+    @property
+    def largo(self): return self.width() >= LARGO
+
+    def _margens(self):
+        v, _, inteiro = self._corpo
+        sobra = max(0, self.width() - 28 - MAX_TEXTO) // 2
+        self.linha_abas.layout().setContentsMargins(sobra, 0, sobra, 0)
+        sobra = 0 if inteiro else sobra
+        v.setContentsMargins(3 + sobra, 4, 7 + sobra, 10)
+
+    def marcar_maximizado(self, sim):
+        self.maximizado = sim
+        self.b_max.nome = "restaurar" if sim else "maximizar"
+        dica = "Voltar ao tamanho de antes" if sim else "Maximizar"
+        self.b_max.setToolTip(dica)
+        self.b_max.setAccessibleName(dica)
+        self.canto.setVisible(not sim)
+        self._assinatura = None
+        self.redesenhar()
+        self.update()
+
+    def _arrumar_botoes(self, em_linha):
+        """Lado a lado quando sobra largura; senão em duas linhas, para não apertar os Pokémon do topo."""
+        for b, lugar in ((self.b_busca, (0, 0)), (self.b_max, (0, 1) if em_linha else (1, 1)),
+                         (self.b_fechar, (0, 2) if em_linha else (0, 1))):
+            self.botoes.removeWidget(b)
+            self.botoes.addWidget(b, *lugar)
+        self.botoes.setHorizontalSpacing(5)
 
     def eventFilter(self, o, e):
         t = e.type()
@@ -153,6 +196,12 @@ class Painel(QWidget):
             elif t == QEvent.KeyPress and e.key() == Qt.Key_Escape:
                 self.abrir_busca(False)
                 return True
+            return False
+        if t == QEvent.MouseButtonDblClick and e.button() == Qt.LeftButton and not isinstance(o, Lutador):
+            self._arraste = None
+            self.maximizar.emit(not self.maximizado)
+            return True
+        if self.maximizado:             # não há para onde arrastar
             return False
         # Arrastar por qualquer ponto do topo, inclusive em cima dos botões dos Pokémon.
         if t == QEvent.MouseButtonPress and e.button() == Qt.LeftButton:
@@ -344,7 +393,9 @@ class Painel(QWidget):
             t = rotulo("PokeOverlay", 14, None, True, False, 4)
             t.setAttribute(Qt.WA_TransparentForMouseEvents)
             self.lut.addWidget(t)
-            self.lut.addStretch(1)
+        if not n or self.maximizado:
+            self.lut.addStretch(0 if n else 1)
+        self._arrumar_botoes(not n or self.maximizado)
 
     def _lutador(self, titulo, nome, det, pid, cor, marcado, escolha):
         sprite = self.db.sprite_path(pid) if pid else None
@@ -364,6 +415,8 @@ class Painel(QWidget):
             else:
                 self.redesenhar()
         b.clicked.connect(clicou)
+        if self.maximizado:
+            b.setMaximumWidth(260)
         self.lut.addWidget(b, 1)
 
     def montar_corpo(self):
@@ -375,7 +428,8 @@ class Painel(QWidget):
             manter, self._volta = self._volta, None
         self._marca = marca
         w, v = coluna(5)
-        v.setContentsMargins(3, 4, 7, 10)
+        self._corpo = (v, self.largo, False)
+        self._margens()
         if lado == "busca" and self.pilha and not self.buscando:
             b = Opcao("‹ Voltar", True)
             b.setCheckable(False)
@@ -513,7 +567,29 @@ class Painel(QWidget):
             v.addWidget(rotulo("Digite o nome em inglês, como aparece no jogo, ou escolha um filtro para ver a lista.", 12, tema.FRACO))
         self._blocos(v, res)
 
+    def _colunas(self, v):
+        """Com espaço, a ficha se divide em duas colunas; sem ele, segue tudo em uma só."""
+        if not self.largo:
+            return v, v
+        h = QHBoxLayout()
+        h.setSpacing(32)
+        v.addLayout(h)
+        lados = []
+        for _ in range(2):
+            w, c = coluna(5)
+            h.addWidget(w, 1)
+            lados.append(c)
+        return lados
+
     def _resumo(self, v, lado, g, d):
+        esquerda, direita = self._colunas(v)
+        self._resumo_de_cima(esquerda, g, d)
+        self._resumo_de_baixo(direita, lado, g, d)
+        if esquerda is not direita:
+            esquerda.addStretch(1)
+            direita.addStretch(1)
+
+    def _resumo_de_cima(self, v, g, d):
         pid, tipos = g["id"], self.tipos(g["id"])
         topo = QWidget()
         h = QHBoxLayout(topo)
@@ -540,6 +616,8 @@ class Painel(QWidget):
             v.addWidget(etiquetas([(t, texto.vezes(m)) for t, m in lista]) if lista else
                         rotulo("Nenhum tipo", 12, tema.FRACO))
 
+    def _resumo_de_baixo(self, v, lado, g, d):
+        pid, tipos = g["id"], self.tipos(g["id"])
         outro = self._outro(lado)
         if outro and lado != "busca":
             nome = self.db.by_id[outro["id"]]["name"]
@@ -571,7 +649,7 @@ class Painel(QWidget):
         if outro and lado != "busca":
             v.addWidget(rotulo(f"Traço dourado: {self.db.by_id[outro['id']]['name']}", 11, tema.FRACO))
         v.addWidget(Barras(self.stats(pid), self.stats(outro["id"]) if outro and lado != "busca" else None))
-        v.addWidget(rotulo(tier["fonte"], 11, tema.FRACO))
+        v.addWidget(rotulo(self.guia.tiers.de(pid)["fonte"], 11, tema.FRACO))
 
     def _golpes(self, v, lado, g, d):
         if not d or d["moves"] is None:

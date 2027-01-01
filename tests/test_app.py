@@ -9,7 +9,7 @@ from PySide6.QtWidgets import QApplication
 
 import pokeoverlay.app as A
 from pokeoverlay.pokedb import PokeDB
-from pokeoverlay.ui.pecas import Item, Lutador, Opcao
+from pokeoverlay.ui.pecas import Item, Lutador, Opcao, Rotulo
 from test_visao import imagem
 
 X0, Y0 = -6000, 100
@@ -103,6 +103,45 @@ def test_segue_a_janela_e_lembra_o_lugar(jogo):
     assert json.loads(jogo.cfg.read_text("utf8"))["tamanho"] == [tam.width() + 40, tam.height() + 60]
     jogo.posicao_original()
     assert jogo.painel.pos() == antes + QPoint(50, 30) and jogo.painel.size() == tam
+
+
+def test_maximizar_e_voltar(jogo):
+    jogo.abrir(True)
+    painel, antes = jogo.painel, jogo.painel.geometry()
+    QTest.mouseClick(painel.b_max, Qt.LeftButton)
+    assert painel.maximizado and not painel.canto.isVisible()
+    cheio = jogo.rect.adjusted(A.FOLGA, A.FOLGA, -A.FOLGA, -A.FOLGA)
+    assert painel.geometry() == cheio
+    arrasta(painel.topo, QPoint(600, 4), QPoint(-300, 120))      # maximizado, não sai do lugar
+    assert painel.geometry() == cheio and json.loads(jogo.cfg.read_text("utf8"))["tamanho"] is None
+    jogo.tela["rect"] = (X0, Y0, 1000, 600)                      # acompanha o tamanho do jogo
+    assert espera(lambda: painel.width() == 1000 - 2 * A.FOLGA, 1000)
+    jogo.tela["rect"] = (X0, Y0, 1366, 705)
+    assert espera(lambda: painel.geometry() == cheio, 1000)
+    jogo.abrir(False)
+    jogo.abrir(True)
+    assert painel.geometry() == cheio and json.loads(jogo.cfg.read_text("utf8"))["maximizado"]
+    QTest.mouseClick(painel.b_max, Qt.LeftButton)
+    assert painel.geometry() == antes and painel.canto.isVisible()
+    QTest.mouseDClick(painel.topo, Qt.LeftButton, pos=QPoint(100, 2))
+    assert painel.maximizado
+    jogo.posicao_original()
+    assert painel.geometry() == antes
+
+
+def test_ficha_em_duas_colunas_quando_ha_espaco(jogo):
+    painel = jogo.painel
+    jogo.abrir(True)
+    painel.abrir_pagina(94)
+    texto = lambda t: next(w for w in painel.rolagem.widget().findChildren(Rotulo) if w.t == t)
+    x = lambda t: texto(t).mapTo(painel, QPoint(0, 0)).x()
+    assert x("Efetivo contra") == x("Habilidades")
+    jogo.maximizar(True)
+    respira(50)
+    assert x("Habilidades") > x("Efetivo contra") + 300
+    jogo.maximizar(False)
+    respira(50)
+    assert x("Efetivo contra") == x("Habilidades")
 
 
 def test_arrastar_o_icone_nao_abre_o_painel(jogo):
