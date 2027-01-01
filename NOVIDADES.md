@@ -1,4 +1,6 @@
-- **Tier competitivo:** a ficha e a busca mostram o tier do Pokémon no PvP do PokeMMO (OU, UU ou NU) e dizem se compensa investir nele, já contando as evoluções. Listas de dezembro de 2026, pelo fórum oficial.
-- Saiu o tier da história do jogo, que confundia: ele dizia "Compensa" para Pokémon fracos em batalha.
-- Windows: `PokeOverlay.exe`. Linux: `PokeOverlay-linux-x64.tar.gz`, com instalador.
-- Android 8 ou mais novo: `PokeOverlay.apk`. Instale por cima da versão anterior, sem apagar o app.
+- **Nome novo:** o PokeOverlay agora se chama PokeMMO Helper. Suas configurações continuam as mesmas.
+- **Aba Tiers:** a lista competitiva inteira (OU, UU e NU), com a foto de cada Pokémon, para consultar a qualquer hora, mesmo sem batalha. Clicar em um Pokémon abre a ficha dele.
+- **Maximizar (no computador):** o quadradinho embaixo do X faz o painel ocupar a janela do jogo, e outro clique volta ao tamanho de antes.
+- **Cores novas:** painel grafite e branco, e só a informação tem cor. Cada tier tem a sua, e as etiquetas de tipo ficaram mais fáceis de ler.
+- Windows: `PokeMMO-Helper.exe`, que substitui o `PokeOverlay.exe`. Linux: `PokeMMO-Helper-linux-x64.tar.gz`, com instalador.
+- Android 8 ou mais novo: `PokeMMO-Helper.apk`. Instale por cima da versão anterior, sem apagar o app.
