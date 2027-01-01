@@ -20,7 +20,8 @@ from .system import android
 from .vision import Reader, find_plates
 
 log = logging.getLogger("pokeoverlay")
-ABAS = ["Resumo", "Golpes", "Evolução", "Locais", "Dados"]
+TIERS = "Tiers"
+ABAS = ["Resumo", "Golpes", "Evolução", "Locais", "Dados", TIERS]
 
 
 class Motor:
@@ -42,6 +43,7 @@ class Motor:
         self.pedidos, self.erros, self.sprites = set(), {}, {}
         self.lado, self.pos, self.consulta = "adv", 0, None
         self.aba, self.grupo, self.regiao_vista = "Resumo", None, None
+        self.tier, self._aba_antes = "OU", "Resumo"
         self.buscando, self.termo, self.nomear = False, "", None
         self.filtro, self.tudo, self.pilha, self.volta = "tudo", False, [], False
         self._inimigos, self._t_linhas = set(), -99.0
@@ -93,6 +95,7 @@ class Motor:
                 self.lado, self.pos = "adv", 0
             if nova:
                 self.consulta, self.pilha = None, []
+                self._sair_dos_tiers()
             self._inimigos = ids
             for g in self._grupos("adv") + self._grupos("meu"):
                 if g["id"]:
@@ -158,16 +161,21 @@ class Motor:
     def acao(self, nome, valor=""):
         chave = int(valor) if valor.isdecimal() else valor
         if nome == "aba":
+            if valor == TIERS and self.aba != TIERS:
+                self._aba_antes = self.aba
             self.aba, self.regiao_vista = valor, None
         elif nome == "lutador":
             self.lado, pos = valor.split(":")
             self.pos, self.buscando = int(pos), False
+            self._sair_dos_tiers()
             if self.lado != "busca":
                 self.pilha = []
         elif nome == "grupo":
             self.grupo, self.tudo = valor, False
         elif nome == "tudo":
             self.tudo = True
+        elif nome == "tier":
+            self.tier = valor
         elif nome == "filtro":
             self.filtro = valor
         elif nome == "voltar" and self.pilha:
@@ -186,7 +194,7 @@ class Motor:
             self._pedir(chave)
         elif nome == "abrir":
             lado, _ = self._atual()
-            if not self.nomear and lado and not (lado == "busca" and self.consulta == chave):
+            if not self.nomear and (self.aba == TIERS or lado and not (lado == "busca" and self.consulta == chave)):
                 self.pilha = self.pilha[-30:] + [(self.lado, self.pos, self.consulta, self.aba, self.grupo, self.tudo)]
             self.buscando = False
             if self.nomear:
@@ -197,6 +205,8 @@ class Motor:
                 self.nomear = None
             else:
                 self.consulta, self.lado, self.pos, self.grupo, self.tudo = chave, "busca", 0, None, False
+                if self.aba == TIERS:
+                    self.aba = "Resumo"
             if isinstance(chave, int) or chave.startswith("local:"):
                 self._pedir(chave)
         elif nome == "golpe":
@@ -206,6 +216,10 @@ class Motor:
         return self.tela()
 
     # ------------------------------------------------------------ painel
+    def _sair_dos_tiers(self):
+        if self.aba == TIERS:
+            self.aba = self._aba_antes
+
     def _grupos(self, lado):
         return Batalha.grupos(self.batalha.adversarios if lado == "adv" else self.batalha.meus)
 
@@ -231,6 +245,9 @@ class Motor:
 
     def tela(self):
         lado, g = self._atual()
+        tem, tiers = bool(g and g["id"]), self.aba == TIERS and not self.buscando
+        if tiers:
+            lado = g = None
         topo = []
         for l, titulo in (("adv", "Inimigo"), ("meu", "Seu")):
             for i, x in enumerate(self._grupos(l)):
@@ -239,7 +256,7 @@ class Motor:
                 topo.append({"titulo": f"{titulo} ×{x['qtd']}" if x["qtd"] > 1 else titulo, "det": det, "lado": l,
                              "nome": self.db.by_id[x["id"]]["name"] if x["id"] else x["raw"] or "?",
                              "img": self._sprite(x["id"]) if x["id"] else "", "acao": f"{l}:{i}",
-                             "on": lado == l and (x["id"], x["raw"]) == (g["id"], g["raw"])})
+                             "on": lado == l and g is not None and (x["id"], x["raw"]) == (g["id"], g["raw"])})
         if self.consulta:
             topo.append({"titulo": self.guia.rotulo(self.consulta), "det": "", "lado": "busca",
                          "nome": self.guia.nome(self.consulta),
@@ -249,6 +266,9 @@ class Motor:
             self.v.append({"t": "voltar", "x": "‹ Voltar", "a": "voltar", "v": "1"})
         if self.buscando:
             self._busca()
+        elif tiers:             # um tier de cada vez: são muitos desenhos para o celular baixar e montar juntos
+            for b in self.guia.tier_list(self.tier, com_todos=False):
+                self.v.append({**b, "v": [[*x, self._sprite(int(x[0]))] for x in b["v"]]} if b["t"] == "grade" else b)
         elif not g:
             self._vazio()
         elif g.get("guia"):
@@ -267,9 +287,10 @@ class Motor:
             [self._resumo, self._golpes, self._evolucao, self._locais, self._dados][ABAS.index(self.aba)](
                 lado, g, self.db.cached(g["id"]))
         volta, self.volta = self.volta, False
-        return json.dumps({"topo": topo, "volta": volta, "nomear": bool(self.nomear), "abas": ABAS if g and g["id"] and not self.buscando else [], "aba": self.aba,
+        return json.dumps({"topo": topo, "volta": volta, "nomear": bool(self.nomear), "abas": [] if self.buscando else ABAS if tem else ["Resumo", TIERS],
+                           "aba": self.aba if tem or tiers else "Resumo",
                            "buscando": self.buscando, "digitou": bool(self.termo), "corpo": self.v,
-                           "chave": [self.buscando, self.aba, self.grupo, g and (g["id"] or g.get("guia") or g["raw"]), lado,
+                           "chave": [self.buscando, self.aba, self.tier if tiers else self.grupo, g and (g["id"] or g.get("guia") or g["raw"]), lado,
                                      (self.termo, self.filtro) if self.buscando else None]}, ensure_ascii=False)
 
     def _h(self, x): self.v.append({"t": "h", "x": x})
@@ -365,7 +386,7 @@ class Motor:
             self._espera(pid)
         self._h("Status base")
         if outro:
-            self._p(f"Traço dourado: {self.db.by_id[outro['id']]['name']}", "nota")
+            self._p(f"Traço branco: {self.db.by_id[outro['id']]['name']}", "nota")
         self.v.append({"t": "barras", "n": texto.STATUS, "v": f["stats"], "o": o["stats"] if o else None})
         self._p(self.guia.tiers.de(pid)["fonte"], "nota")
 

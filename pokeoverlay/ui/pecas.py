@@ -1,9 +1,9 @@
 """Peças reutilizáveis do painel."""
 from functools import lru_cache
 
-from PySide6.QtCore import QPoint, QRect, QRectF, QSize, Qt, Signal
+from PySide6.QtCore import QEvent, QPoint, QPointF, QRect, QRectF, QSize, Qt, Signal
 from PySide6.QtGui import QColor, QFontMetrics, QPainter, QPainterPath, QPen, QPixmap, QRegion, QTextLayout, QTextOption
-from PySide6.QtWidgets import QAbstractButton, QHBoxLayout, QLayout, QSizePolicy, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QAbstractButton, QHBoxLayout, QLayout, QSizePolicy, QToolTip, QVBoxLayout, QWidget
 
 from .. import texto
 from . import tema
@@ -104,7 +104,7 @@ class Elo(Rotulo):
             self.clicado.emit()
 
     def enterEvent(self, _):
-        self.cor = QColor(tema.OURO)
+        self.cor = QColor(tema.DESTAQUE)
         self.update()
 
     def leaveEvent(self, _):
@@ -135,7 +135,7 @@ class Etiqueta(QWidget):
         p.setPen(tema.contraste(self.cor))
         p.drawText(QRect(0, 0, self.lt, 20), Qt.AlignCenter, self.t)
         if self.s:
-            p.fillRect(QRect(self.lt, 0, self.ls, 20), QColor(17, 18, 29))
+            p.fillRect(QRect(self.lt, 0, self.ls, 20), tema.FUNDO_ESCURO)
             p.setPen(tema.TEXTO)
             p.drawText(QRect(self.lt, 0, self.ls, 20), Qt.AlignCenter, self.s)
 
@@ -169,7 +169,7 @@ def linha(nome, conteudo, largura=78):
 
 
 class Barras(QWidget):
-    """Status base com barra; marca em dourado o valor do outro Pokémon para comparar."""
+    """Status base com barra; marca em branco o valor do outro Pokémon para comparar."""
 
     def __init__(self, stats, outros=None):
         super().__init__()
@@ -191,10 +191,10 @@ class Barras(QWidget):
             p.setPen(Qt.NoPen)
             p.setBrush(tema.REALCE)
             p.drawRoundedRect(QRectF(x0, y + 6, w, 7), 3, 3)
-            p.setBrush(QColor.fromHsv(int(min(v, 150) / 150 * 135), 150, 215))
+            p.setBrush(tema.cor_status(v))
             p.drawRoundedRect(QRectF(x0, y + 6, max(5, w * min(v, 200) / 200), 7), 3, 3)
             if self.o:
-                p.fillRect(QRectF(x0 + w * min(self.o[i], 200) / 200 - 1, y + 3, 2, 13), tema.OURO)
+                p.fillRect(QRectF(x0 + w * min(self.o[i], 200) / 200 - 1, y + 3, 2, 13), tema.DESTAQUE)
         y = 6 * 18 + 2
         p.setFont(tema.fonte(12))
         p.setPen(tema.FRACO)
@@ -312,7 +312,7 @@ class BotaoIcone(QAbstractButton):
             p.setPen(Qt.NoPen)
             p.setBrush(tema.REALCE)
             p.drawRoundedRect(QRectF(self.rect()).adjusted(1, 1, -1, -1), 6, 6)
-        tema.simbolo(p, QRectF(3.5, 3.5, 20, 20), self.nome, tema.OURO if self.isChecked() else tema.TEXTO)
+        tema.simbolo(p, QRectF(3.5, 3.5, 20, 20), self.nome, tema.DESTAQUE if self.isChecked() else tema.TEXTO)
 
     def enterEvent(self, _): self.update()
     def leaveEvent(self, _): self.update()
@@ -344,16 +344,16 @@ class Opcao(QAbstractButton):
         r = QRectF(self.rect())
         if self.pilula:
             p.setPen(Qt.NoPen)
-            p.setBrush((tema.OURO.lighter(112) if self.forte and self.underMouse() else tema.OURO) if on else
+            p.setBrush((tema.FRACO.lighter(125) if self.forte and self.underMouse() else tema.DESTAQUE) if on else
                        tema.REALCE if self.underMouse() else tema.FAIXA)
             p.drawRoundedRect(r.adjusted(0, 1, 0, -1), 6, 6)
         elif on:
-            p.fillRect(QRectF(2, r.height() - 3, r.width() - 4, 2), tema.OURO)
-        cor = QColor(24, 25, 40) if on and self.pilula else tema.TEXTO if on or self.underMouse() else tema.FRACO
+            p.fillRect(QRectF(2, r.height() - 3, r.width() - 4, 2), tema.DESTAQUE)
+        cor = tema.TINTA if on and self.pilula else tema.TEXTO if on or self.underMouse() else tema.FRACO
         area = self.rect()
         if self.marca:
             p.setPen(Qt.NoPen)
-            p.setBrush(cor if on else tema.OURO)
+            p.setBrush(cor if on else tema.DESTAQUE)
             p.drawEllipse(QRectF(8, r.height() / 2 - 2.5, 5, 5))
             area = area.adjusted(10, 0, 0, 0)
         p.setFont(tema.fonte(12, on))
@@ -364,14 +364,29 @@ class Opcao(QAbstractButton):
     def leaveEvent(self, _): self.update()
 
 
-@lru_cache(maxsize=128)
-def _foto(arq, _data):
-    """Desenho sem a borda vazia e ampliado em blocos inteiros, para continuar nítido em qualquer tamanho."""
+def _sem_borda(arq):
     px = QPixmap(arq)
     if px.isNull():
         return px
     r = QRegion(px.mask()).boundingRect() if px.hasAlphaChannel() else px.rect()
-    px = px.copy(r) if not r.isEmpty() else px
+    return px.copy(r) if not r.isEmpty() else px
+
+
+@lru_cache(maxsize=700)
+def _miniatura(arq, _data, lado):
+    """Desenho pequeno, para listas com muitos Pokémon: as fotos grandes de todos eles ocupariam memória demais."""
+    px = _sem_borda(arq)
+    if px.width() > lado or px.height() > lado:
+        px = px.scaled(lado, lado, Qt.KeepAspectRatio, Qt.SmoothTransformation)
+    return px
+
+
+@lru_cache(maxsize=128)
+def _foto(arq, _data):
+    """Desenho sem a borda vazia e ampliado em blocos inteiros, para continuar nítido em qualquer tamanho."""
+    px = _sem_borda(arq)
+    if px.isNull():
+        return px
     return px.scaled(px.width() * 4, px.height() * 4, Qt.KeepAspectRatio, Qt.FastTransformation)
 
 
@@ -436,6 +451,130 @@ class Selo(QWidget):
                    QFontMetrics(self.fv).elidedText(self.v, Qt.ElideRight, self.width() - x))
 
 
+class Grade(QWidget):
+    """Pokémon de um tier em quadros, pintados direto. Só pede o desenho de quem está à vista."""
+    clicado = Signal(int)
+    falta = Signal(int)         # desenho que ainda não foi baixado
+
+    def __init__(self, quem, caminho):
+        super().__init__()
+        self.quem, self.caminho, self.sobre = quem, caminho, -1      # quem: [(número, nome, tipos)]
+        self._prontos, self._para = {}, None        # (posição, mouse em cima) -> quadro já pintado
+        self.setMouseTracking(True)
+        pol = QSizePolicy(QSizePolicy.Preferred, QSizePolicy.Minimum)
+        pol.setHeightForWidth(True)
+        self.setSizePolicy(pol)
+
+    def _medidas(self, w):
+        """(colunas, largura do quadro, altura do quadro, lado do desenho)"""
+        base, desenho = (100, 72) if w >= 700 else (74, 52)
+        n = max(1, w // base)
+        return n, w / n, desenho + 29, desenho
+
+    def hasHeightForWidth(self): return True
+
+    def heightForWidth(self, w):
+        n, _, alto, _ = self._medidas(w)
+        return -(-len(self.quem) // n) * alto
+
+    def sizeHint(self): return QSize(300, self.heightForWidth(300))
+    def minimumSizeHint(self): return QSize(80, 80)
+
+    def quadro(self, i):
+        n, w, alto, _ = self._medidas(self.width())
+        return QRectF(i % n * w, i // n * alto, w, alto).adjusted(2, 2, -2, -2)
+
+    def _em(self, p):
+        n, w, alto, _ = self._medidas(self.width())
+        i = int(p.y() // alto) * n + min(n - 1, int(p.x() // w))
+        return i if 0 <= i < len(self.quem) and self.quadro(i).contains(p) else -1
+
+    def _passar(self, i):
+        if i != self.sobre:
+            self.sobre = i
+            self.setCursor(Qt.PointingHandCursor if i >= 0 else Qt.ArrowCursor)
+            self.update()
+
+    def mouseMoveEvent(self, e): self._passar(self._em(e.position()))
+    def leaveEvent(self, _): self._passar(-1)
+
+    def mouseReleaseEvent(self, e):
+        i = self._em(e.position())
+        if e.button() == Qt.LeftButton and i >= 0:
+            self.clicado.emit(self.quem[i][0])
+
+    def event(self, e):
+        if e.type() == QEvent.ToolTip:
+            i = self._em(QPointF(e.pos()))
+            if i >= 0:
+                _, nome, tipos = self.quem[i]
+                QToolTip.showText(e.globalPos(), f"{nome}: {' e '.join(texto.TIPO[t] for t in tipos)}", self)
+            else:
+                QToolTip.hideText()
+            return True
+        return super().event(e)
+
+    def chegou(self, pid):
+        """O desenho deste Pokémon foi baixado: pinta os quadros dele de novo."""
+        for i, (outro, _, _) in enumerate(self.quem):
+            if outro == pid:
+                self._prontos.pop((i, False), None)
+                self._prontos.pop((i, True), None)
+                self.update(self.quadro(i).toAlignedRect())
+
+    def paintEvent(self, ev):
+        p = QPainter(self)
+        n, w, alto, _ = self._medidas(self.width())
+        if self._para != (w, self.devicePixelRatioF()):
+            self._para = (w, self.devicePixelRatioF())
+            self._prontos.clear()
+        for i in range(max(0, ev.rect().top() // alto * n), min(len(self.quem), (ev.rect().bottom() // alto + 1) * n)):
+            chave = (i, i == self.sobre)
+            if chave not in self._prontos:
+                self._prontos[chave] = self._pintar(*chave)
+            p.drawPixmap(self.quadro(i).topLeft(), self._prontos[chave])
+
+    def _pintar(self, i, aceso):
+        """O quadro de um Pokémon, guardado como imagem: refazer textos e fontes a cada passo da rolagem era lento."""
+        pid, nome, tipos = self.quem[i]
+        k, desenho = self.devicePixelRatioF(), self._medidas(self.width())[3]
+        q = QRectF(QPoint(0, 0), self.quadro(i).size())
+        pronto = QPixmap(round(q.width() * k + .5), round(q.height() * k + .5))
+        pronto.setDevicePixelRatio(k)
+        pronto.fill(Qt.transparent)
+        p = QPainter(pronto)
+        p.setRenderHints(QPainter.Antialiasing | QPainter.SmoothPixmapTransform)
+        p.setPen(Qt.NoPen)
+        p.setBrush(tema.REALCE if aceso else tema.FAIXA)
+        p.drawRoundedRect(q, 7, 7)
+        arq, meio = self.caminho(pid), q.center().x()
+        if arq.exists():
+            px = _miniatura(str(arq), arq.stat().st_mtime, round(desenho * k))
+            e = min(1, desenho / max(1, px.width(), px.height()))
+            w, h = px.width() * e, px.height() * e
+            p.drawPixmap(QRectF(meio - w / 2, 2 + (desenho - h) / 2, w, h), px, QRectF(px.rect()))
+        else:
+            self.falta.emit(pid)
+            p.setOpacity(.3)
+            tema.bola(p, QRectF(meio - 11, desenho / 2 - 9, 22, 22), False)
+            p.setOpacity(1)
+        f = next((f for f in (tema.fonte(t, True) for t in (11, 10, 9))
+                  if QFontMetrics(f).horizontalAdvance(nome) <= q.width() - 4), tema.fonte(9, True))
+        p.setFont(f)
+        p.setPen(tema.TEXTO)
+        p.drawText(QRectF(2, desenho + 2, q.width() - 4, 15), Qt.AlignCenter,
+                   QFontMetrics(f).elidedText(nome, Qt.ElideRight, int(q.width()) - 4))
+        larg = 16                       # as cores dos tipos; os nomes deles aparecem ao parar o mouse
+        x = meio - (larg * len(tipos) + 3 * (len(tipos) - 1)) / 2
+        p.setPen(Qt.NoPen)
+        for tipo in tipos:
+            p.setBrush(tema.cor_tipo(tipo))
+            p.drawRoundedRect(QRectF(x, q.height() - 6, larg, 3.5), 1.7, 1.7)
+            x += larg + 3
+        p.end()
+        return pronto
+
+
 class Lutador(QAbstractButton):
     """Botão do topo com um Pokémon da batalha: desenho, nome e nível."""
     ALT, ESTREITO = 68, 122
@@ -457,7 +596,7 @@ class Lutador(QAbstractButton):
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
         on, W = self.isChecked(), self.width()
-        p.setPen(QPen(tema.OURO if on else QColor(0, 0, 0, 0), 1.2))
+        p.setPen(QPen(tema.DESTAQUE if on else QColor(0, 0, 0, 0), 1.2))
         p.setBrush(tema.REALCE if on or self.underMouse() else tema.FAIXA)
         p.drawRoundedRect(QRectF(self.rect()).adjusted(1, 1, -1, -1), 7, 7)
         estreito = W < self.ESTREITO

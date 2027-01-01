@@ -158,7 +158,7 @@ def main(apk):
         confere(f"{nome}: painel abre", bool(p), str(p))
         time.sleep(3)
         foto(f"3_{nome}_resumo")
-        # aba Golpes: segunda de cinco
+        # aba Golpes: segunda de seis
         w = p[2] - p[0]
         toca(p[0] + w * .30, p[1] + dens * (24 + 48 + 6 + 20))
         time.sleep(1.5)

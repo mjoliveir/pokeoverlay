@@ -8,6 +8,7 @@ Um overlay para o PokeMMO que reconhece os Pokémon da batalha e mostra o que im
 
 - Reconhece sozinho o adversário e o seu Pokémon, em batalhas simples, duplas e hordas.
 - Diz se compensa investir em cada Pokémon: mostra o tier competitivo dele no PvP do PokeMMO (OU, UU ou NU), já contando as evoluções.
+- Tem uma aba Tiers com a lista competitiva inteira, para consultar a qualquer hora, mesmo sem batalha. Clicar em um Pokémon abre a ficha dele.
 - Mostra contra que tipos ele é efetivo ou inefetivo, por quem é counterado, a que resiste, quem é mais rápido, habilidades e status base.
 - Lista golpes com o efeito contra o seu Pokémon, evoluções, locais, EVs, captura e o resto da ficha.
 - Busca qualquer coisa: Pokémon, golpes, habilidades, itens, tipos, naturezas e locais. A página do golpe mostra poder, efeito, quem aprende e quanto ele causa no adversário que está na tela.

@@ -47,13 +47,13 @@ class MainActivity : Activity() {
             text = "PokeOverlay"; textSize = 24f; setTextColor(Color.WHITE); typeface = Typeface.DEFAULT_BOLD
         }, 10)
         texto = TextView(this).apply {
-            textSize = 16f; setTextColor(0xFFC9CCDE.toInt()); gravity = Gravity.CENTER; setLineSpacing(0f, 1.15f)
+            textSize = 16f; setTextColor(0xFFC4C9D0.toInt()); gravity = Gravity.CENTER; setLineSpacing(0f, 1.15f)
             maxWidth = dp(420)
         }
         add(texto, 10)
-        botao = fazBotao(0xFFF2C94C.toInt(), 0xFF181928.toInt()) { seguindo = true; avancar() }
+        botao = fazBotao(0xFFF2F3F5.toInt(), 0xFF17191C.toInt()) { seguindo = true; avancar() }
         add(botao, 22, dp(300), dp(56))
-        parar = fazBotao(0xFF30334D.toInt(), Color.WHITE) {
+        parar = fazBotao(0xFF3A3F47.toInt(), Color.WHITE) {
             stopService(Intent(this, Servico::class.java)); botao.postDelayed({ mostrar() }, 300)
         }.apply { text = "Desligar o overlay" }
         add(parar, 12, dp(300), dp(50))

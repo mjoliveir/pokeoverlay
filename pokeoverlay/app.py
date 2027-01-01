@@ -365,8 +365,7 @@ class Overlay(QObject):
 
     def _chegou(self, pid, erro):
         if isinstance(pid, int) and pid < 0:
-            self.painel._assinatura = None
-            self.painel.redesenhar()
+            self.painel.chegou_desenho(-pid)
         else:
             self.painel.chegou(pid, erro)
 

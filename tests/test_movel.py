@@ -56,6 +56,23 @@ def test_todas_as_telas_viram_json(motor):
     assert json.loads(motor.arq.read_text("utf8"))["apelidos"]
 
 
+def test_aba_de_tiers(motor):
+    d = json.loads(motor.acao("aba", "Tiers"))
+    grade = lambda d: next(b["v"] for b in d["corpo"] if b["t"] == "grade")
+    assert d["abas"] == ["Resumo", "Tiers"] and d["aba"] == "Tiers" and any(x[1] == "Garchomp" for x in grade(d))
+    d = json.loads(motor.acao("tier", "UU"))
+    pid, nome, tipos, img = grade(d)[0]
+    d = json.loads(motor.acao("abrir", pid))
+    assert d["topo"][0]["nome"] == nome and d["aba"] == "Resumo"
+    d = json.loads(motor.acao("voltar", "1"))
+    assert d["aba"] == "Tiers" and grade(d)[0][1] == nome
+    batalha(motor, [lido(311, "Plusle", 13)], [lido(253, "Grovyle", 22, True)])
+    d = json.loads(motor.tela())
+    assert d["aba"] == "Resumo" and d["topo"][0]["on"]
+    motor.acao("aba", "Tiers")
+    assert json.loads(motor.acao("lutador", "meu:0"))["topo"][1]["on"]
+
+
 def test_consulta_e_volta_na_batalha_nova(motor):
     motor.acao("busca", "1")
     motor.acao("abrir", "25")
@@ -116,7 +133,7 @@ def test_busca_de_golpes_e_voltar(motor):
     item = next(b for b in d["corpo"] if b["t"] == "item")
     assert item["x"] == "Flamethrower" and item["tipos"] == [["Fire", "Fogo", ""]]
     d = json.loads(motor.acao("abrir", item["v"]))
-    assert [x["titulo"] for x in d["topo"]] == ["Inimigo", "Golpe"] and not d["buscando"] and not d["abas"]
+    assert [x["titulo"] for x in d["topo"]] == ["Inimigo", "Golpe"] and not d["buscando"] and d["abas"] == ["Resumo", "Tiers"]
     assert any(b.get("x", "").startswith("2× contra Grovyle") for b in d["corpo"])
     quem = next(b for b in d["corpo"] if b["t"] == "item")
     assert json.loads(motor.acao("abrir", quem["v"]))["topo"][1]["nome"] == quem["x"]

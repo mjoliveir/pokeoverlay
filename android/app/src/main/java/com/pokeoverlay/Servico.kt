@@ -445,11 +445,11 @@ class Servico : Service() {
             alpha = if (batalha || pausado) 1f else .8f
             val q = RectF(cx - r, cy - r, cx + r, cy + r)
             p.style = Paint.Style.FILL
-            p.color = 0xEE181928.toInt()
+            p.color = 0xEE1F2226.toInt()
             k.drawCircle(cx, cy, r, p)
-            p.color = if (batalha) 0xFFDE463E.toInt() else 0xFF5C3C4E.toInt()
+            p.color = if (batalha) 0xFFE5484D.toInt() else 0xFF5C616A.toInt()
             k.drawArc(q, 180f, 180f, true, p)
-            val traco = if (batalha) 0xFFF2C94C.toInt() else 0xFFECEDF4.toInt()
+            val traco = if (batalha) 0xFFF2F3F5.toInt() else 0xFFA9B0BA.toInt()
             p.style = Paint.Style.STROKE
             p.strokeWidth = r * .12f
             p.color = traco
@@ -457,16 +457,16 @@ class Servico : Service() {
             k.drawLine(cx - r, cy, cx - r * .34f, cy, p)
             k.drawLine(cx + r * .34f, cy, cx + r, cy, p)
             p.style = Paint.Style.FILL
-            p.color = if (batalha) traco else 0xFF181928.toInt()
+            p.color = if (batalha) traco else 0xFF1F2226.toInt()
             k.drawCircle(cx, cy, r * .32f, p)
             p.style = Paint.Style.STROKE
             p.color = traco
             k.drawCircle(cx, cy, r * .32f, p)
             if (pausado) {
                 p.style = Paint.Style.FILL
-                p.color = 0xFFF2C94C.toInt()
+                p.color = 0xFFF5B84B.toInt()
                 k.drawCircle(cx + r * .75f, cy - r * .75f, r * .38f, p)
-                p.color = 0xFF181928.toInt()
+                p.color = 0xFF1F2226.toInt()
                 k.drawRect(cx + r * .60f, cy - r * .93f, cx + r * .71f, cy - r * .57f, p)
                 k.drawRect(cx + r * .79f, cy - r * .93f, cx + r * .90f, cy - r * .57f, p)
             }
@@ -483,7 +483,7 @@ class Servico : Service() {
             val c = width / 2f
             val r = width * if (aceso) .46f else .36f
             p.style = Paint.Style.FILL
-            p.color = if (aceso) 0xF0DE463E.toInt() else 0xD0181928.toInt()
+            p.color = if (aceso) 0xF0E5484D.toInt() else 0xD01F2226.toInt()
             k.drawCircle(c, c, r, p)
             p.style = Paint.Style.STROKE
             p.strokeWidth = dp(3).toFloat()
@@ -506,14 +506,14 @@ class Servico : Service() {
 
         init {
             background = GradientDrawable().apply {
-                setColor(0xFF181928.toInt()); cornerRadius = dp(14).toFloat(); setStroke(dp(1), 0xFFB08E4A.toInt())
+                setColor(0xFF1F2226.toInt()); cornerRadius = dp(14).toFloat(); setStroke(dp(1), 0xFF4A5059.toInt())
             }
             outlineProvider = object : ViewOutlineProvider() {
                 override fun getOutline(v: View, o: Outline) = o.setRoundRect(0, 0, v.width, v.height, dp(14).toFloat())
             }
             clipToOutline = true
             web.settings.apply { javaScriptEnabled = true; textZoom = 100; allowFileAccess = false; allowContentAccess = false }
-            web.setBackgroundColor(0xFF181928.toInt())
+            web.setBackgroundColor(0xFF1F2226.toInt())
             web.overScrollMode = OVER_SCROLL_NEVER
             web.isVerticalScrollBarEnabled = false
             web.webViewClient = object : WebViewClient() {
