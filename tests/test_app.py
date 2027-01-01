@@ -3,13 +3,15 @@ import json
 
 import numpy as np
 import pytest
-from PySide6.QtCore import QEventLoop, QPoint, Qt, QTimer
+from PySide6.QtCore import QEvent, QEventLoop, QPoint, Qt, QTimer
+from PySide6.QtGui import QHelpEvent
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
 import pokeoverlay.app as A
 from pokeoverlay.pokedb import PokeDB
-from pokeoverlay.ui.pecas import Item, Lutador, Opcao
+from pokeoverlay.ui import pecas
+from pokeoverlay.ui.pecas import Grade, Item, Lutador, Opcao, Rotulo
 from test_visao import imagem
 
 X0, Y0 = -6000, 100
@@ -105,6 +107,45 @@ def test_segue_a_janela_e_lembra_o_lugar(jogo):
     assert jogo.painel.pos() == antes + QPoint(50, 30) and jogo.painel.size() == tam
 
 
+def test_maximizar_e_voltar(jogo):
+    jogo.abrir(True)
+    painel, antes = jogo.painel, jogo.painel.geometry()
+    QTest.mouseClick(painel.b_max, Qt.LeftButton)
+    assert painel.maximizado and not painel.canto.isVisible()
+    cheio = jogo.rect.adjusted(A.FOLGA, A.FOLGA, -A.FOLGA, -A.FOLGA)
+    assert painel.geometry() == cheio
+    arrasta(painel.topo, QPoint(600, 4), QPoint(-300, 120))      # maximizado, não sai do lugar
+    assert painel.geometry() == cheio and json.loads(jogo.cfg.read_text("utf8"))["tamanho"] is None
+    jogo.tela["rect"] = (X0, Y0, 1000, 600)                      # acompanha o tamanho do jogo
+    assert espera(lambda: painel.width() == 1000 - 2 * A.FOLGA, 1000)
+    jogo.tela["rect"] = (X0, Y0, 1366, 705)
+    assert espera(lambda: painel.geometry() == cheio, 1000)
+    jogo.abrir(False)
+    jogo.abrir(True)
+    assert painel.geometry() == cheio and json.loads(jogo.cfg.read_text("utf8"))["maximizado"]
+    QTest.mouseClick(painel.b_max, Qt.LeftButton)
+    assert painel.geometry() == antes and painel.canto.isVisible()
+    QTest.mouseDClick(painel.topo, Qt.LeftButton, pos=QPoint(100, 2))
+    assert painel.maximizado
+    jogo.posicao_original()
+    assert painel.geometry() == antes
+
+
+def test_ficha_em_duas_colunas_quando_ha_espaco(jogo):
+    painel = jogo.painel
+    jogo.abrir(True)
+    painel.abrir_pagina(94)
+    texto = lambda t: next(w for w in painel.rolagem.widget().findChildren(Rotulo) if w.t == t)
+    x = lambda t: texto(t).mapTo(painel, QPoint(0, 0)).x()
+    assert x("Efetivo contra") == x("Habilidades")
+    jogo.maximizar(True)
+    respira(50)
+    assert x("Habilidades") > x("Efetivo contra") + 300
+    jogo.maximizar(False)
+    respira(50)
+    assert x("Efetivo contra") == x("Habilidades")
+
+
 def test_arrastar_o_icone_nao_abre_o_painel(jogo):
     p = jogo.icone.pos()
     arrasta(jogo.icone, QPoint(20, 20), QPoint(-400, 100))
@@ -194,6 +235,41 @@ def test_busca_de_golpes_abre_a_pagina_e_volta(jogo):
     QTest.mouseClick(t, Qt.LeftButton, pos=QPoint(20, 30))
     QTest.mouseClick(t, Qt.LeftButton, pos=QPoint(20, 5))    # o cabeçalho não abre nada
     assert vistos == ["Tackle"]
+
+
+def test_aba_de_tiers(jogo, monkeypatch):
+    painel, pedidos = jogo.painel, []
+    monkeypatch.setattr(jogo, "pedir_sprite", pedidos.append)
+    painel.pedir_sprite.disconnect()
+    painel.pedir_sprite.connect(jogo.pedir_sprite)
+    monkeypatch.setattr(painel.db, "sprite_path", lambda pid: jogo.cfg.parent / f"{pid}.png")
+    grades = lambda: painel.rolagem.widget().findChildren(Grade)
+    jogo.abrir(True)
+    assert [n for n, b in painel.abas.items() if b.isVisible()] == ["Resumo", "Tiers"]      # sem batalha também
+    QTest.mouseClick(painel.abas["Tiers"], Qt.LeftButton)
+    respira(100)
+    assert len(grades()) == 3 and 0 < len(set(pedidos)) < 60       # só pede os desenhos que estão à vista
+    antes = grades()[0]
+    jogo._chegou(-pedidos[0], "")
+    assert grades()[0] is antes                                    # não remonta a lista a cada desenho
+    QTest.mouseClick([b for b in painel.rolagem.widget().findChildren(Opcao) if b.text() == "UU"][0], Qt.LeftButton)
+    respira(50)
+    g, = grades()
+    pid, nome, _ = g.quem[1]
+    dicas, meio = [], g.quadro(1).center().toPoint()
+    monkeypatch.setattr(pecas.QToolTip, "showText", lambda pos, t, w: dicas.append(t))
+    QApplication.sendEvent(g, QHelpEvent(QEvent.ToolTip, meio, g.mapToGlobal(meio)))
+    assert dicas and dicas[0].startswith(f"{nome}: ")
+    QTest.mouseClick(g, Qt.LeftButton, pos=g.quadro(1).center().toPoint())
+    assert painel.consulta == pid and painel.aba == "Resumo"
+    QTest.mouseClick([b for b in painel.rolagem.widget().findChildren(Opcao) if b.text() == "‹ Voltar"][0], Qt.LeftButton)
+    assert painel.aba == "Tiers" and painel.tier == "UU" and len(grades()) == 1
+    jogo.tela["img"] = imagem("full_health_nidoran_female")        # a batalha que começa volta a mostrar o adversário
+    assert espera(lambda: painel.batalha.adversarios and painel.aba == "Resumo")
+    QTest.mouseClick(painel.abas["Tiers"], Qt.LeftButton)
+    respira(50)
+    QTest.mouseClick([w for w in painel.area_lut.findChildren(Lutador) if w.isVisible()][0], Qt.LeftButton)
+    assert painel.aba == "Resumo" and painel.escolha == ("adv", 0)
 
 
 def test_filtros_da_busca(jogo):

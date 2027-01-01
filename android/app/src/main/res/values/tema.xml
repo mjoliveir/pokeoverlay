@@ -4,8 +4,8 @@
         <item name="android:windowBackground">@color/fundo</item>
         <item name="android:statusBarColor">@color/fundo</item>
         <item name="android:navigationBarColor">@color/fundo</item>
-        <item name="android:colorAccent">@color/ouro</item>
+        <item name="android:colorAccent">@color/destaque</item>
     </style>
-    <color name="fundo">#181928</color>
-    <color name="ouro">#F2C94C</color>
+    <color name="fundo">#1F2226</color>
+    <color name="destaque">#F2F3F5</color>
 </resources>

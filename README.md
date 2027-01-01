@@ -1,13 +1,14 @@
-# PokeOverlay
+# PokeMMO Helper
 
-Um overlay para o PokeMMO que reconhece os Pokémon da batalha e mostra o que importa sobre eles, sem você sair do jogo.
+Um overlay para o PokeMMO que reconhece os Pokémon da batalha e mostra o que importa sobre eles, sem você sair do jogo. Até a versão 1.2.0 ele se chamava PokeOverlay.
 
-![Painel do PokeOverlay](docs/painel.png)
+![Painel do PokeMMO Helper](docs/painel.png)
 
 ## O que ele faz
 
 - Reconhece sozinho o adversário e o seu Pokémon, em batalhas simples, duplas e hordas.
 - Diz se compensa investir em cada Pokémon: mostra o tier competitivo dele no PvP do PokeMMO (OU, UU ou NU), já contando as evoluções.
+- Tem uma aba Tiers com a lista competitiva inteira, para consultar a qualquer hora, mesmo sem batalha. Clicar em um Pokémon abre a ficha dele.
 - Mostra contra que tipos ele é efetivo ou inefetivo, por quem é counterado, a que resiste, quem é mais rápido, habilidades e status base.
 - Lista golpes com o efeito contra o seu Pokémon, evoluções, locais, EVs, captura e o resto da ficha.
 - Busca qualquer coisa: Pokémon, golpes, habilidades, itens, tipos, naturezas e locais. A página do golpe mostra poder, efeito, quem aprende e quanto ele causa no adversário que está na tela.
@@ -19,31 +20,31 @@ Um overlay para o PokeMMO que reconhece os Pokémon da batalha e mostra o que im
 
 Baixe o arquivo do seu sistema em [Releases](../../releases/latest).
 
-**Windows 10 ou 11:** abra `PokeOverlay.exe`. Na primeira vez o Windows pode avisar que não conhece o programa, porque ele não tem assinatura digital paga: clique em "Mais informações" e em "Executar assim mesmo". É preciso ter o reconhecimento de texto em inglês do Windows, que já vem com o idioma inglês.
+**Windows 10 ou 11:** abra `PokeMMO-Helper.exe`. Na primeira vez o Windows pode avisar que não conhece o programa, porque ele não tem assinatura digital paga: clique em "Mais informações" e em "Executar assim mesmo". É preciso ter o reconhecimento de texto em inglês do Windows, que já vem com o idioma inglês.
 
 **Linux (x86_64):**
 
 ```sh
-tar xzf PokeOverlay-linux-x64.tar.gz
-cd PokeOverlay
+tar xzf PokeMMO-Helper-linux-x64.tar.gz
+cd PokeMMO-Helper
 ./instalar.sh
 ```
 
 Funciona em X11 e, no Wayland, pelo XWayland. Se o ícone não aparecer no Wayland, o jogo está rodando em Wayland nativo. Abra-o com `SDL_VIDEODRIVER=x11`.
 
-**Android 8 ou mais novo (celular de 64 bits):** baixe `PokeOverlay.apk` no celular e abra o arquivo. O Android pede para permitir a instalação pelo navegador e pode avisar que o app não veio da Play Store. Depois:
+**Android 8 ou mais novo (celular de 64 bits):** baixe `PokeMMO-Helper.apk` no celular e abra o arquivo. O Android pede para permitir a instalação pelo navegador e pode avisar que o app não veio da Play Store. Depois:
 
-1. Abra o PokeOverlay e toque em "Jogar com o overlay".
-2. Permita que ele apareça sobre os outros apps. Se o Android disser que a configuração é restrita, abra Configurações, Apps, PokeOverlay, toque nos três pontos e em "Permitir configurações restritas".
+1. Abra o PokeMMO Helper e toque em "Jogar com o overlay".
+2. Permita que ele apareça sobre os outros apps. Se o Android disser que a configuração é restrita, abra Configurações, Apps, PokeMMO Helper, toque nos três pontos e em "Permitir configurações restritas".
 3. Aceite a captura de tela. Se ele perguntar o que capturar, escolha a tela inteira. O PokeMMO abre em seguida.
 
 O Android pede essa última permissão de novo sempre que a captura para, por exemplo quando a tela é bloqueada. A Poké Bola mostra um sinal de pausa: toque nela para continuar. Para desligar, arraste a Poké Bola até o X.
 
 ## Usar
 
-1. Abra o PokeMMO e o PokeOverlay, em qualquer ordem.
+1. Abra o PokeMMO e o PokeMMO Helper, em qualquer ordem.
 2. Clique na Poké Bola que aparece dentro do jogo. Ela acende quando há uma batalha.
-3. Arraste o ícone ou o topo do painel para mudar de lugar, e o canto de baixo para mudar o tamanho. Ele lembra.
+3. Arraste o ícone ou o topo do painel para mudar de lugar, e o canto de baixo para mudar o tamanho. O quadradinho embaixo do X maximiza: o painel ocupa a janela do jogo, e outro clique volta ao tamanho de antes. Ele lembra.
 4. Clique na lupa para buscar. Os nomes são em inglês, como no jogo, mas "fogo", "rota 110" e "tm35" também funcionam. Clicar em um golpe, em uma habilidade ou em um Pokémon abre a página dele, e "Voltar" retorna.
 5. Clique com o botão direito no ícone para voltar à posição original ou sair.
 
@@ -62,7 +63,7 @@ Se o seu Pokémon tem apelido, o painel pergunta uma vez qual é a espécie e gu
 
 ## Sobre as regras do PokeMMO
 
-O PokeOverlay só olha a imagem da tela. Ele não lê a memória, não altera o jogo, não mexe na rede e não envia teclas nem cliques. Mesmo assim, é um programa de terceiros, sem aprovação da equipe do PokeMMO. Use por sua conta.
+O PokeMMO Helper só olha a imagem da tela. Ele não lê a memória, não altera o jogo, não mexe na rede e não envia teclas nem cliques. Mesmo assim, é um programa de terceiros, sem aprovação da equipe do PokeMMO. Use por sua conta.
 
 ## Desenvolver
 
@@ -70,7 +71,7 @@ O PokeOverlay só olha a imagem da tela. Ele não lê a memória, não altera o 
 pip install -r requirements.txt pytest pyinstaller
 python run.py
 python -m pytest
-pyinstaller empacotar/PokeOverlay.spec
+pyinstaller empacotar/PokeMMO-Helper.spec
 ```
 
 Para o Android, com o JDK 21 e o Android SDK: `cd android && ./gradlew :app:assembleDebug`. A pasta `android/` só tem as janelas e a captura; a leitura e os dados são os mesmos arquivos de `pokeoverlay/`.

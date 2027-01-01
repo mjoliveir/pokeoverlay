@@ -20,12 +20,13 @@ from .ui.painel import JANELA, MIN_H, MIN_W, Painel
 from .vision import Reader
 
 log = logging.getLogger("pokeoverlay")
+FOLGA = 6               # em volta do painel maximizado, para se ver que o jogo continua atrás
 
 
 class Preferencias:
     def __init__(self, arquivo=CACHE / "config.json"):
         self.arquivo = arquivo
-        self.d = {"ancora": None, "tamanho": None, "apelidos": {}, "regiao": "hoenn"}
+        self.d = {"ancora": None, "tamanho": None, "maximizado": False, "apelidos": {}, "regiao": "hoenn"}
         try:
             self.d.update(json.loads(arquivo.read_text("utf8")))
         except (OSError, ValueError):
@@ -97,10 +98,10 @@ class Icone(QWidget):
         super().__init__(None, JANELA)
         self.setAttribute(Qt.WA_TranslucentBackground)
         self.setAttribute(Qt.WA_ShowWithoutActivating)
-        self.setWindowTitle("PokeOverlay")
+        self.setWindowTitle("PokeMMO Helper")
         self.setFixedSize(self.LADO, self.LADO)
         self.setCursor(Qt.PointingHandCursor)
-        self.setToolTip("Abrir o PokeOverlay. Arraste para mudar de lugar.")
+        self.setToolTip("Abrir o PokeMMO Helper. Arraste para mudar de lugar.")
         self.menu, self.batalha, self._a = menu, False, None
 
     @property
@@ -159,7 +160,7 @@ class Overlay(QObject):
         self.menu = QMenu()
         self.menu.setStyleSheet(tema.css())
         self.menu.addAction("Voltar à posição original", self.posicao_original)
-        self.menu.addAction("Sair do PokeOverlay", self.sair)
+        self.menu.addAction("Sair do PokeMMO Helper", self.sair)
         self.icone = Icone(self.menu)
         self.painel = Painel(self.db, self.prefs)
         self.painel.batalha = Batalha(self.prefs["apelidos"])
@@ -168,6 +169,7 @@ class Overlay(QObject):
         self.icone.movido.connect(lambda: self._guardar(self.icone))
         self.painel.movido.connect(lambda: self._guardar(self.painel))
         self.painel.fechar.connect(lambda: self.abrir(False))
+        self.painel.maximizar.connect(self.maximizar)
         self.painel.pedir.connect(self.pedir)
         self.painel.pedir_sprite.connect(self.pedir_sprite)
         self.painel.apelido.connect(self.guardar_apelido)
@@ -175,7 +177,7 @@ class Overlay(QObject):
         self.pontes.dados.connect(self._chegou)
 
         self.tray = QSystemTrayIcon(app.windowIcon())
-        self.tray.setToolTip("PokeOverlay: esperando o PokeMMO")
+        self.tray.setToolTip("PokeMMO Helper: esperando o PokeMMO")
         self.tray.setContextMenu(self.menu)
         self.tray.show()
 
@@ -189,7 +191,7 @@ class Overlay(QObject):
         self.relogio.start(120)
         self.seguir()
         if not self.hwnd:
-            self.tray.showMessage("PokeOverlay", "Pronto. Abra o PokeMMO e o ícone aparece dentro do jogo.",
+            self.tray.showMessage("PokeMMO Helper", "Pronto. Abra o PokeMMO e o ícone aparece dentro do jogo.",
                                   app.windowIcon(), 5000)
 
     # ------------------------------------------------------------ janela do jogo
@@ -222,7 +224,7 @@ class Overlay(QObject):
         nossa = frente in (int(self.painel.winId()), int(self.icone.winId())) or self.menu.isVisible()
         ver = bool(fisico) and (frente == self.hwnd or nossa)
         self.vigia.hwnd, self.vigia.ligado, self.vigia.rapido = self.hwnd, ver, self.aberto
-        self.tray.setToolTip("PokeOverlay" if self.hwnd else "PokeOverlay: esperando o PokeMMO")
+        self.tray.setToolTip("PokeMMO Helper" if self.hwnd else "PokeMMO Helper: esperando o PokeMMO")
         if ver:
             r = self._logico(fisico)
             if r != self.rect:
@@ -264,9 +266,16 @@ class Overlay(QObject):
         r = self.rect
         lado, dx, y = self._ancora()
         w, h = self._tamanho(y)
+        cheio = self.prefs["maximizado"]
+        if cheio:
+            w, h = max(MIN_W, r.width() - 2 * FOLGA), max(MIN_H, r.height() - 2 * FOLGA)
+        if cheio != self.painel.maximizado:
+            self.painel.marcar_maximizado(cheio)
         if (self.painel.width(), self.painel.height()) != (w, h):
             self.painel.resize(w, h)
-        for j, jw, jh in ((self.painel, w, h), (self.icone, Icone.LADO, Icone.LADO)):
+        if cheio:
+            self.painel.move(r.x() + FOLGA, r.y() + FOLGA)
+        for j, jw, jh in ((self.painel, w, h), (self.icone, Icone.LADO, Icone.LADO))[cheio:]:
             x = dx if lado == "e" else r.width() - dx - jw
             j.move(r.x() + max(2, min(x, r.width() - jw - 2)), r.y() + max(2, min(y, r.height() - jh - 2)))
 
@@ -282,10 +291,15 @@ class Overlay(QObject):
         self._posicionar()
 
     def posicao_original(self):
-        self.prefs.d.update(ancora=None, tamanho=None)
+        self.prefs.d.update(ancora=None, tamanho=None, maximizado=False)
         self.prefs.salvar()
         if self.rect:
             self._posicionar()
+
+    def maximizar(self, sim):
+        """Ocupa a janela do jogo; o lugar e o tamanho de antes continuam guardados para a volta."""
+        self.prefs["maximizado"] = sim
+        self._posicionar()
 
     def abrir(self, sim):
         if not sim and self.painel.buscando:
@@ -312,7 +326,7 @@ class Overlay(QObject):
             self.painel.redesenhar()
 
     def _falha(self, msg):
-        self.tray.showMessage("PokeOverlay não conseguiu ler a tela", msg, QSystemTrayIcon.Warning, 8000)
+        self.tray.showMessage("PokeMMO Helper não conseguiu ler a tela", msg, QSystemTrayIcon.Warning, 8000)
 
     # ------------------------------------------------------------ dados
     def pedir(self, pid):
@@ -351,8 +365,7 @@ class Overlay(QObject):
 
     def _chegou(self, pid, erro):
         if isinstance(pid, int) and pid < 0:
-            self.painel._assinatura = None
-            self.painel.redesenhar()
+            self.painel.chegou_desenho(-pid)
         else:
             self.painel.chegou(pid, erro)
 
@@ -378,13 +391,13 @@ def main():
     if sys.platform != "win32":
         os.environ["QT_QPA_PLATFORM"] = "xcb"       # no Wayland, só o XWayland deixa ficar por cima do jogo
     app = QApplication(sys.argv)
-    app.setApplicationName("PokeOverlay")
+    app.setApplicationName("PokeMMO Helper")
     app.setQuitOnLastWindowClosed(False)
     app.setWindowIcon(tema.icone_app())
     trava = QLockFile(str(CACHE / "app.lock"))
     trava.setStaleLockTime(0)
     if not trava.tryLock(100):
-        QMessageBox.information(None, "PokeOverlay", "O PokeOverlay já está aberto.\n"
+        QMessageBox.information(None, "PokeMMO Helper", "O PokeMMO Helper já está aberto.\n"
                                 "O ícone dele aparece dentro da janela do PokeMMO.")
         return 0
     sys.excepthook = lambda *a: log.error("erro não tratado\n%s", "".join(traceback.format_exception(*a)))

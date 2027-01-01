@@ -50,6 +50,23 @@ def test_todos(tiers):
         assert "Aparece" not in t["det"]
 
 
+def test_lista_de_cada_tier(tiers):
+    by_id = PokeDB().by_id
+    listas = {t: tiers.lista(t, by_id) for t in ORDEM[:-1]}
+    nomes = {t: [n for _, n, _ in l] for t, l in listas.items()}
+    assert all(l == sorted(l) and len(set(l)) == len(l) for l in nomes.values())
+    assert sum(map(len, listas.values())) == len(tiers.tier) + sum(n.startswith("Rotom-") for _, n in tiers.vira["479"])
+    assert "Garchomp" in nomes["OU"] and "Gible" not in nomes["OU"]        # só quem está no tier, não quem evolui para ele
+    assert (479, "Rotom-Wash", ["Electric", "Water"]) in listas["OU"] and "Rotom" in nomes["NU"]
+
+
+def test_blocos_da_lista():
+    g = Guia(PokeDB())
+    selos = lambda *a, **k: [b["tier"] for b in g.tier_list(*a, **k) if b["t"] == "selo"]
+    assert selos("todos") == ["OU", "UU", "NU"] and selos("UU") == ["UU"]
+    assert selos("todos", com_todos=False) == ["OU"]
+
+
 def test_busca_mostra_o_tier():
     g = Guia(PokeDB())
     assert g.buscar("tyranitar", regiao="hoenn")[0]["det"] == "OU no PvP: compensa muito"

@@ -8,7 +8,7 @@ import re
 
 from . import texto
 from .pokedb import SEED, TYPES, effectiveness
-from .tier import Tiers
+from .tier import ORDEM, VEREDITO, Tiers
 
 FILTROS = [("tudo", "Tudo"), ("pokemon", "Pokémon"), ("golpe", "Golpes"), ("habilidade", "Habilidades"),
            ("item", "Itens"), ("local", "Locais"), ("tipo", "Tipos"), ("natureza", "Naturezas")]
@@ -118,6 +118,25 @@ class Guia:
         if not res and filtro != "tudo" and (res := self.buscar(termo, "tudo", regiao)):
             res.insert(0, {"t": "p", "x": f"Nada em {dict(FILTROS)[filtro]}. Achei nos outros:", "c": "fraco"})
         return res
+
+    # ------------------------------------------------------------ tier list
+    def tier_list(self, escolhido, com_todos=True):
+        """Blocos da aba Tiers. `escolhido` é "OU", "UU", "NU" ou "todos"."""
+        tiers = ORDEM[:-1]
+        if escolhido not in tiers and not com_todos:
+            escolhido = tiers[0]
+        opcoes = ([["todos", "Todos", escolhido not in tiers, False]] if com_todos else []) + [
+            [t, t, t == escolhido, False] for t in tiers]
+        v = [{"t": "opcoes", "a": "tier", "v": opcoes}]
+        for t in [escolhido] if escolhido in tiers else tiers:
+            quem = self.tiers.lista(t, self.db.by_id)
+            veredito, cor, det = VEREDITO[t]
+            v += [{"t": "selo", "tier": t, "x": veredito, "c": cor},
+                  {"t": "p", "x": f"{det}. {len(quem)} Pokémon.", "c": "fraco"},
+                  {"t": "grade", "a": "abrir", "v": [[str(p), n, tipos] for p, n, tipos in quem]}]
+        v.append({"t": "p", "c": "nota", "x": f"PvP do PokeMMO em {self.tiers.mes}, pelo fórum oficial. Muda todo mês. Quem não "
+                  "aparece não tem tier, e alguns lendários ficam fora das listas oficiais."})
+        return v
 
     # ------------------------------------------------------------ páginas
     def pagina(self, chave, contra=None, grupo=None, tudo=False, regiao="hoenn", erro=False):

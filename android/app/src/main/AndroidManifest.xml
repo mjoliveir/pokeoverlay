@@ -11,7 +11,7 @@
             <category android:name="android.intent.category.LAUNCHER"/>
         </intent>
     </queries>
-    <application android:label="PokeOverlay" android:icon="@mipmap/icone" android:theme="@style/Tema"
+    <application android:label="PokeMMO Helper" android:icon="@mipmap/icone" android:theme="@style/Tema"
         android:allowBackup="false" android:supportsRtl="false">
         <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|density">

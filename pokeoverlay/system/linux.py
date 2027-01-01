@@ -60,7 +60,7 @@ def find_game():
         except error.XError:
             continue
         # O título do jogo usa letras cirílicas parecidas com as latinas; páginas do navegador não batem por inteiro.
-        if (os.path.basename(exe).lower() in ("pokemmo", "pokemmo-debug") or "pokemmo" in classe
+        if (os.path.basename(exe).lower() in ("pokemmo", "pokemmo-debug") or ("pokemmo" in classe and "helper" not in classe)
                 or _titulo(j).translate(CIRILICO).strip().lower() == "pokemmo"):
             r = client_rect(int(i))
             achadas.append((r[2] * r[3] if r else 0, int(i), exe))
