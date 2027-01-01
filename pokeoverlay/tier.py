@@ -9,6 +9,9 @@ VEREDITO = {"OU": ("Compensa muito", "bom", "Entre os mais usados"),
             "NU": ("Compensa pouco", "medio", "Só serve no tier mais fraco"),
             "": ("Não compensa", "ruim", "Quase ninguém usa")}
 
+# As formas do Rotom têm tier próprio, mas dividem o número e o desenho com ele.
+ROTOM = {"Rotom-Heat": "Fire", "Rotom-Wash": "Water", "Rotom-Frost": "Ice", "Rotom-Fan": "Flying", "Rotom-Mow": "Grass"}
+
 
 class Tiers:
     def __init__(self):
@@ -19,6 +22,12 @@ class Tiers:
         """O tier que ele alcança, já contando as evoluções; "" se nenhum."""
         pid = str(pid)
         return min([self.tier.get(pid, "")] + [t for t, _ in self.vira.get(pid, [])], key=ORDEM.index)
+
+    def lista(self, tier, by_id):
+        """Quem está neste tier, sem contar evoluções, em ordem alfabética: [(número, nome, tipos)]."""
+        out = [(int(p), by_id[int(p)]["name"], by_id[int(p)]["types"]) for p, t in self.tier.items() if t == tier]
+        out += [(479, n, ["Electric", ROTOM[n]]) for t, n in self.vira.get("479", []) if t == tier and n in ROTOM]
+        return sorted(out, key=lambda x: x[1])
 
     def de(self, pid):
         proprio, vira, melhor = self.tier.get(str(pid), ""), self.vira.get(str(pid), []), self.curto(pid)

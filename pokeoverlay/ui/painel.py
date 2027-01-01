@@ -8,9 +8,12 @@ from ..batalha import Batalha
 from ..guia import FILTROS, Guia
 from ..pokedb import confrontos, effectiveness
 from . import tema
-from .pecas import (Barras, BotaoIcone, Elo, Fluxo, Foto, Golpes, Item, Lutador, Opcao, Selo, coluna, etiquetas, linha, rotulo)
+from .pecas import (Barras, BotaoIcone, Elo, Fluxo, Foto, Golpes, Grade, Item, Lutador, Opcao, Selo, coluna, etiquetas, linha, rotulo)
 
-ABAS = ["Resumo", "Golpes", "Evolução", "Locais", "Dados"]
+TIERS = "Tiers"
+ABAS = ["Resumo", "Golpes", "Evolução", "Locais", "Dados", TIERS]
+SEMPRE = ("Resumo", TIERS)      # as que existem mesmo sem um Pokémon aberto
+CORES = {"bom": tema.BOM, "medio": tema.MEDIO, "ruim": tema.RUIM}
 JANELA = Qt.Tool | Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.WindowDoesNotAcceptFocus | Qt.NoDropShadowWindowHint
 MIN_W, MIN_H = 312, 270
 LARGO = 760             # daqui para cima a ficha cabe em duas colunas
@@ -73,6 +76,7 @@ class Painel(QWidget):
         self.pilha, self._volta = [], None      # páginas anteriores, para o "Voltar"
         self.filtro, self.tudo = "tudo", False
         self.aba, self.grupo = "Resumo", None
+        self.tier, self._aba_antes = "todos", "Resumo"     # o tier à vista e a aba em que se estava antes da lista
         self.buscando, self.nomear = False, None
         self.erros, self._inimigos = {}, set()
         self._assinatura = None
@@ -245,6 +249,7 @@ class Painel(QWidget):
         if nova:
             self.consulta, self.pilha = None, []
             self.escolha = ("adv", 0)
+            self._sair_dos_tiers()
             if self.buscando and not self.campo.text():
                 self.abrir_busca(False)
         inimigos = {g["id"] for g in self._grupos("adv")}
@@ -255,6 +260,10 @@ class Painel(QWidget):
             if g["id"]:
                 self.pedir.emit(g["id"])
         self.redesenhar()
+
+    def _sair_dos_tiers(self):
+        if self.aba == TIERS:
+            self.aba = self._aba_antes
 
     def _grupos(self, lado):
         return Batalha.grupos(self.batalha.adversarios if lado == "adv" else self.batalha.meus)
@@ -298,13 +307,25 @@ class Painel(QWidget):
         self._assinatura = None
         self.redesenhar()
 
+    def chegou_desenho(self, pid):
+        """Na lista de tiers chegam muitos desenhos seguidos: basta repintar, sem montar tudo de novo."""
+        no_topo = {g["id"] for g in self._grupos("adv") + self._grupos("meu")} | {self.consulta}
+        grades = self.rolagem.widget().findChildren(Grade) if self.aba == TIERS and not self.buscando else []
+        for w in grades:
+            w.update()
+        if not grades or pid in no_topo:
+            self._assinatura = None
+            self.redesenhar()
+
     def abrir_pagina(self, chave):
         """Abre um Pokémon (número) ou uma página do guia ("golpe:flamethrower")."""
         chave = int(chave) if str(chave).isdigit() else chave
         lado, _ = self._atual()
-        if lado and not (lado == "busca" and self.consulta == chave):
+        if self.aba == TIERS or lado and not (lado == "busca" and self.consulta == chave):
             rolado = 0 if self.buscando else self.rolagem.verticalScrollBar().value()
             self.pilha = self.pilha[-30:] + [(self.escolha, self.consulta, self.aba, self.grupo, self.tudo, rolado)]
+        if self.aba == TIERS:
+            self.aba = "Resumo"
         self.consulta, self.escolha = chave, ("busca", 0)
         if isinstance(chave, int) or chave.startswith("local:"):
             self.pedir.emit(chave)
@@ -327,6 +348,8 @@ class Painel(QWidget):
         self._foco(sim)
 
     def trocar_aba(self, n):
+        if n == TIERS and self.aba != TIERS:
+            self._aba_antes = self.aba
         self.aba = n
         self.regiao_vista = None
         self._assinatura = None
@@ -355,18 +378,19 @@ class Painel(QWidget):
         lado, g = self._atual()
         chave = lambda l: [(x["id"], x["raw"], tuple(x["niveis"]), x["sexo"], x["qtd"]) for x in self._grupos(l)]
         outro = self._outro(lado) if g else None
-        sinal = (chave("adv"), chave("meu"), self.escolha, self.consulta, self.aba, self.grupo, self.buscando,
+        sinal = (self.tier, chave("adv"), chave("meu"), self.escolha, self.consulta, self.aba, self.grupo, self.buscando,
                  self.nomear, self.filtro, self.tudo, len(self.pilha), self.regiao, self.local_atual, self.regiao_vista, self.batalha.ativa,
                  bool(g and g["id"] and self.db.cached(g["id"])), outro and outro["id"])
         if sinal == self._assinatura:
             return
         self._assinatura = sinal
-        self._montar_topo(lado, g)
+        self._montar_topo(*(None, None) if self.aba == TIERS and not self.buscando else (lado, g))
         self.campo.setVisible(self.buscando)
-        tem = bool(g and g["id"]) and not self.buscando
-        self.linha_abas.setVisible(tem)
+        tem = bool(g and g["id"])
+        self.linha_abas.setVisible(not self.buscando)
         for n, b in self.abas.items():
-            b.setChecked(n == self.aba)
+            b.setVisible(tem or n in SEMPRE)
+            b.setChecked(n == (self.aba if tem or self.aba == TIERS else "Resumo"))
             b.update()
         self.montar_corpo()
 
@@ -409,6 +433,7 @@ class Painel(QWidget):
             if escolha[0] != "busca":
                 self.pilha = []
             self.escolha = escolha
+            self._sair_dos_tiers()
             self._assinatura = None
             if self.buscando:
                 self.abrir_busca(False)
@@ -421,14 +446,17 @@ class Painel(QWidget):
 
     def montar_corpo(self):
         lado, g = self._atual()
-        marca = (self.buscando, self.aba, self.grupo, g and (g["id"] or g.get("guia")), lado,
+        tiers = self.aba == TIERS and not self.buscando
+        if tiers:
+            lado = g = None
+        marca = (self.buscando, self.aba, self.tier if tiers else self.grupo, g and (g["id"] or g.get("guia")), lado,
                  (self.campo.text(), self.filtro) if self.buscando else None)
         manter = self.rolagem.verticalScrollBar().value() if marca == getattr(self, "_marca", None) else 0
         if self._volta is not None:
             manter, self._volta = self._volta, None
         self._marca = marca
         w, v = coluna(5)
-        self._corpo = (v, self.largo, False)
+        self._corpo = (v, self.largo, tiers)
         self._margens()
         if lado == "busca" and self.pilha and not self.buscando:
             b = Opcao("‹ Voltar", True)
@@ -437,6 +465,8 @@ class Painel(QWidget):
             v.addWidget(b, 0, Qt.AlignLeft)
         if self.buscando:
             self._busca(v)
+        elif tiers:
+            self._blocos(v, self.guia.tier_list(self.tier))
         elif not g:
             self._vazio(v)
         elif g.get("guia"):
@@ -466,6 +496,8 @@ class Painel(QWidget):
             self.tudo = True
         elif nome == "filtro":
             self.filtro = valor
+        elif nome == "tier":
+            self.tier = valor
         self._assinatura = None
         self.redesenhar()
 
@@ -511,6 +543,15 @@ class Painel(QWidget):
                 v.addWidget(w)
             elif t == "golpes":
                 v.addWidget(self._tabela(b["v"]))
+            elif t == "selo":
+                if v.count() > 1:
+                    v.addSpacing(10)
+                v.addWidget(Selo(b["tier"], b["x"], CORES[b["c"]]))
+            elif t == "grade":
+                w = Grade([(int(p), n, tipos) for p, n, tipos in b["v"]], self.db.sprite_path)
+                w.clicado.connect(lambda pid, a=b["a"]: self._acao(a, pid))
+                w.falta.connect(self.pedir_sprite)
+                v.addWidget(w)
             elif t == "espera":
                 self._esperando(v, {"id": b["v"]})
 
@@ -601,7 +642,7 @@ class Painel(QWidget):
         c.addWidget(rotulo(f"{sexo}Nº {pid}", 12, tema.FRACO, quebra=False))
         c.addWidget(etiquetas([(t, "") for t in tipos]))
         tier = self.guia.tiers.de(pid)
-        cor = {"bom": tema.BOM, "medio": tema.MEDIO, "ruim": tema.RUIM}.get(tier["cor"], tema.FRACO)
+        cor = CORES.get(tier["cor"], tema.FRACO)
         c.addWidget(rotulo("Tier no PvP", 12, tema.FRACO))
         c.addWidget(Selo(tier["tier"], tier["veredito"], cor))
         c.addWidget(rotulo(tier["det"], 12, tema.FRACO))
