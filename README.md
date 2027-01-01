@@ -9,6 +9,8 @@ Um overlay para o PokeMMO que reconhece os Pokémon da batalha e mostra o que im
 - Reconhece sozinho o adversário e o seu Pokémon, em batalhas simples, duplas e hordas.
 - Diz se compensa investir em cada Pokémon: mostra o tier competitivo dele no PvP do PokeMMO (OU, UU ou NU), já contando as evoluções.
 - Tem uma aba Tiers com a lista competitiva inteira, para consultar a qualquer hora, mesmo sem batalha. Clicar em um Pokémon abre a ficha dele.
+- Tem uma aba Meta em cada Pokémon, com os melhores movesets dele (golpes, item, habilidade, natureza e EVs) e uma nota de S a F para cada um.
+- Tem uma aba Time que lê a sua equipe no jogo, dá uma nota de S a F e monta os melhores times com ela. Você tira e coloca Pokémon, e as contas são refeitas na hora.
 - Mostra contra que tipos ele é efetivo ou inefetivo, por quem é counterado, a que resiste, quem é mais rápido, habilidades e status base.
 - Lista golpes com o efeito contra o seu Pokémon, evoluções, locais, EVs, captura e o resto da ficha.
 - Busca qualquer coisa: Pokémon, golpes, habilidades, itens, tipos, naturezas e locais. A página do golpe mostra poder, efeito, quem aprende e quanto ele causa no adversário que está na tela.
@@ -32,7 +34,7 @@ cd PokeMMO-Helper
 
 Funciona em X11 e, no Wayland, pelo XWayland. Se o ícone não aparecer no Wayland, o jogo está rodando em Wayland nativo. Abra-o com `SDL_VIDEODRIVER=x11`.
 
-**Android 8 ou mais novo (celular de 64 bits):** baixe `PokeMMO-Helper.apk` no celular e abra o arquivo. O Android pede para permitir a instalação pelo navegador e pode avisar que o app não veio da Play Store. Depois:
+**Android 8 ou mais novo (celular de 64 bits):** a versão de celular sai separada e ainda não tem as abas Meta e Time. Em [todas as versões](../../releases), baixe no celular o arquivo `.apk` mais recente e abra o arquivo. O Android pede para permitir a instalação pelo navegador e pode avisar que o app não veio da Play Store. Depois:
 
 1. Abra o PokeMMO Helper e toque em "Jogar com o overlay".
 2. Permita que ele apareça sobre os outros apps. Se o Android disser que a configuração é restrita, abra Configurações, Apps, PokeMMO Helper, toque nos três pontos e em "Permitir configurações restritas".
@@ -48,6 +50,10 @@ O Android pede essa última permissão de novo sempre que a captura para, por ex
 4. Clique na lupa para buscar. Os nomes são em inglês, como no jogo, mas "fogo", "rota 110" e "tm35" também funcionam. Clicar em um golpe, em uma habilidade ou em um Pokémon abre a página dele, e "Voltar" retorna.
 5. Clique com o botão direito no ícone para voltar à posição original ou sair.
 
+**Aba Meta:** aparece com um Pokémon aberto. Se ele ainda evolui, ela mostra a nota da forma final e leva até ela.
+
+**Aba Time:** começa com a equipe que está na tela do jogo. Use o X para tirar um Pokémon e uma vaga vazia para colocar outro. Ela mostra o que falta ao time, do que ele sofre, os times recomendados com os seus Pokémon e as trocas que mais ajudam. "Usar este time" copia um recomendado para você continuar mexendo, e "Usar o time do jogo" desfaz tudo. Dá para montar para o OU, o UU ou o NU.
+
 No celular é igual: toque na Poké Bola, arraste o painel pela faixa de cima e mude o tamanho pelo canto de baixo. Ele guarda um lugar para o celular em pé e outro para deitado.
 
 Se o seu Pokémon tem apelido, o painel pergunta uma vez qual é a espécie e guarda a resposta.
@@ -59,6 +65,8 @@ Se o seu Pokémon tem apelido, o painel pergunta uma vez qual é a espécie e gu
 - Kanto e Unova têm rotas com o mesmo número. Nesses casos ele continua na região em que você já estava.
 - Os golpes são os de Black 2 e White 2, e os locais são os dos jogos originais. O PokeMMO muda alguns.
 - O tier é o de dezembro de 2026, montado a partir das mudanças publicadas no fórum oficial. Ele muda todo mês; o do jogo é sempre o que vale.
+- As notas dos movesets e dos times são estimativas. Elas juntam o tier, os movesets e 55 times de exemplo do fórum oficial e um simulador de duelos no nível 50, que não prevê trocas nem sorte. As listas de movesets do fórum são de outubro de 2023. Quem não está nelas recebe movesets calculados.
+- A equipe é lida na barra de ícones do tema padrão do jogo, com a interface em 100%. Em outro tema ou tamanho, coloque os Pokémon na aba Time. Um Pokémon desmaiado só é reconhecido se o programa já o viu em pé.
 - Temas que mudam muito as barras de vida podem impedir a leitura.
 
 ## Sobre as regras do PokeMMO
@@ -75,6 +83,8 @@ pyinstaller empacotar/PokeMMO-Helper.spec
 ```
 
 Para o Android, com o JDK 21 e o Android SDK: `cd android && ./gradlew :app:assembleDebug`. A pasta `android/` só tem as janelas e a captura; a leitura e os dados são os mesmos arquivos de `pokeoverlay/`.
+
+As notas e os movesets ficam em `pokeoverlay/seed/meta.json` e `duelos.bin`. Para refazê-los: `python ferramentas/gerar_meta.py`.
 
 Os testes baixam capturas do projeto [ShakeChecker](https://github.com/ghostpixxel/ShakeChecker) na primeira execução.
 
