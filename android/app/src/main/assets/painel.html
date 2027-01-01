@@ -205,7 +205,7 @@ window.mostrar = function (e) {
   lut.className = e.topo.length > 2 ? "muitos" : "";
   troca(lut, ...(e.topo.length ? e.topo.map(x => botao("lut " + x.lado + (x.img || x.lado !== "busca" ? "" : " texto") + (x.on ? " on" : ""), null, "lutador", x.acao,
     ...(x.img || x.lado !== "busca" ? [img(x.img)] : []), el("div", "", null, el("small", "", null, el("em", "tit", x.titulo + "  "), x.det), el("span", "", x.nome))))
-    : [el("b", "marca", "PokeOverlay")]));
+    : [el("b", "marca", "PokeMMO Helper")]));
   lut.querySelectorAll("em").forEach(x => x.style.fontStyle = "normal");
   $("lupa").classList.toggle("on", e.buscando);
   const campo = $("campo");

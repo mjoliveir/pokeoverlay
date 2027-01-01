@@ -137,7 +137,7 @@ class Servico : Service() {
         nm.createNotificationChannel(NotificationChannel("overlay", "Overlay ligado", NotificationManager.IMPORTANCE_LOW))
         val abrir = PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
         val parar = PendingIntent.getService(this, 1, Intent(this, Servico::class.java).setAction(PARAR), PendingIntent.FLAG_IMMUTABLE)
-        val n = Notification.Builder(this, "overlay").setSmallIcon(R.drawable.aviso).setContentTitle("PokeOverlay")
+        val n = Notification.Builder(this, "overlay").setSmallIcon(R.drawable.aviso).setContentTitle("PokeMMO Helper")
             .setContentText(texto).setContentIntent(abrir).setOngoing(true)
             .addAction(Notification.Action.Builder(null, "Desligar", parar).build()).build()
         if (Build.VERSION.SDK_INT >= 29) startForeground(1, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION)
@@ -154,7 +154,7 @@ class Servico : Service() {
 
     private fun avisoPausado(nm: NotificationManager) {
         val abrir = PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
-        nm.notify(1, Notification.Builder(this, "overlay").setSmallIcon(R.drawable.aviso).setContentTitle("PokeOverlay pausado")
+        nm.notify(1, Notification.Builder(this, "overlay").setSmallIcon(R.drawable.aviso).setContentTitle("PokeMMO Helper pausado")
             .setContentText("O Android parou a captura. Toque aqui para continuar.").setContentIntent(abrir).build())
     }
 
@@ -421,7 +421,7 @@ class Servico : Service() {
             set(v) { field = v; invalidate() }
 
         init {
-            contentDescription = "Abrir o PokeOverlay"
+            contentDescription = "Abrir o PokeMMO Helper"
             setOnTouchListener(Arraste({ lpIcone }, { this }, { moveu ->
                 lixo.visibility = GONE
                 when {

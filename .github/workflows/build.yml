@@ -21,13 +21,13 @@ jobs:
         with: {path: tests/capturas, key: capturas-1, enableCrossOsArchive: true}
       - run: python -m pytest -q
         env: {PYTHONUTF8: "1"}
-      - run: pyinstaller --noconfirm empacotar/PokeOverlay.spec
+      - run: pyinstaller --noconfirm empacotar/PokeMMO-Helper.spec
       - name: O programa empacotado abre e continua aberto
         shell: pwsh
         run: |
           $env:LOCALAPPDATA = "$env:RUNNER_TEMP\dados"
           New-Item -ItemType Directory $env:LOCALAPPDATA | Out-Null
-          $p = Start-Process dist\PokeOverlay.exe -PassThru
+          $p = Start-Process dist\PokeMMO-Helper.exe -PassThru
           Start-Sleep 30
           $log = "$env:LOCALAPPDATA\PokeOverlay\log.txt"
           if ($p.HasExited) { Get-Content $log -ErrorAction SilentlyContinue; throw "o programa fechou sozinho" }
@@ -35,7 +35,7 @@ jobs:
           if (Select-String " ERROR " $log) { Get-Content $log; throw "erro no registro" }
           Stop-Process -Id $p.Id
       - uses: actions/upload-artifact@v4
-        with: {name: windows, path: dist/PokeOverlay.exe}
+        with: {name: windows, path: dist/PokeMMO-Helper.exe}
 
   linux:
     runs-on: ubuntu-22.04      # glibc antiga, para o pacote abrir em mais distribuições
@@ -53,17 +53,17 @@ jobs:
         with: {path: tests/capturas, key: capturas-1, enableCrossOsArchive: true}
       - run: xvfb-run -a -s "-screen 0 1920x1080x24" python -m pytest -q
         env: {QT_QPA_PLATFORM: xcb}
-      - run: pyinstaller --noconfirm empacotar/PokeOverlay.spec
+      - run: pyinstaller --noconfirm empacotar/PokeMMO-Helper.spec
       - name: Ponta a ponta com o programa empacotado
-        run: xvfb-run -a -s "-screen 0 1920x1080x24" sh -c 'openbox & sleep 2; python tests/e2e_linux.py dist/PokeOverlay'
+        run: xvfb-run -a -s "-screen 0 1920x1080x24" sh -c 'openbox & sleep 2; python tests/e2e_linux.py dist/PokeMMO-Helper'
       - run: |
-          mkdir -p pacote/PokeOverlay
-          cp dist/PokeOverlay LICENSE README.md empacotar/instalar.sh pacote/PokeOverlay/
-          cp empacotar/icone.png pacote/PokeOverlay/pokeoverlay.png
-          chmod +x pacote/PokeOverlay/PokeOverlay pacote/PokeOverlay/instalar.sh
-          tar -C pacote -czf PokeOverlay-linux-x64.tar.gz PokeOverlay
+          mkdir -p pacote/PokeMMO-Helper
+          cp dist/PokeMMO-Helper LICENSE README.md empacotar/instalar.sh pacote/PokeMMO-Helper/
+          cp empacotar/icone.png pacote/PokeMMO-Helper/pokeoverlay.png
+          chmod +x pacote/PokeMMO-Helper/PokeMMO-Helper pacote/PokeMMO-Helper/instalar.sh
+          tar -C pacote -czf PokeMMO-Helper-linux-x64.tar.gz PokeMMO-Helper
       - uses: actions/upload-artifact@v4
-        with: {name: linux, path: PokeOverlay-linux-x64.tar.gz}
+        with: {name: linux, path: PokeMMO-Helper-linux-x64.tar.gz}
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: tela-linux, path: e2e.png, if-no-files-found: ignore}
@@ -108,6 +108,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: {path: pacotes}
-      - run: gh release create "$GITHUB_REF_NAME" pacotes/windows/PokeOverlay.exe pacotes/linux/PokeOverlay-linux-x64.tar.gz
-             --title "PokeOverlay $GITHUB_REF_NAME" --notes-file NOVIDADES.md
+      - run: gh release create "$GITHUB_REF_NAME" pacotes/windows/PokeMMO-Helper.exe pacotes/linux/PokeMMO-Helper-linux-x64.tar.gz
+             --title "PokeMMO Helper $GITHUB_REF_NAME" --notes-file NOVIDADES.md
         env: {GH_TOKEN: "${{ github.token }}"}

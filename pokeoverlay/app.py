@@ -98,10 +98,10 @@ class Icone(QWidget):
         super().__init__(None, JANELA)
         self.setAttribute(Qt.WA_TranslucentBackground)
         self.setAttribute(Qt.WA_ShowWithoutActivating)
-        self.setWindowTitle("PokeOverlay")
+        self.setWindowTitle("PokeMMO Helper")
         self.setFixedSize(self.LADO, self.LADO)
         self.setCursor(Qt.PointingHandCursor)
-        self.setToolTip("Abrir o PokeOverlay. Arraste para mudar de lugar.")
+        self.setToolTip("Abrir o PokeMMO Helper. Arraste para mudar de lugar.")
         self.menu, self.batalha, self._a = menu, False, None
 
     @property
@@ -160,7 +160,7 @@ class Overlay(QObject):
         self.menu = QMenu()
         self.menu.setStyleSheet(tema.css())
         self.menu.addAction("Voltar à posição original", self.posicao_original)
-        self.menu.addAction("Sair do PokeOverlay", self.sair)
+        self.menu.addAction("Sair do PokeMMO Helper", self.sair)
         self.icone = Icone(self.menu)
         self.painel = Painel(self.db, self.prefs)
         self.painel.batalha = Batalha(self.prefs["apelidos"])
@@ -177,7 +177,7 @@ class Overlay(QObject):
         self.pontes.dados.connect(self._chegou)
 
         self.tray = QSystemTrayIcon(app.windowIcon())
-        self.tray.setToolTip("PokeOverlay: esperando o PokeMMO")
+        self.tray.setToolTip("PokeMMO Helper: esperando o PokeMMO")
         self.tray.setContextMenu(self.menu)
         self.tray.show()
 
@@ -191,7 +191,7 @@ class Overlay(QObject):
         self.relogio.start(120)
         self.seguir()
         if not self.hwnd:
-            self.tray.showMessage("PokeOverlay", "Pronto. Abra o PokeMMO e o ícone aparece dentro do jogo.",
+            self.tray.showMessage("PokeMMO Helper", "Pronto. Abra o PokeMMO e o ícone aparece dentro do jogo.",
                                   app.windowIcon(), 5000)
 
     # ------------------------------------------------------------ janela do jogo
@@ -224,7 +224,7 @@ class Overlay(QObject):
         nossa = frente in (int(self.painel.winId()), int(self.icone.winId())) or self.menu.isVisible()
         ver = bool(fisico) and (frente == self.hwnd or nossa)
         self.vigia.hwnd, self.vigia.ligado, self.vigia.rapido = self.hwnd, ver, self.aberto
-        self.tray.setToolTip("PokeOverlay" if self.hwnd else "PokeOverlay: esperando o PokeMMO")
+        self.tray.setToolTip("PokeMMO Helper" if self.hwnd else "PokeMMO Helper: esperando o PokeMMO")
         if ver:
             r = self._logico(fisico)
             if r != self.rect:
@@ -326,7 +326,7 @@ class Overlay(QObject):
             self.painel.redesenhar()
 
     def _falha(self, msg):
-        self.tray.showMessage("PokeOverlay não conseguiu ler a tela", msg, QSystemTrayIcon.Warning, 8000)
+        self.tray.showMessage("PokeMMO Helper não conseguiu ler a tela", msg, QSystemTrayIcon.Warning, 8000)
 
     # ------------------------------------------------------------ dados
     def pedir(self, pid):
@@ -391,13 +391,13 @@ def main():
     if sys.platform != "win32":
         os.environ["QT_QPA_PLATFORM"] = "xcb"       # no Wayland, só o XWayland deixa ficar por cima do jogo
     app = QApplication(sys.argv)
-    app.setApplicationName("PokeOverlay")
+    app.setApplicationName("PokeMMO Helper")
     app.setQuitOnLastWindowClosed(False)
     app.setWindowIcon(tema.icone_app())
     trava = QLockFile(str(CACHE / "app.lock"))
     trava.setStaleLockTime(0)
     if not trava.tryLock(100):
-        QMessageBox.information(None, "PokeOverlay", "O PokeOverlay já está aberto.\n"
+        QMessageBox.information(None, "PokeMMO Helper", "O PokeMMO Helper já está aberto.\n"
                                 "O ícone dele aparece dentro da janela do PokeMMO.")
         return 0
     sys.excepthook = lambda *a: log.error("erro não tratado\n%s", "".join(traceback.format_exception(*a)))
