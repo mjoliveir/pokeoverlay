@@ -2,7 +2,7 @@
 import sys
 
 raiz = SPECPATH + "/.."
-dados = [(raiz + "/pokeoverlay/seed/*.json", "pokeoverlay/seed")]
+dados = [(raiz + "/pokeoverlay/seed/" + f, "pokeoverlay/seed") for f in ("*.json", "*.bin")]
 extras = []
 if sys.platform == "win32":
     extras = ["winrt.windows.foundation", "winrt.windows.foundation.collections", "winrt.windows.globalization",

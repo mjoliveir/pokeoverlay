@@ -12,6 +12,8 @@ import pokeoverlay.app as A
 from pokeoverlay.pokedb import PokeDB
 from pokeoverlay.ui import pecas
 from pokeoverlay.ui.pecas import Grade, Item, Lutador, Opcao, Rotulo
+from pokeoverlay.ui.competitivo import Vagas
+from test_equipe import tela as tela_da_equipe
 from test_visao import imagem
 
 X0, Y0 = -6000, 100
@@ -61,6 +63,10 @@ def espera(cond, ms=15000):
             return True
         respira(50)
     return False
+
+
+def textos(painel):
+    return [w.t for w in painel.rolagem.widget().findChildren(Rotulo)]
 
 
 def arrasta(w, de, d):
@@ -245,7 +251,7 @@ def test_aba_de_tiers(jogo, monkeypatch):
     monkeypatch.setattr(painel.db, "sprite_path", lambda pid: jogo.cfg.parent / f"{pid}.png")
     grades = lambda: painel.rolagem.widget().findChildren(Grade)
     jogo.abrir(True)
-    assert [n for n, b in painel.abas.items() if b.isVisible()] == ["Resumo", "Tiers"]      # sem batalha também
+    assert [n for n, b in painel.abas.items() if b.isVisible()] == ["Resumo", "Time", "Tiers"]      # sem batalha também
     QTest.mouseClick(painel.abas["Tiers"], Qt.LeftButton)
     respira(100)
     assert len(grades()) == 3 and 0 < len(set(pedidos)) < 60       # só pede os desenhos que estão à vista
@@ -270,6 +276,78 @@ def test_aba_de_tiers(jogo, monkeypatch):
     respira(50)
     QTest.mouseClick([w for w in painel.area_lut.findChildren(Lutador) if w.isVisible()][0], Qt.LeftButton)
     assert painel.aba == "Resumo" and painel.escolha == ("adv", 0)
+
+
+def test_aba_meta(jogo):
+    painel = jogo.painel
+    jogo.abrir(True)
+    painel.abrir_pagina(253)
+    QTest.mouseClick(painel.abas["Meta"], Qt.LeftButton)
+    assert "Ele ainda evolui" in textos(painel)
+    QTest.mouseClick(next(i for i in painel.rolagem.widget().findChildren(Item) if i.e == "Sceptile"), Qt.LeftButton)
+    assert painel.aba == "Meta" and painel.consulta == 254
+    selos = painel.rolagem.widget().findChildren(pecas.Selo)
+    assert len(selos) >= 2 and all(s.t in "SABCDEF" for s in selos)
+    assert {"Item", "Habilidade", "Natureza", "EVs"} <= set(textos(painel))
+    tabela = painel.rolagem.widget().findChildren(pecas.Golpes)[0]
+    hp = next(i for i, (r, _) in enumerate(tabela.l) if r[1].startswith("Hidden Power"))
+    tabela.clicado.emit(tabela.l[hp][0][1])
+    assert painel.consulta == "golpe:hidden-power"
+    for pid in (201, 129, 150, 479, 113):        # sem moveset, só a evolução, lendário, com formas e que compete sem evoluir
+        painel.abrir_pagina(pid)
+        painel.trocar_aba("Meta")
+        assert len(textos(painel)) >= 1
+
+
+def test_aba_time(jogo):
+    painel = jogo.painel
+    jogo.abrir(True)
+    QTest.mouseClick(painel.abas["Time"], Qt.LeftButton)
+    vagas = lambda: painel.rolagem.widget().findChildren(Vagas)
+    pronto = lambda: painel._contando is None
+    assert vagas()[0].quem == [] and any("Ainda não vi" in t for t in textos(painel))
+    # A equipe lida na tela entra sozinha, e cada mudança refaz os times.
+    jogo.tela["img"] = tela_da_equipe([130, 253, 267])
+    assert espera(lambda: painel.time == ["130", "253", "267"])
+    assert espera(pronto)
+    assert [q[1] for q in vagas()[0].quem] == ["Gyarados", "Grovyle", "Beautifly"] and len(vagas()) >= 3
+    antes = [q[1] for q in vagas()[1].quem]
+    assert len(antes) == 6 and {"Gyarados", "Sceptile", "Beautifly"} < set(antes)
+    meu = vagas()[0]
+    QTest.mouseClick(meu, Qt.LeftButton, pos=meu.xis(2).center().toPoint())
+    assert painel.time == ["130", "253"] and json.loads(jogo.cfg.read_text("utf8"))["time"] == ["130", "253"]
+    assert espera(pronto) and "Beautifly" not in [q[1] for q in vagas()[1].quem]
+    # Colocar: a vaga vazia abre a busca, que só mostra quem ainda pode entrar.
+    meu = vagas()[0]
+    QTest.mouseClick(meu, Qt.LeftButton, pos=meu.quadro(4).center().toPoint())
+    assert painel.buscando and painel.para_time
+    painel.campo.setText("gyara")
+    assert not painel._resultados()
+    painel.campo.setText("scizor")
+    painel._primeiro()
+    assert painel.time == ["130", "253", "212"] and not painel.para_time and painel.aba == "Time"
+    assert espera(pronto)
+    usar = next(b for b in painel.rolagem.widget().findChildren(Opcao) if b.text() == "Usar este time")
+    nota = next(s for s in painel.rolagem.widget().findChildren(pecas.Selo) if "Equilibrado" in s.v or "sivo" in s.v)
+    QTest.mouseClick(usar, Qt.LeftButton)
+    assert len(painel.time) == 6 and espera(pronto)
+    assert painel.rolagem.widget().findChildren(pecas.Selo)[0].t == nota.t
+    # Ler o jogo de novo não desfaz o que foi montado à mão; o botão volta para o time do jogo.
+    volta = next(b for b in painel.rolagem.widget().findChildren(Opcao) if b.text() == "Usar o time do jogo")
+    QTest.mouseClick(volta, Qt.LeftButton)
+    assert painel.time == ["130", "253", "267"]
+    QTest.mouseClick(next(b for b in painel.rolagem.widget().findChildren(Opcao) if b.text() == "Jogar no NU"), Qt.LeftButton)
+    assert espera(pronto) and any("Não pode entrar no NU: Gyarados" in t for t in textos(painel))
+
+
+def test_abas_em_uma_ou_duas_linhas(jogo):
+    painel = jogo.painel
+    jogo.abrir(True)
+    painel.abrir_pagina(130)
+    for largura, duas in ((348, True), (312, True), (700, False)):
+        painel.resize(largura, 480)
+        respira(60)
+        assert (painel.abas["Time"].mapTo(painel, QPoint()).y() > painel.abas["Resumo"].mapTo(painel, QPoint()).y()) == duas
 
 
 def test_filtros_da_busca(jogo):

@@ -47,10 +47,10 @@ def espera(f, s=25):
     raise SystemExit(f"FALHOU: {f.__doc__ or f}")
 
 
-def clique(d, x, y):
+def clique(d, x, y, botao=1):
     xtest.fake_input(d, X.MotionNotify, x=x, y=y)
-    xtest.fake_input(d, X.ButtonPress, 1)
-    xtest.fake_input(d, X.ButtonRelease, 1)
+    xtest.fake_input(d, X.ButtonPress, botao)
+    xtest.fake_input(d, X.ButtonRelease, botao)
     d.sync()
 
 
@@ -78,7 +78,8 @@ def main(binario):
         def painel():
             "o painel não abriu"
             return [j for j in janelas(d, "PokeMMO Helper") if j[2] > 300]
-        print("painel em", espera(painel)[0])
+        px, py, *_ = espera(painel)[0]
+        print("painel em", (px, py))
 
         def fichas():
             "as fichas do Pokémon DB não chegaram"
@@ -87,6 +88,15 @@ def main(binario):
             return prontas == {29, 120} and prontas         # Nidoran♀ e Staryu, e mais nenhum
         print("leu e baixou:", espera(fichas, 45))
         time.sleep(3)
+        clique(d, px + 93, py + 121)        # aba Time
+
+        def times():
+            "os times recomendados não apareceram"
+            clique(d, px + 170, py + 300, 5)        # roda do mouse: cada desenho só é pedido quando aparece na tela
+            n = len([p for p in (dados / "PokeOverlay").rglob("*.png")])
+            return n >= 8 and n             # os desenhos de quem foi recomendado, além dos dois da batalha
+        print("desenhos dos times:", espera(times, 45))
+        time.sleep(2)
         subprocess.run(["import", "-window", "root", "e2e.png"], check=False)
         assert app.poll() is None, "o programa fechou sozinho"
         registro = dados / "PokeOverlay/log.txt"
