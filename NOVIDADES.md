@@ -1,6 +1,5 @@
-- **Nome novo:** o PokeOverlay agora se chama PokeMMO Helper. Suas configurações continuam as mesmas.
-- **Aba Tiers:** a lista competitiva inteira (OU, UU e NU), com a foto de cada Pokémon, para consultar a qualquer hora, mesmo sem batalha. Clicar em um Pokémon abre a ficha dele.
-- **Maximizar (no computador):** o quadradinho embaixo do X faz o painel ocupar a janela do jogo, e outro clique volta ao tamanho de antes.
-- **Cores novas:** painel grafite e branco, e só a informação tem cor. Cada tier tem a sua, e as etiquetas de tipo ficaram mais fáceis de ler.
-- Windows: `PokeMMO-Helper.exe`, que substitui o `PokeOverlay.exe`. Linux: `PokeMMO-Helper-linux-x64.tar.gz`, com instalador.
-- Android 8 ou mais novo: `PokeMMO-Helper.apk`. Instale por cima da versão anterior, sem apagar o app.
+- **Aba Meta:** em cada Pokémon, os melhores movesets com nota de S a F: golpes, item, habilidade, natureza e EVs. Se ele ainda evolui, mostra a nota da forma final.
+- **Aba Time:** lê a sua equipe no jogo, dá uma nota de S a F e monta os melhores times com ela. Tire ou coloque Pokémon e tudo é recalculado na hora, para o OU, o UU ou o NU.
+- **O que melhorar:** a aba Time mostra o que falta, do que o time sofre e as trocas que mais aumentam a nota.
+- Windows: `PokeMMO-Helper.exe`. Linux: `PokeMMO-Helper-linux-x64.tar.gz`, com instalador.
+- Esta versão é só para computador. No celular, continue com o `.apk` mais recente das versões anteriores.
