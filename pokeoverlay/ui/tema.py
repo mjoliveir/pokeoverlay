@@ -1,18 +1,21 @@
-"""Cores, fontes e peças desenhadas. A paleta segue o HUD do PokeMMO: azul-noite, contorno e destaque dourados."""
+"""Cores, fontes e peças desenhadas. O painel é grafite e branco: só a informação tem cor (tipos, tiers, bom e ruim)."""
 from pathlib import Path
 
 from PySide6.QtCore import QPointF, QRectF, Qt
 from PySide6.QtGui import QColor, QFont, QFontDatabase, QIcon, QPainter, QPainterPath, QPen, QPixmap
 
-FUNDO, FAIXA, REALCE = QColor(24, 25, 40, 246), QColor(34, 36, 56), QColor(48, 51, 77)
-CONTORNO, OURO = QColor(176, 142, 74), QColor(242, 201, 76)
-TEXTO, FRACO = QColor(236, 237, 244), QColor(160, 164, 188)
-BOM, MEDIO, RUIM = QColor(108, 208, 122), QColor(242, 201, 76), QColor(255, 122, 110)
+FUNDO, FAIXA, REALCE = QColor(31, 34, 38, 250), QColor(43, 47, 53), QColor(58, 63, 71)
+CONTORNO, FUNDO_ESCURO, TINTA = QColor(74, 80, 89), QColor(21, 23, 26), QColor(23, 25, 28)
+DESTAQUE = QColor(242, 243, 245)        # o que está escolhido e os botões
+TEXTO, FRACO = QColor(242, 243, 245), QColor(169, 176, 186)
+BOM, CERTO, MEDIO, RUIM = QColor(74, 214, 142), QColor(98, 190, 245), QColor(245, 184, 75), QColor(255, 123, 114)
+BOLA = QColor(229, 72, 77)
 
-TIPOS = {"Normal": "#A8A79B", "Fire": "#F0803C", "Water": "#5A92EE", "Electric": "#F4CF3E", "Grass": "#6DBE58",
-         "Ice": "#8AD6DA", "Fighting": "#C4453C", "Poison": "#A757A8", "Ground": "#DDBC62", "Flying": "#9DAEF2",
-         "Psychic": "#F0628F", "Bug": "#A6B530", "Rock": "#B8A344", "Ghost": "#75609E", "Dragon": "#7550EE",
-         "Dark": "#75604F", "Steel": "#B2B4CB", "Fairy": "#E79BC0"}
+# Todas claras, para a mesma letra escura servir em qualquer uma.
+TIPOS = {"Normal": "#B9BBC0", "Fire": "#FF9055", "Water": "#6CB0FF", "Electric": "#FFD84D", "Grass": "#72D47A",
+         "Ice": "#8BE3E6", "Fighting": "#F2777A", "Poison": "#C88BEA", "Ground": "#E2B27A", "Flying": "#A9C3FF",
+         "Psychic": "#FF8FB8", "Bug": "#BFD350", "Rock": "#CDBB8A", "Ghost": "#A394DE", "Dragon": "#8F9BFF",
+         "Dark": "#A99A93", "Steel": "#A7C0CE"}
 _familia = None
 
 
@@ -45,9 +48,13 @@ def cor_tipo(tipo):
     return QColor(TIPOS.get(tipo, "#888888"))
 
 
+def cor_status(v):
+    return BOM if v >= 90 else MEDIO if v >= 60 else RUIM
+
+
 def contraste(cor):
     claro = .299 * cor.red() + .587 * cor.green() + .114 * cor.blue()
-    return QColor(22, 23, 36) if claro > 138 else QColor(255, 255, 255)
+    return TINTA if claro > 138 else QColor(255, 255, 255)
 
 
 def css():
@@ -55,15 +62,15 @@ def css():
     QWidget {{ color: {TEXTO.name()}; background: transparent; }}
     QScrollArea {{ border: 0; }}
     QScrollBar:vertical {{ width: 8px; background: transparent; margin: 2px 1px; }}
-    QScrollBar::handle:vertical {{ background: #4a4e74; border-radius: 3px; min-height: 28px; }}
-    QScrollBar::handle:vertical:hover {{ background: {CONTORNO.name()}; }}
+    QScrollBar::handle:vertical {{ background: {CONTORNO.name()}; border-radius: 3px; min-height: 28px; }}
+    QScrollBar::handle:vertical:hover {{ background: {FRACO.name()}; }}
     QScrollBar::add-line, QScrollBar::sub-line, QScrollBar::add-page, QScrollBar::sub-page {{ height: 0; background: none; }}
-    QLineEdit {{ background: #11121d; border: 1px solid #4a4e74; border-radius: 6px; padding: 6px 9px;
+    QLineEdit {{ background: {FUNDO_ESCURO.name()}; border: 1px solid {CONTORNO.name()}; border-radius: 6px; padding: 6px 9px;
                  selection-background-color: {CONTORNO.name()}; }}
-    QLineEdit:focus {{ border-color: {OURO.name()}; }}
-    QMenu {{ background: #22243a; border: 1px solid {CONTORNO.name()}; padding: 4px; }}
+    QLineEdit:focus {{ border-color: {DESTAQUE.name()}; }}
+    QMenu {{ background: {FAIXA.name()}; border: 1px solid {CONTORNO.name()}; padding: 4px; }}
     QMenu::item {{ padding: 6px 18px; border-radius: 4px; }}
-    QMenu::item:selected {{ background: {OURO.name()}; color: #181928; }}
+    QMenu::item:selected {{ background: {DESTAQUE.name()}; color: {TINTA.name()}; }}
     """
 
 
@@ -91,22 +98,22 @@ def simbolo(p, r, nome, cor):
 
 
 def bola(p, r, acesa):
-    """Marca do app: uma lente em forma de Poké Bola. Dourada quando há batalha na tela."""
+    """Marca do app: uma lente em forma de Poké Bola. Vermelha quando há batalha na tela."""
     p.setRenderHint(QPainter.Antialiasing)
     c, raio = r.center(), r.width() / 2
-    traco = OURO if acesa else TEXTO
+    traco = DESTAQUE if acesa else FRACO
     disco = QPainterPath()
     disco.addEllipse(c, raio, raio)
-    p.fillPath(disco, QColor(24, 25, 40, 235))
+    p.fillPath(disco, QColor(31, 34, 38, 240))
     cima = QPainterPath()
     cima.addRect(QRectF(r.x(), r.y(), r.width(), raio))
-    p.fillPath(disco.intersected(cima), QColor(222, 70, 62) if acesa else QColor(92, 60, 78))
+    p.fillPath(disco.intersected(cima), BOLA if acesa else QColor(92, 97, 106))
     p.setPen(QPen(traco, max(1.6, raio * .11)))
     p.setBrush(Qt.NoBrush)
     p.drawEllipse(c, raio, raio)
     p.drawLine(QPointF(c.x() - raio, c.y()), QPointF(c.x() - raio * .34, c.y()))
     p.drawLine(QPointF(c.x() + raio * .34, c.y()), QPointF(c.x() + raio, c.y()))
-    p.setBrush(OURO if acesa else QColor(24, 25, 40))
+    p.setBrush(DESTAQUE if acesa else TINTA)
     p.drawEllipse(c, raio * .32, raio * .32)
 
 

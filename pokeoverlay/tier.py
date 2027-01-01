@@ -5,7 +5,7 @@ from .pokedb import SEED
 
 ORDEM = ["OU", "UU", "NU", ""]          # do mais forte ao mais fraco; "" é sem tier
 VEREDITO = {"OU": ("Compensa muito", "bom", "Entre os mais usados"),
-            "UU": ("Compensa", "bom", "Um degrau abaixo dos melhores"),
+            "UU": ("Compensa", "certo", "Um degrau abaixo dos melhores"),
             "NU": ("Compensa pouco", "medio", "Só serve no tier mais fraco"),
             "": ("Não compensa", "ruim", "Quase ninguém usa")}
 

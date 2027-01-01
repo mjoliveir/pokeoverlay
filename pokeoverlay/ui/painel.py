@@ -13,7 +13,7 @@ from .pecas import (Barras, BotaoIcone, Elo, Fluxo, Foto, Golpes, Grade, Item, L
 TIERS = "Tiers"
 ABAS = ["Resumo", "Golpes", "Evolução", "Locais", "Dados", TIERS]
 SEMPRE = ("Resumo", TIERS)      # as que existem mesmo sem um Pokémon aberto
-CORES = {"bom": tema.BOM, "medio": tema.MEDIO, "ruim": tema.RUIM}
+CORES = {"bom": tema.BOM, "certo": tema.CERTO, "medio": tema.MEDIO, "ruim": tema.RUIM}
 JANELA = Qt.Tool | Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.WindowDoesNotAcceptFocus | Qt.NoDropShadowWindowHint
 MIN_W, MIN_H = 312, 270
 LARGO = 760             # daqui para cima a ficha cabe em duas colunas
@@ -312,7 +312,7 @@ class Painel(QWidget):
         no_topo = {g["id"] for g in self._grupos("adv") + self._grupos("meu")} | {self.consulta}
         grades = self.rolagem.widget().findChildren(Grade) if self.aba == TIERS and not self.buscando else []
         for w in grades:
-            w.update()
+            w.chegou(pid)
         if not grades or pid in no_topo:
             self._assinatura = None
             self.redesenhar()
@@ -410,7 +410,7 @@ class Painel(QWidget):
                 n += 1
         if self.consulta:
             self._lutador(self.guia.rotulo(self.consulta), self.guia.nome(self.consulta), "",
-                          self.consulta if isinstance(self.consulta, int) else None, tema.OURO, lado == "busca",
+                          self.consulta if isinstance(self.consulta, int) else None, tema.FRACO, lado == "busca",
                           ("busca", 0))
             n += 1
         if not n:
@@ -688,7 +688,7 @@ class Painel(QWidget):
             self._esperando(v, g)
         self._titulo(v, "Status base")
         if outro and lado != "busca":
-            v.addWidget(rotulo(f"Traço dourado: {self.db.by_id[outro['id']]['name']}", 11, tema.FRACO))
+            v.addWidget(rotulo(f"Traço branco: {self.db.by_id[outro['id']]['name']}", 11, tema.FRACO))
         v.addWidget(Barras(self.stats(pid), self.stats(outro["id"]) if outro and lado != "busca" else None))
         v.addWidget(rotulo(self.guia.tiers.de(pid)["fonte"], 11, tema.FRACO))
 
