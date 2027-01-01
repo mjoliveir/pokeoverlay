@@ -52,7 +52,7 @@ O Android pede essa última permissão de novo sempre que a captura para, por ex
 
 **Aba Meta:** aparece com um Pokémon aberto. Se ele ainda evolui, ela mostra a nota da forma final e leva até ela.
 
-**Aba Time:** começa com a equipe que está na tela do jogo. Use o X para tirar um Pokémon e uma vaga vazia para colocar outro. Ela mostra o que falta ao time, do que ele sofre, os times recomendados com os seus Pokémon e as trocas que mais ajudam. "Usar este time" copia um recomendado para você continuar mexendo, e "Usar o time do jogo" desfaz tudo. Dá para montar para o OU, o UU ou o NU.
+**Aba Time:** começa com a equipe que está na tela do jogo. Use o X para tirar um Pokémon e uma vaga vazia para colocar outro. Ela mostra o que falta ao time, do que ele sofre, os times recomendados com os seus Pokémon e as trocas que mais ajudam. Cada time vem com a estratégia (como começar, o que fazer no meio e como terminar), a vantagem sobre o seu, o que ainda é perigoso e o motivo de cada Pokémon. "Usar este time" copia um recomendado para você continuar mexendo, e "Usar o time do jogo" desfaz tudo. Dá para montar para o OU, o UU ou o NU.
 
 No celular é igual: toque na Poké Bola, arraste o painel pela faixa de cima e mude o tamanho pelo canto de baixo. Ele guarda um lugar para o celular em pé e outro para deitado.
 
