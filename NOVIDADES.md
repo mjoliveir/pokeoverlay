@@ -1,5 +1,5 @@
-- **Aba Meta:** em cada Pokémon, os melhores movesets com nota de S a F: golpes, item, habilidade, natureza e EVs. Se ele ainda evolui, mostra a nota da forma final.
-- **Aba Time:** lê a sua equipe no jogo, dá uma nota de S a F e monta os melhores times com ela. Tire ou coloque Pokémon e tudo é recalculado na hora, para o OU, o UU ou o NU.
-- **O que melhorar:** a aba Time mostra o que falta, do que o time sofre e as trocas que mais aumentam a nota.
+- **Por que este time:** cada time recomendado agora explica a estratégia (a ideia, o começo, o meio e o fim da luta), a vantagem sobre o seu time e o que ainda é perigoso.
+- **Por que cada Pokémon:** o que ele faz no time, de quem ele ganha que os seus não seguravam e quem ele protege, com golpes e item.
+- **Trocas com motivo:** cada troca sugerida diz o que você ganha com ela.
 - Windows: `PokeMMO-Helper.exe`. Linux: `PokeMMO-Helper-linux-x64.tar.gz`, com instalador.
 - Esta versão é só para computador. No celular, continue com o `.apk` mais recente das versões anteriores.

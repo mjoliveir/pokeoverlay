@@ -87,9 +87,9 @@ def test_tirar_e_colocar_muda_os_times(m):
 def test_trocas_sempre_melhoram(m):
     meus = ["130", "253", "267", "263", "133", "25"]
     r = calcular(m, meus, "OU")
-    notas = [r["nota"]] + [n for _, _, n, _ in r["trocas"]]
+    notas = [r["nota"]] + [t[2] for t in r["trocas"]]
     assert len(notas) == 4 and all(x < y for x, y in zip(notas, notas[1:]))
-    for _, entra, n, onde in r["trocas"]:       # fazer a troca dá mesmo a nota prometida
+    for _, entra, n, onde, _ in r["trocas"]:       # fazer a troca dá mesmo a nota prometida
         meus[onde] = m.sets[entra]["k"]
         assert nota(m, meus) == n
 
@@ -109,7 +109,7 @@ def test_proibido_no_tier_nao_e_recomendado(m):
             assert all(m.entra(m.sets[i]["k"], "NU") for i in t["time"]), nomes(m, t["time"])
             assert "Sceptile" in nomes(m, t["time"])
     assert r["grupos"][0]["titulo"] == "Times com os seus que entram no NU"
-    sai, entra, _, onde = r["trocas"][0]
+    sai, entra, _, onde, _ = r["trocas"][0]
     assert onde == 2 and m.nome(m.sets[sai]["k"]) == "Weezing" and m.entra(m.sets[entra]["k"], "NU")
     cheio = calcular(m, ["130", "212", "445", "113", "145", "448"], "UU")
     assert cheio["grupos"] and all(m.entra(m.sets[t[1]]["k"], "UU") for t in cheio["trocas"])
@@ -152,3 +152,35 @@ def test_contas_de_dano():
                      "252 HP / 236 Def / 20 Spe", ["Hidden Power Ice"])
     assert dano(chomp, chomp.ataques[0], zapdos) == 0                   # imune
     assert duelo(zapdos, chomp)[0] > .8 and duelo(chomp, zapdos)[0] < .2
+
+
+def test_explica_todo_time(m):
+    """Os textos citam só quem está no time e batem com os números do motor."""
+    for meus, tier in ((["130", "253", "263", "109"], "OU"), ([], "UU"), (["253"], "NU"), (["129"], "OU"), (["132", "202", "479"], "OU")):
+        r = calcular(m, meus, tier)
+        for t in [x for g in r["grupos"] for x in g["times"]]:
+            e = t["explica"]
+            assert [q for q, _ in e["plano"]][:2] == ["Ideia", "Começo"] and e["plano"][-1][0] == "Fim"
+            assert [i for i, _ in e["cada"]] == t["time"] and all(len(p) > 30 for _, p in e["cada"])
+            assert f"para {m.analise(t['time'], tier)['cobre']} dos" in e["vantagem"]
+            textos = [x for _, x in e["plano"]] + [p for _, p in e["cada"]] + [e["vantagem"], e["cuidado"]]
+            assert not [x for x in textos if "None" in x or "  " in x or ".." in x or " ." in x], textos
+            comeca = e["plano"][1][1].removeprefix("Comece com ")
+            assert any(comeca.startswith(n) for n in nomes(m, t["time"]))
+        assert all(len(t) == 5 and t[4] for t in r["trocas"])
+
+
+def test_explica_qualquer_moveset(m):
+    from pokeoverlay.explica import Explicador
+    x = Explicador(m, "OU")
+    for i in range(len(m.sets)):
+        e = x.time([i], [i])
+        assert e["cada"][0][1][0].isupper() and "None" not in str(e), e
+
+
+def test_explica_o_que_o_novo_acrescenta(m):
+    r = calcular(m, ["130", "109"], "OU")
+    t = r["grupos"][0]["times"][0]
+    novos = {i: p for i, p in t["explica"]["cada"] if i in t["novos"]}
+    assert sum("os seus não seguram" in p for p in novos.values()) >= 3
+    assert "o seu de hoje, para" in t["explica"]["vantagem"]

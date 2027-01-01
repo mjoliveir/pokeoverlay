@@ -8,6 +8,7 @@ from PySide6.QtGui import QFontMetrics, QPainter, QPen
 from PySide6.QtWidgets import QSizePolicy, QWidget
 
 from .. import texto
+from ..explica import Explicador
 from ..pokedb import TYPES
 from ..times import COR, TAMANHO, Motor, letra
 from ..tier import ORDEM
@@ -149,6 +150,9 @@ class Vagas(QWidget):
                 tema.simbolo(p, r.adjusted(1.5, 1.5, -1.5, -1.5), "fechar", tema.TINTA if aceso and self.sobre[1] else tema.FRACO)
 
 
+PRIMEIRO = "primeiro"   # sem escolha: com espaço, os detalhes do primeiro time recomendado ficam ao lado dele
+
+
 class Pronto(QObject):
     times = Signal(object, object)
 
@@ -160,7 +164,7 @@ class Competitivo:
         self._motor, self.equipe_jogo, self.sem_nome = None, [], 0
         self.meu_time = self._pref("time", None)            # None: segue o time do jogo
         self.tier_time = self._pref("time_tier", "OU")
-        self.para_time, self.aberto_time = False, None      # escolhendo na busca; time com os movesets à mostra
+        self.para_time, self.aberto_time = False, PRIMEIRO  # escolhendo na busca; time com os detalhes à mostra
         self._contas, self._contando = {}, None
         self._fila = ThreadPoolExecutor(1)
         self._pronto = Pronto()
@@ -198,7 +202,7 @@ class Competitivo:
 
     def _mudar_time(self, novo):
         self.meu_time = novo
-        self.aberto_time = None
+        self.aberto_time = PRIMEIRO
         self.prefs["time"] = novo
         self._refazer()
 
@@ -279,7 +283,7 @@ class Competitivo:
 
     def _mudar_tier_time(self, t):
         self.tier_time = t
-        self.aberto_time = None
+        self.aberto_time = PRIMEIRO
         self.prefs["time_tier"] = t
         self._refazer()
 
@@ -332,7 +336,7 @@ class Competitivo:
         if meu:
             acoes.append(("Esvaziar", lambda: self._mudar_time([]), False))
             if r and not r.get("erro"):
-                acoes.append(("Esconder movesets" if self.aberto_time == "meu" else "Ver movesets", lambda: self._abrir_movesets("meu"), False))
+                acoes.append(("Esconder" if self.aberto_time == "meu" else "O que cada um faz", lambda: self._abrir_detalhes("meu"), False))
         if acoes:
             self._botoes(v, acoes)
         if r is None:
@@ -341,10 +345,13 @@ class Competitivo:
             direita.addWidget(rotulo("Não consegui calcular este time. O erro ficou anotado no log.", 12, tema.RUIM))
         else:
             if self.aberto_time == "meu":
-                self._lista_movesets(v, r["time"])
+                self._explicacao(v, r["explica"], True)
             if meus:
                 self._analise(v, r, meus)
             self._recomendados(direita, r, meus)
+            if self.aberto_time == PRIMEIRO and direita is not esquerda and r["grupos"]:
+                self._titulo(v, "Por que cada um do primeiro time")
+                self._cada_um(v, r["grupos"][0]["times"][0]["explica"])
         fim = direita if direita is not esquerda else v
         fim.addWidget(rotulo(f"As notas juntam o tier e os movesets do fórum oficial ({m.mes}), {m.n_times} times de exemplo e um simulador de "
                              f"duelos no nível 50 contra os {len(m.col[tier])} Pokémon do {tier}. São uma estimativa: o simulador não prevê "
@@ -372,40 +379,53 @@ class Competitivo:
         m = self.motor
         for g, grupo in enumerate(r["grupos"]):
             self._titulo(v, grupo["titulo"])
+            if grupo.get("porque"):
+                v.addWidget(rotulo(grupo["porque"], 12, tema.FRACO))
             for j, t in enumerate(grupo["times"]):
                 n, qual = t["nota"], (g, j)
                 if j:
                     v.addSpacing(10)
-                v.addWidget(Selo(letra(n), f"{t['estilo']} ({n} de 99)", cor_da_nota(n)))
+                v.addWidget(Selo(letra(n), f"{t['explica']['estilo']} ({n} de 99)", cor_da_nota(n)))
                 self._vagas(v, [self._mostrado(i, None, i in t["novos"] and len(t["novos"]) < TAMANHO) for i in t["time"]])
                 self._botoes(v, [("Usar este time", lambda t=t: self._mudar_time([m.sets[i]["k"] for i in t["time"]]), True),
-                                 ("Esconder movesets" if self.aberto_time == qual else "Ver movesets", lambda q=qual: self._abrir_movesets(q), False)])
-                if self.aberto_time == qual:
-                    self._lista_movesets(v, t["time"])
+                                 ("Esconder" if self.aberto_time == qual else "Por que cada um", lambda q=qual: self._abrir_detalhes(q), False)])
+                self._explicacao(v, t["explica"], self.aberto_time == qual)
         if r["trocas"]:
             self._titulo(v, "Trocas que mais ajudam")
             v.addWidget(rotulo("Uma depois da outra. Clique para fazer a troca, junto com as de cima.", 12, tema.FRACO))
             meus = list(meus)
-            for sai, entra, n, onde in r["trocas"]:
+            for sai, entra, n, onde, porque in r["trocas"]:
                 antes, k = m.nome(meus[onde]), m.sets[entra]["k"]
                 meus[onde] = k
                 w = Item(f"{antes}  →  {m.nome(k)}", (), None, f"O time vai a {letra(n)} ({n} de 99)")
                 w.clicked.connect(lambda _=0, novo=list(meus): self._mudar_time(novo))
                 v.addWidget(w)
+                v.addWidget(rotulo(porque, 12, tema.FRACO))
         elif not r["grupos"]:
             self._titulo(v, "Nada a melhorar")
             v.addWidget(rotulo("Não achei nenhuma troca que aumente a nota deste time.", 12, tema.FRACO))
 
-    def _abrir_movesets(self, qual):
+    def _abrir_detalhes(self, qual):
         self.aberto_time = None if self.aberto_time == qual else qual
         self._refazer()
 
-    def _lista_movesets(self, v, t):
+    def _explicacao(self, v, e, detalhes):
+        """A estratégia e a vantagem sempre; o motivo e o moveset de cada um, quando o jogador abre."""
+        for quando, texto_ in e["plano"]:
+            v.addWidget(linha(quando, rotulo(texto_, 12)))
+        v.addWidget(linha("Vantagem", rotulo(e["vantagem"], 12, tema.BOM)))
+        if e["cuidado"]:
+            v.addWidget(linha("Cuidado", rotulo(e["cuidado"], 12, tema.MEDIO)))
+        if detalhes:
+            self._cada_um(v, e)
+
+    def _cada_um(self, v, e):
         m = self.motor
-        for i in t:
+        for i, porque in e["cada"]:
             s = m.sets[i]
-            v.addWidget(rotulo(f"{m.nome(s['k'])}: {s['e']}", 12, None, True, topo=3))
-            v.addWidget(rotulo(", ".join(n for n, _ in m.golpes(i)) + f". Item: {' ou '.join(s['i'])}.", 12, tema.FRACO))
+            v.addWidget(rotulo(f"{m.nome(s['k'])}: {s['e']}", 12, None, True, topo=6))
+            v.addWidget(rotulo(porque, 12))
+            v.addWidget(rotulo("Golpes: " + ", ".join(n for n, _ in m.golpes(i)) + f". Item: {' ou '.join(s['i'])}.", 12, tema.FRACO))
 
     # ------------------------------------------------------------ aba Meta
     def _meta(self, v, lado, g, d):
@@ -479,7 +499,7 @@ def calcular(motor, meu, tier):
     meu = [k for k in meu if k in motor.quem and motor.opcoes(k, tier)]
     t = motor.ajustar(meu, tier)
     nota = motor.nota_time(t, tier)
-    grupos = []
+    grupos, exp = [], Explicador(motor, tier)
     # Os recomendados só levam quem as regras do tier deixam entrar.
     podem = [i for i in range(len(t)) if motor.entra(motor.sets[t[i]]["k"], tier)]
     if len(podem) < TAMANHO:
@@ -499,4 +519,16 @@ def calcular(motor, meu, tier):
             for g in grupos:
                 g["times"] = g["times"][:2]
             grupos.append({"titulo": f"Mantendo só {', '.join(nomes[:-1])} e {nomes[-1]}", "times": times})
-    return {"time": t, "nota": nota, "analise": motor.analise(t, tier) if t else None, "grupos": grupos, "trocas": motor.trocas(meu, tier)}
+            saem = [t[i] for i in podem if i not in bons]
+            grupos[-1]["porque"] = f"Os outros pesam contra: {exp.fora(saem)}"
+    for g in grupos:
+        for x in g["times"]:
+            seus = [i for i in x["time"] if i not in x["novos"]]
+            x["explica"] = exp.time(x["time"], seus, t)
+    trocas, agora = [], [motor.sets[i]["k"] for i in t]
+    for sai, entra, n, onde in motor.trocas(meu, tier):
+        agora[onde] = motor.sets[entra]["k"]
+        novo = motor.ajustar(agora, tier)
+        trocas.append((sai, entra, n, onde, exp.porque(entra, novo, [i for i in novo if i != entra])))
+    return {"time": t, "nota": nota, "analise": motor.analise(t, tier) if t else None, "grupos": grupos, "trocas": trocas,
+            "explica": exp.time(t, t) if t else None}
