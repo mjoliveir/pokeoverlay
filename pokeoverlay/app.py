@@ -14,6 +14,7 @@ from PySide6.QtWidgets import QApplication, QMenu, QMessageBox, QSystemTrayIcon,
 
 from . import system, texto
 from .batalha import Batalha, Regiao, chave_apelido
+from .equipe import Equipe
 from .pokedb import CACHE, PokeDB
 from .ui import tema
 from .ui.painel import JANELA, MIN_H, MIN_W, Painel
@@ -26,7 +27,8 @@ FOLGA = 6               # em volta do painel maximizado, para se ver que o jogo 
 class Preferencias:
     def __init__(self, arquivo=CACHE / "config.json"):
         self.arquivo = arquivo
-        self.d = {"ancora": None, "tamanho": None, "maximizado": False, "apelidos": {}, "regiao": "hoenn"}
+        self.d = {"ancora": None, "tamanho": None, "maximizado": False, "apelidos": {}, "regiao": "hoenn", "time": None,
+                  "time_tier": "OU"}
         try:
             self.d.update(json.loads(arquivo.read_text("utf8")))
         except (OSError, ValueError):
@@ -51,15 +53,16 @@ class Vigia(QThread):
     """Captura e lê a janela do jogo fora da thread da interface."""
     leitura = Signal(list, list)
     regiao = Signal(object, str)
+    equipe = Signal(list)
     falha = Signal(str)
 
     def __init__(self, reader):
         super().__init__()
-        self.reader, self.hwnd = reader, None
+        self.reader, self.time, self.hwnd = reader, Equipe(), None
         self.ligado, self.rapido, self._fim = False, False, False
 
     def run(self):
-        ultima_regiao, erros = 0.0, 0
+        ultima_regiao, ultima_equipe, erros = 0.0, 0.0, 0
         while not self._fim:
             t = time.monotonic()
             if self.ligado and self.hwnd:
@@ -68,6 +71,10 @@ class Vigia(QThread):
                     if a is not None:
                         adv, meus = self.reader.battle(a)
                         self.leitura.emit(adv, meus)
+                        if t - ultima_equipe > 2:
+                            ultima_equipe = t
+                            if self.time.atualizar(a):
+                                self.equipe.emit(list(self.time.atual))
                         if t - ultima_regiao > 4:
                             ultima_regiao = t
                             regs, nome = self.reader.region(a)
@@ -184,6 +191,7 @@ class Overlay(QObject):
         self.vigia = Vigia(Reader(self.db))
         self.vigia.leitura.connect(self._leitura)
         self.vigia.regiao.connect(self._regiao)
+        self.vigia.equipe.connect(self.painel.receber_equipe)
         self.vigia.falha.connect(self._falha)
         self.vigia.start(QThread.LowPriority)
         self.relogio = QTimer(self)
