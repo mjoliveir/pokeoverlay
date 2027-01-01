@@ -47,10 +47,10 @@ def espera(f, s=25):
     raise SystemExit(f"FALHOU: {f.__doc__ or f}")
 
 
-def clique(d, x, y):
+def clique(d, x, y, botao=1):
     xtest.fake_input(d, X.MotionNotify, x=x, y=y)
-    xtest.fake_input(d, X.ButtonPress, 1)
-    xtest.fake_input(d, X.ButtonRelease, 1)
+    xtest.fake_input(d, X.ButtonPress, botao)
+    xtest.fake_input(d, X.ButtonRelease, botao)
     d.sync()
 
 
@@ -92,6 +92,7 @@ def main(binario):
 
         def times():
             "os times recomendados não apareceram"
+            clique(d, px + 170, py + 300, 5)        # roda do mouse: cada desenho só é pedido quando aparece na tela
             n = len([p for p in (dados / "PokeOverlay").rglob("*.png")])
             return n >= 8 and n             # os desenhos de quem foi recomendado, além dos dois da batalha
         print("desenhos dos times:", espera(times, 45))
