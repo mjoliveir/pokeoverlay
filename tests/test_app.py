@@ -311,6 +311,10 @@ def test_aba_time(jogo):
     assert espera(lambda: painel.time == ["130", "253", "267"])
     assert espera(pronto)
     assert [q[1] for q in vagas()[0].quem] == ["Gyarados", "Grovyle", "Beautifly"] and len(vagas()) >= 3
+    assert {"Ideia", "Começo", "Fim", "Vantagem"} <= set(textos(painel))       # a estratégia já vem escrita
+    abre = next(b for b in painel.rolagem.widget().findChildren(Opcao) if b.text() == "Por que cada um")
+    QTest.mouseClick(abre, Qt.LeftButton)
+    assert any(t.startswith("Gyarados: ") for t in textos(painel)) and any(t.startswith("Golpes: ") for t in textos(painel))
     antes = [q[1] for q in vagas()[1].quem]
     assert len(antes) == 6 and {"Gyarados", "Sceptile", "Beautifly"} < set(antes)
     meu = vagas()[0]
