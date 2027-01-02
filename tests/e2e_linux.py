@@ -61,7 +61,8 @@ def main(binario):
     dados = Path(tempfile.mkdtemp())
     f = dados / "jogo.png"
     Image.fromarray(imagem(nome)).crop((0, 0, 1900, 1030)).save(f)
-    env = {**os.environ, "XDG_DATA_HOME": str(dados)}
+    # Como em distribuições que guardam os certificados em outro lugar: o programa só tem os que leva junto.
+    env = {**os.environ, "XDG_DATA_HOME": str(dados), "SSL_CERT_FILE": "/nao/existe.pem", "SSL_CERT_DIR": "/nao/existe"}
     jogo = subprocess.Popen([sys.executable, "-c", JOGO, str(f)], env=env)
     d = display.Display()
     time.sleep(3)
