@@ -1,4 +1,4 @@
-# PokeMMO Helper
+# ![PokeMMO Helper](docs/batalha.svg)
 
 Um overlay para o PokeMMO que reconhece os Pokémon da batalha e mostra o que importa sobre eles, sem você sair do jogo. Até a versão 1.2.0 ele se chamava PokeOverlay.
 
