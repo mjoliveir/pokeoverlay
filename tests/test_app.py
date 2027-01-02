@@ -344,6 +344,34 @@ def test_aba_time(jogo):
     assert espera(pronto) and any("Não pode entrar no NU: Gyarados" in t for t in textos(painel))
 
 
+def test_regioes_do_time(jogo):
+    painel = jogo.painel
+    jogo.abrir(True)
+    painel._mudar_time(["130", "253"])
+    painel.trocar_aba("Time")
+    pronto = lambda: painel._contando is None
+    pilula = lambda nome: next(b for b in painel.rolagem.widget().findChildren(Opcao) if b.text() == nome)
+    nomes = lambda: {q[1] for v in painel.rolagem.widget().findChildren(Vagas)[1:] for q in v.quem}
+    assert espera(pronto) and painel.regioes == ["hoenn"] and pilula("Hoenn").isChecked()      # começa só com a região atual
+    assert "Chansey" not in nomes() and "Rotom-Wash" not in nomes()
+    assert any(t.count(" em ") and "(Hoenn)" in t for t in textos(painel))
+    # Chegar a outra região a coloca na lista, e a lista fica guardada.
+    painel.mudar_regiao("sinnoh")
+    painel._refazer()
+    assert painel.regioes == ["sinnoh", "hoenn"] and json.loads(jogo.cfg.read_text("utf8"))["regioes"] == ["hoenn", "sinnoh"]
+    assert espera(pronto) and nomes() & {"Chansey", "Rotom-Wash", "Garchomp", "Scizor"}
+    QTest.mouseClick(pilula("Sinnoh"), Qt.LeftButton)
+    assert painel.regioes == ["hoenn"] and espera(pronto)
+    QTest.mouseClick(pilula("Jogo inteiro"), Qt.LeftButton)
+    assert painel.regioes == [] and espera(pronto) and pilula("Jogo inteiro").isChecked()
+    painel.mudar_regiao("unova")
+    assert painel.regioes == []         # quem escolheu o jogo inteiro continua com ele
+    QTest.mouseClick(pilula("Kanto"), Qt.LeftButton)
+    assert painel.regioes == ["kanto"]
+    QTest.mouseClick(pilula("Kanto"), Qt.LeftButton)
+    assert painel.regioes == []         # desmarcar a última volta ao jogo inteiro
+
+
 def test_abas_em_uma_ou_duas_linhas(jogo):
     painel = jogo.painel
     jogo.abrir(True)

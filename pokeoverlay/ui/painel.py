@@ -809,6 +809,9 @@ class Painel(Competitivo, QWidget):
             b.clicked.connect(clicou)
             fl.addWidget(b)
         v.addWidget(w)
+        self._titulo(v, "No PokeMMO")
+        c = self.motor.captura(g["id"], [vista])
+        v.addWidget(rotulo(self._onde(c) if c else f"Não aparece na natureza em {texto.REGIOES[vista][0]}.", 12))
         achou = False
         for jogos, onde in d["locations"]:
             meus = [j for j in jogos if j in texto.REGIOES[vista][1]]
@@ -821,7 +824,7 @@ class Painel(Competitivo, QWidget):
             v.addWidget(rotulo(texto.local(onde)))
         if not achou:
             v.addWidget(rotulo("O Pokémon DB não tem locais dele neste jogo.", 12, tema.FRACO))
-        v.addWidget(rotulo("Locais do jogo original. O PokeMMO muda alguns encontros.", 11, tema.FRACO))
+        v.addWidget(rotulo("Os outros locais são os do jogo original, e o PokeMMO muda alguns.", 11, tema.FRACO))
 
     def _aqui(self, onde):
         nomes, rota = [], False
