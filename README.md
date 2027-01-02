@@ -34,6 +34,16 @@ cd PokeMMO-Helper
 
 Funciona em X11 e, no Wayland, pelo XWayland. Se o ícone não aparecer no Wayland, o jogo está rodando em Wayland nativo. Abra-o com `SDL_VIDEODRIVER=x11`.
 
+**NixOS:** ponha o `steam-run` nos seus pacotes antes de rodar o `./instalar.sh`. O instalador percebe o NixOS e cria o atalho do menu já com ele. Para abrir pelo terminal:
+
+```sh
+steam-run ~/.local/bin/PokeMMO-Helper
+```
+
+As dezenas de linhas de `Fontconfig` que aparecem no terminal não atrapalham.
+
+**Se desenhos, evoluções e habilidades não aparecerem,** o painel mostra um aviso com o motivo. Os detalhes ficam em `~/.local/share/PokeOverlay/log.txt`. O programa leva os próprios certificados e também respeita `SSL_CERT_FILE` e `SSL_CERT_DIR`, se você usar certificados seus.
+
 **Android 8 ou mais novo (celular de 64 bits):** a versão de celular sai separada e ainda não tem as abas Meta e Time. Em [todas as versões](../../releases), baixe no celular o arquivo `.apk` mais recente e abra o arquivo. O Android pede para permitir a instalação pelo navegador e pode avisar que o app não veio da Play Store. Depois:
 
 1. Abra o PokeMMO Helper e toque em "Jogar com o overlay".

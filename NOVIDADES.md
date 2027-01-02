@@ -1,5 +1,5 @@
-- **Time com o que você pode pegar:** escolha de que regiões completar o time. Começa com a região em que você está, e cada região nova em que você jogar entra sozinha. "Jogo inteiro" libera todas.
-- **Onde pegar:** cada Pokémon sugerido mostra o lugar, o nível e a chance de captura no PokeMMO.
-- **Aba Locais:** mostra também o melhor lugar no PokeMMO em cada região, além dos locais do jogo original.
+- **Linux:** desenhos, evoluções e habilidades agora carregam também no NixOS e em outras distribuições que guardam os certificados de segurança em outra pasta. O programa leva os próprios.
+- **Aviso na tela:** quando nada baixa, o painel diz o motivo em qualquer aba e tem o botão "Tentar de novo". No Linux, o erro também aparece no terminal.
+- **NixOS:** o instalador cria o atalho do menu já com o `steam-run`.
 - Windows: `PokeMMO-Helper.exe`. Linux: `PokeMMO-Helper-linux-x64.tar.gz`, com instalador.
 - Esta versão é só para computador. No celular, continue com o `.apk` mais recente das versões anteriores.

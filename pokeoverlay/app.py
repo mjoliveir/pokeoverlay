@@ -15,7 +15,7 @@ from PySide6.QtWidgets import QApplication, QMenu, QMessageBox, QSystemTrayIcon,
 from . import system, texto
 from .batalha import Batalha, Regiao, chave_apelido
 from .equipe import Equipe
-from .pokedb import CACHE, PokeDB
+from .pokedb import CACHE, PokeDB, motivo
 from .ui import tema
 from .ui.painel import JANELA, MIN_H, MIN_W, Painel
 from .vision import Reader
@@ -150,6 +150,7 @@ class Icone(QWidget):
 
 class Pontes(QObject):
     dados = Signal(object, str)
+    rede = Signal(str)          # por que os downloads não funcionam, ou "" quando um deu certo
 
 
 class Overlay(QObject):
@@ -163,6 +164,7 @@ class Overlay(QObject):
         self.pontes = Pontes()
         self.site, self.imgs = ThreadPoolExecutor(1), ThreadPoolExecutor(2)
         self.pedidos, self._falhou = set(), {}
+        self._sem_desenho, self._sem_rede = set(), False
 
         self.menu = QMenu()
         self.menu.setStyleSheet(tema.css())
@@ -181,7 +183,9 @@ class Overlay(QObject):
         self.painel.pedir_sprite.connect(self.pedir_sprite)
         self.painel.apelido.connect(self.guardar_apelido)
         self.painel.devolver_foco.connect(lambda: self.hwnd and system.give_focus(self.hwnd))
+        self.painel.tentar.connect(self.tentar_de_novo)
         self.pontes.dados.connect(self._chegou)
+        self.pontes.rede.connect(self._rede)
 
         self.tray = QSystemTrayIcon(app.windowIcon())
         self.tray.setToolTip("PokeMMO Helper: esperando o PokeMMO")
@@ -349,9 +353,9 @@ class Overlay(QObject):
             try:
                 self.db.fetch(pid, lambda: self.pontes.dados.emit(pid, ""))
                 erro = ""
+                self.pontes.rede.emit("")
             except Exception as e:
-                log.warning("página %s: %r", pid, e)
-                erro = str(e) or "erro"
+                erro = self._anotar("página", pid, e)
             self.pedidos.discard(pid)
             if erro:
                 self._falhou[pid] = time.monotonic()
@@ -368,9 +372,40 @@ class Overlay(QObject):
             try:
                 self.db.fetch_sprite(pid)
                 self.pontes.dados.emit(-pid, "")
+                self.pontes.rede.emit("")
             except Exception as e:
-                log.warning("desenho %s: %r", pid, e)
+                self._sem_desenho.add(k)
+                self._anotar("desenho", pid, e)
         self.imgs.submit(tarefa)
+
+    def _anotar(self, o_que, pid, e):
+        """Registra o erro e devolve a explicação. Sem conexão tudo falha junto: só o primeiro vai também para o terminal."""
+        texto_erro, rede = motivo(e)
+        log.log(logging.INFO if rede and self._sem_rede else logging.WARNING, "%s %s: %r", o_que, pid, e)
+        if rede:
+            self._sem_rede = True
+            self.pontes.rede.emit(texto_erro)
+        return texto_erro
+
+    def _rede(self, aviso):
+        voltou = not aviso and self.painel.sem_rede
+        if not aviso:
+            self._sem_rede = False
+        self.painel.avisar(aviso)
+        if voltou:
+            self.tentar_de_novo()
+
+    def tentar_de_novo(self):
+        """Pede outra vez tudo o que falhou e ainda está à vista."""
+        self.pedidos -= self._sem_desenho
+        self._sem_desenho.clear()
+        self._falhou.clear()
+        falta = list(self.painel.erros)
+        self.painel.erros.clear()
+        for pid in falta:
+            self.pedir(pid)
+        self.painel._assinatura = None
+        self.painel.redesenhar()
 
     def _chegou(self, pid, erro):
         if isinstance(pid, int) and pid < 0:
@@ -395,8 +430,11 @@ class Overlay(QObject):
 
 def main():
     CACHE.mkdir(parents=True, exist_ok=True)
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s",
-                        handlers=[RotatingFileHandler(CACHE / "log.txt", maxBytes=300_000, backupCount=1, encoding="utf8")])
+    saidas = [RotatingFileHandler(CACHE / "log.txt", maxBytes=300_000, backupCount=1, encoding="utf8")]
+    if sys.stderr:              # no Windows, o programa empacotado não tem terminal
+        saidas.append(logging.StreamHandler())
+        saidas[-1].setLevel(logging.WARNING)
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", handlers=saidas)
     if sys.platform != "win32":
         os.environ["QT_QPA_PLATFORM"] = "xcb"       # no Wayland, só o XWayland deixa ficar por cima do jogo
     app = QApplication(sys.argv)

@@ -3,6 +3,7 @@ numpy>=2.0
 pillow>=11
 beautifulsoup4>=4.12
 lxml>=5
+certifi>=2024.7.4
 rapidfuzz>=3.9
 winrt-runtime>=3; sys_platform == "win32"
 winrt-Windows.Foundation>=3; sys_platform == "win32"

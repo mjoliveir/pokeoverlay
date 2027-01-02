@@ -1,7 +1,10 @@
 """Regras que não dependem de tela nem de internet."""
+import ssl
+from urllib.error import HTTPError, URLError
+
 from pokeoverlay import texto
 from pokeoverlay.batalha import Batalha, Regiao
-from pokeoverlay.pokedb import PokeDB, effectiveness, gen5_types
+from pokeoverlay.pokedb import PokeDB, contexto_ssl, effectiveness, gen5_types, motivo
 
 
 def lido(raw, pid, nivel=10, meu=False, x=300, y=200, sexo="m"):
@@ -104,3 +107,20 @@ def test_confrontos():
     assert c["Resiste a"]["Psychic"] == 0 and len(c["Resiste a"]) == 7
     n = {t: dict(l) for t, l in confrontos(["Normal"])}
     assert n["Efetivo contra"] == {} and n["Inefetivo contra"] == {"Ghost": 0, "Rock": .5, "Steel": .5}
+
+
+def test_certificados_vao_no_programa(monkeypatch):
+    """No NixOS o Python empacotado não acha os do sistema, e nada do Pokémon DB baixava."""
+    monkeypatch.setattr(ssl.SSLContext, "load_default_certs", lambda *a, **k: None)
+    monkeypatch.setattr(ssl.SSLContext, "set_default_verify_paths", lambda *a, **k: None)
+    assert not ssl.create_default_context().get_ca_certs()
+    c = contexto_ssl()
+    assert len(c.get_ca_certs()) > 100 and c.verify_mode == ssl.CERT_REQUIRED and c.check_hostname
+
+
+def test_motivo_do_erro_ao_baixar():
+    recusa = URLError(ssl.SSLCertVerificationError(1, "CERTIFICATE_VERIFY_FAILED"))
+    assert "segura" in motivo(recusa)[0] and motivo(recusa)[1]
+    assert "internet" in motivo(URLError("sem rede"))[0] and motivo(TimeoutError())[1]
+    assert "404" in motivo(HTTPError("", 404, "", {}, None))[0] and not motivo(HTTPError("", 404, "", {}, None))[1]
+    assert not motivo(ValueError("página mudou"))[1]
