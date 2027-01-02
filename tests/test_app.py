@@ -1,5 +1,6 @@
 """O overlay inteiro com um jogo simulado: capturas reais, cliques e arrastos. As janelas ficam fora da área visível."""
 import json
+from urllib.error import URLError
 
 import numpy as np
 import pytest
@@ -390,3 +391,27 @@ def test_filtros_da_busca(jogo):
         b = [b for b in painel.rolagem.widget().findChildren(Opcao) if b.text() == nome][0]
         QTest.mouseClick(b, Qt.LeftButton)
         assert painel.buscando and len(painel.rolagem.widget().findChildren(Item)) > 15, nome
+
+
+def test_avisa_quando_nada_baixa_e_tenta_de_novo(jogo, monkeypatch, tmp_path):
+    painel, feitos, rede = jogo.painel, [], {"ok": False}
+
+    def baixar(self, pid, *_):
+        feitos.append(pid)
+        if not rede["ok"]:
+            raise URLError("sem rede")
+    monkeypatch.setattr(PokeDB, "cached", lambda self, pid: None)
+    monkeypatch.setattr(PokeDB, "fetch", baixar)
+    monkeypatch.setattr(PokeDB, "fetch_sprite", baixar)
+    monkeypatch.setattr(PokeDB, "sprite_path", lambda self, pid: tmp_path / f"{pid}.png")
+    QTest.mouseClick(jogo.icone, Qt.LeftButton)
+    assert painel.faixa.isHidden()
+    painel.abrir_pagina(25)
+    assert espera(lambda: not painel.faixa.isHidden() and 25 in painel.erros, 4000)
+    assert "internet" in painel.faixa.findChild(Rotulo).t and "Esta parte ainda não foi baixada." in textos(painel)
+    respira(300)
+    assert feitos.count(25) == 2            # a página e o desenho, sem insistir sozinho
+    rede["ok"] = True
+    QTest.mouseClick(painel.faixa.findChild(Opcao), Qt.LeftButton)
+    assert espera(lambda: painel.faixa.isHidden() and not painel.erros, 4000)
+    assert feitos.count(25) >= 4

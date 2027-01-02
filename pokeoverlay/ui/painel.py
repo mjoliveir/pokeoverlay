@@ -62,6 +62,7 @@ class Painel(Competitivo, QWidget):
     maximizar = Signal(bool)            # ocupar a janela do jogo inteira, ou voltar ao tamanho de antes
     pedir = Signal(object)              # precisa dos dados completos deste Pokémon (ou "local:...")
     pedir_sprite = Signal(int)
+    tentar = Signal()                   # baixar de novo o que falhou
     apelido = Signal(str, int)          # apelido lido na tela -> espécie escolhida
     movido = Signal()
     devolver_foco = Signal()            # terminou de digitar: o teclado volta para o jogo
@@ -83,6 +84,7 @@ class Painel(Competitivo, QWidget):
         self.tier, self._aba_antes = "todos", "Resumo"     # o tier à vista e a aba em que se estava antes da lista
         self.buscando, self.nomear = False, None
         self.erros, self._inimigos = {}, set()
+        self.sem_rede = ""              # por que nada baixa, ou "" se está tudo bem
         self._assinatura = None
         self._arraste = None
         self.maximizado, self._corpo = False, None
@@ -143,6 +145,13 @@ class Painel(Competitivo, QWidget):
             self.abas[n] = b
             partes[n in GERAIS].addWidget(b, 1)
         self.raiz.addWidget(self.linha_abas)
+
+        self.faixa = QWidget()
+        f = QHBoxLayout(self.faixa)
+        f.setContentsMargins(0, 2, 0, 2)
+        f.setSpacing(8)
+        self.faixa.hide()
+        self.raiz.addWidget(self.faixa)
 
         self.rolagem = QScrollArea()
         self.rolagem.setWidgetResizable(True)
@@ -331,6 +340,21 @@ class Painel(Competitivo, QWidget):
             self.erros.pop(pid, None)
         self._assinatura = None
         self.redesenhar()
+
+    def avisar(self, motivo):
+        """Mostra por que nada está baixando, em qualquer aba. Vazio tira o aviso."""
+        if motivo == self.sem_rede:
+            return
+        self.sem_rede = motivo
+        f = self.faixa.layout()
+        limpar(f)
+        self.faixa.setVisible(bool(motivo))
+        if motivo:
+            f.addWidget(rotulo(motivo, 12, tema.RUIM), 1)
+            b = Opcao("Tentar de novo", True, forte=True)
+            b.clicked.connect(self.tentar)
+            f.addWidget(b, 0, Qt.AlignTop)
+        self.montar_corpo()
 
     def chegou_desenho(self, pid):
         """Na lista de tiers e nos times chegam muitos desenhos seguidos: basta repintar, sem montar tudo de novo."""
@@ -598,7 +622,10 @@ class Painel(Competitivo, QWidget):
     def _esperando(self, v, g):
         pid = g["id"]
         if pid in self.erros:
-            v.addWidget(rotulo("Não consegui falar com o Pokémon DB. Confira a internet.", 12, tema.RUIM))
+            if self.sem_rede:           # o motivo e o botão já estão no aviso de cima
+                v.addWidget(rotulo("Esta parte ainda não foi baixada.", 12, tema.FRACO))
+                return
+            v.addWidget(rotulo(self.erros[pid], 12, tema.RUIM))
             b = Opcao("Tentar de novo", True, forte=True)
 
             def de_novo():

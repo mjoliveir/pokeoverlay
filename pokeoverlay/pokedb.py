@@ -3,7 +3,7 @@
 O PokeMMO usa a tabela de tipos da Gen 5 (sem Fada; Aço resiste a Fantasma/Sombrio), então
 tipos, status e habilidades são corrigidos para a Gen 5 com a seção "changes" de cada página.
 """
-import json, os, re, sys, threading, time, urllib.request
+import http.client, json, os, re, ssl, sys, threading, time, urllib.error, urllib.request
 from pathlib import Path
 
 from bs4 import BeautifulSoup
@@ -263,6 +263,32 @@ def parse_encontros(html, regiao, por_slug):
 
 
 # ---------------------------------------------------------------- acesso
+def contexto_ssl():
+    """Os certificados do sistema mais os que vêm no programa.
+
+    O Python empacotado só procura os do sistema na pasta do Ubuntu em que foi montado. Em outras distribuições
+    (NixOS, por exemplo) ele não acharia nenhum e recusaria todos os sites. SSL_CERT_FILE e SSL_CERT_DIR valem.
+    """
+    c = ssl.create_default_context()
+    try:
+        import certifi
+        c.load_verify_locations(certifi.where())
+    except (ImportError, OSError):
+        pass
+    return c
+
+
+def motivo(e):
+    """(explicação para o jogador, se o que falhou foi a conexão) de um erro ao baixar."""
+    if isinstance(e, urllib.error.HTTPError):
+        return f"O Pokémon DB respondeu com o erro {e.code}.", False
+    if isinstance(getattr(e, "reason", e), ssl.SSLCertVerificationError):
+        return "Conexão segura recusada. Confira a data e a hora do computador.", True
+    if isinstance(e, (urllib.error.URLError, http.client.HTTPException, TimeoutError, ConnectionError, ssl.SSLError)):
+        return "Sem conexão com o Pokémon DB. Confira a internet.", True
+    return "Não consegui ler os dados do Pokémon DB.", False
+
+
 class PokeDB:
     def __init__(self):
         self.index = json.loads((SEED / "index.json").read_text("utf8"))
@@ -272,6 +298,7 @@ class PokeDB:
         # O site pede 2 s entre páginas; os desenhos ficam em outro servidor, de arquivos estáticos.
         self._filas = {"site": (threading.Lock(), CRAWL_DELAY), "img": (threading.Lock(), .25)}
         self._ultimo = {}
+        self._ssl = contexto_ssl()
         self._mem = {}
         (CACHE / "pokemon").mkdir(parents=True, exist_ok=True)
         (CACHE / "locais").mkdir(parents=True, exist_ok=True)
@@ -285,7 +312,7 @@ class PokeDB:
                 time.sleep(falta)
             try:
                 req = urllib.request.Request(url, headers={"User-Agent": UA})
-                with urllib.request.urlopen(req, timeout=20) as r:
+                with urllib.request.urlopen(req, timeout=20, context=self._ssl) as r:
                     return r.read()
             finally:
                 self._ultimo[fila] = time.monotonic()
